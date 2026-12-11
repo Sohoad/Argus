@@ -62,6 +62,14 @@ pub fn open_repository() -> Result<(), String> {
     app_commands::open_repository(&HostShellPort(None), updater::REPO)
 }
 
+/// The upstream project this fork was made from, named on the About page.
+pub(crate) const UPSTREAM: &str = "https://github.com/Ray-lea/Argus";
+
+/// Opens the upstream project, whose licence this fork keeps.
+pub fn open_upstream() -> Result<(), String> {
+    app_commands::open_repository(&HostShellPort(None), UPSTREAM)
+}
+
 /// Opens the website's download page in the interface language: where a
 /// portable copy is sent for the installer.
 pub fn open_download_page() -> Result<(), String> {

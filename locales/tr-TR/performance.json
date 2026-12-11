@@ -329,7 +329,10 @@
         "interval": "Zamanlanmış iyileştirme",
         "idle": "Boşta iyileştirme"
       },
-      "note": "Bekleme listesini boşaltmak ve dosya önbelleğini daraltmak için Argus'un yönetici olarak çalışması gerekir; daraltılan çalışma kümesi program çalışırken yeniden okunur ve bir süre yavaşlayabilir."
+      "note": "Bekleme listesini boşaltmak ve dosya önbelleğini daraltmak için Argus'un yönetici olarak çalışması gerekir; daraltılan çalışma kümesi program çalışırken yeniden okunur ve bir süre yavaşlayabilir.",
+      "cleanup": "Temizlenen öğeler",
+      "deepStandby": "Bekleme listesini tamamen boşalt",
+      "skipActive": "Ekrandaki programlara dokunma"
     }
   },
   "disk": {

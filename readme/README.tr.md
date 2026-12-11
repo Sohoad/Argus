@@ -2,9 +2,11 @@
 
 <img src="../resources/logo.svg" width="112" height="112" alt="Argus logosu">
 
-# Argus
+# OmniTask
 
 **Hızlı, modern ve bilgi dolu bir Windows görev yöneticisi**
+
+Bu uygulama, açık kaynak [Argus](https://github.com/Ray-lea/Argus) projesinin değiştirilmiş bir kopyasıdır ve AGPL-3.0-or-later lisansıyla yayımlanır.
 
 <!-- languages:start · node scripts/lang-bar.mjs -->
 <p align="center">

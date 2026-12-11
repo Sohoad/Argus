@@ -329,7 +329,10 @@
         "interval": "Geplante Optimierung",
         "idle": "Leerlauf-Optimierung"
       },
-      "note": "Standbyliste und Dateicache lassen sich nur als Administrator leeren beziehungsweise kürzen; ein gekürzter Arbeitsspeicher wird bei Bedarf neu gelesen, was kurzzeitig langsamer sein kann."
+      "note": "Standbyliste und Dateicache lassen sich nur als Administrator leeren beziehungsweise kürzen; ein gekürzter Arbeitsspeicher wird bei Bedarf neu gelesen, was kurzzeitig langsamer sein kann.",
+      "cleanup": "Was ein Durchlauf bereinigt",
+      "deepStandby": "Gründliche Standbyliste leeren",
+      "skipActive": "Programme auf dem Bildschirm auslassen"
     }
   },
   "disk": {

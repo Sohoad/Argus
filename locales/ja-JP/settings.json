@@ -635,6 +635,11 @@
       "paused": "サンプリングの一時停止",
       "sensorReadings": "スナップショット内のセンサー状態",
       "row": "{name}：{value}"
+    },
+    "fork": {
+      "title": "Argus を基に改変",
+      "desc": "本アプリケーションはオープンソースプロジェクト Argus を改変したもので、AGPL-3.0-or-later ライセンスで公開しています。",
+      "open": "元のプロジェクトを見る"
     }
   },
   "sensors": {

@@ -650,6 +650,11 @@
       "paused": "Örnekleme duraklatıldı",
       "sensorReadings": "Anlık görüntüdeki sensör durumu",
       "row": "{name}: {value}"
+    },
+    "fork": {
+      "title": "Argus temelli",
+      "desc": "Bu uygulama, açık kaynak Argus projesinin değiştirilmiş bir kopyasıdır ve AGPL-3.0-or-later lisansıyla yayımlanır.",
+      "open": "Özgün projeyi gör"
     }
   },
   "sensors": {

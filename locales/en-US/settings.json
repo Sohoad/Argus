@@ -650,6 +650,11 @@
       "paused": "Sampling paused",
       "sensorReadings": "Sensor state in snapshot",
       "row": "{name}: {value}"
+    },
+    "fork": {
+      "title": "Based on Argus",
+      "desc": "This application is a modified copy of the open-source project Argus, released under the AGPL-3.0-or-later licence.",
+      "open": "View the original project"
     }
   },
   "sensors": {

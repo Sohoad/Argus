@@ -333,7 +333,10 @@
         "interval": "Optimisation planifiée",
         "idle": "Optimisation en inactivité"
       },
-      "note": "Vider la liste de veille et réduire le cache exigent d'exécuter Argus en administrateur ; un espace de travail réduit est relu au fil de l'exécution, ce qui peut ralentir un instant."
+      "note": "Vider la liste de veille et réduire le cache exigent d'exécuter Argus en administrateur ; un espace de travail réduit est relu au fil de l'exécution, ce qui peut ralentir un instant.",
+      "cleanup": "Ce qu'une passe nettoie",
+      "deepStandby": "Vidage complet de la liste de veille",
+      "skipActive": "Laisser les programmes affichés"
     }
   },
   "disk": {

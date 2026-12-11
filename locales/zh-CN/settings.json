@@ -629,6 +629,11 @@
       "paused": "暂停采样",
       "sensorReadings": "快照中的传感器状态",
       "row": "{name}：{value}"
+    },
+    "fork": {
+      "title": "基于 Argus 二改",
+      "desc": "本程序基于开源项目 Argus 修改，遵循 AGPL-3.0-or-later 许可证发布。",
+      "open": "查看原项目"
     }
   },
   "sensors": {

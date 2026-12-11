@@ -657,6 +657,11 @@
       "paused": "Échantillonnage en pause",
       "sensorReadings": "État des capteurs dans l’instantané",
       "row": "{name} : {value}"
+    },
+    "fork": {
+      "title": "Basé sur Argus",
+      "desc": "Cette application est une copie modifiée du projet open source Argus, publiée sous licence AGPL-3.0-or-later.",
+      "open": "Voir le projet d'origine"
     }
   },
   "sensors": {

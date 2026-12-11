@@ -607,6 +607,11 @@
       "paused": "暫停取樣",
       "sensorReadings": "快照中的感測器狀態",
       "row": "{name}：{value}"
+    },
+    "fork": {
+      "title": "基於 Argus 二改",
+      "desc": "本程式基於開源專案 Argus 修改，依 AGPL-3.0-or-later 授權條款發布。",
+      "open": "檢視原專案"
     }
   },
   "sensors": {

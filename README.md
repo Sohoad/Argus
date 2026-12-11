@@ -1,10 +1,12 @@
 <div align="center">
 
-<img src="resources/logo.svg" width="112" height="112" alt="Argus 标志">
+<img src="resources/logo.svg" width="112" height="112" alt="OmniTask 标志">
 
-# Argus
+# OmniTask
 
 **快速、现代、信息丰富的 Windows 任务管理器**
+
+本仓库是 [Argus](https://github.com/Ray-lea/Argus) 的二次开发版本，遵循 AGPL-3.0-or-later 许可证发布；界面显示名为 OmniTask，并新增了内存优化功能（见下文）。
 
 <!-- languages:start · node scripts/lang-bar.mjs -->
 <p align="center">
@@ -40,16 +42,16 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/screenshot-dark.png">
-  <img src="docs/images/screenshot-light.png" alt="Argus 进程页，按名称升序排列的应用及其资源占用。上方曲线展示最近一分钟的 CPU、内存、磁盘、网络与 GPU 负载。">
+  <img src="docs/images/screenshot-light.png" alt="OmniTask 进程页，按名称升序排列的应用及其资源占用。上方曲线展示最近一分钟的 CPU、内存、磁盘、网络与 GPU 负载。">
 </picture>
 
 <br>
 
-Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组件构建界面，图表曲线随屏幕刷新率连续流动。项目名称取自希腊神话中的百眼巨人阿尔戈斯（Argus Panoptes）。
+OmniTask 是开源项目 Argus 的二次开发版本：Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组件构建界面，图表曲线随屏幕刷新率连续流动；项目名称取自希腊神话中的百眼巨人阿尔戈斯（Argus Panoptes）。
 
 ## ⚡ 与系统任务管理器对比
 
-| | Argus | 系统任务管理器 |
+| | OmniTask | 系统任务管理器 |
 | --- | --- | --- |
 | 页面切换与排序 | 41–232 ms | 458–1475 ms |
 | 资源占用的历史 | 默认保留 30 天，可回看任一时刻最忙的进程 | 性能页曲线显示最近 60 秒 |
@@ -74,7 +76,7 @@ Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组�
 <td width="50%" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/features/ports-zh-CN-dark.svg"><img src="docs/images/features/ports-zh-CN-light.svg" width="390" alt="在连接页搜索 8080，找到监听该端口与连接该端口的进程，并断开连接"></picture><br><b>连接与端口</b>：按端口查找连接及所属进程，可直接断开</td>
 </tr>
 <tr>
-<td colspan="2" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/features/ai-zh-CN-dark.svg"><img src="docs/images/features/ai-zh-CN-light.svg" width="806" alt="AI 客户端询问昨天下午电脑为何变卡，经 MCP 调用 Argus 的两个工具后作答；旁边的 Argus 历史页标出 15:05–15:20，并列出这段时间最忙的进程"></picture><br><b>AI 访问</b>：本机的 AI 客户端可通过 MCP 只读查询进程、性能、历史记录、服务与启动项，默认关闭（<a href="docs/guide/settings/ai-access.md">使用说明</a>）</td>
+<td colspan="2" valign="top"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/features/ai-zh-CN-dark.svg"><img src="docs/images/features/ai-zh-CN-light.svg" width="806" alt="AI 客户端询问昨天下午电脑为何变卡，经 MCP 调用 OmniTask 的两个工具后作答；旁边的 OmniTask 历史页标出 15:05–15:20，并列出这段时间最忙的进程"></picture><br><b>AI 访问</b>：本机的 AI 客户端可通过 MCP 只读查询进程、性能、历史记录、服务与启动项，默认关闭（<a href="docs/guide/settings/ai-access.md">使用说明</a>）</td>
 </tr>
 </table>
 
@@ -94,7 +96,7 @@ Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组�
 </table>
 
 <details>
-<summary><b>在 AI 客户端中添加 Argus</b></summary>
+<summary><b>在 AI 客户端中添加 OmniTask</b></summary>
 
 先在设置页的 **AI 访问**分组中开启**允许 AI 客户端访问**，再按以下任一方式添加：
 
@@ -105,7 +107,7 @@ Argus 采用 Rust 直接调用 Windows 原生接口，基于 GPUI Kit 原生组�
 {
   "mcpServers": {
     "argus": {
-      "command": "C:\\Program Files\\Argus\\argus.exe",
+      "command": "C:\\Program Files\\OmniTask\\argus.exe",
       "args": ["--mcp"]
     }
   }
@@ -150,7 +152,7 @@ AI 客户端只能读取数据，不能结束进程或更改设置；命令行�
 
 | 文档 | 内容概览 |
 | --- | --- |
-| [入门](docs/start/quick-start.md) | 快速入门、Argus 简介、安装与更新、与系统任务管理器的对比 |
+| [入门](docs/start/quick-start.md) | 快速入门、OmniTask 简介、安装与更新、与系统任务管理器的对比 |
 | [使用指南](docs/guide/README.md) | 界面与操作、后台常驻与快捷键、设置说明、硬件数据的来源与限制 |
 | [开发指南](docs/development/README.md) | 开发环境与命令、构建与缓存机制、性能基线与测量方法 |
 | [架构](docs/architecture/README.md) | 系统分层与数据流、技术栈选型、各模块职责 |
@@ -169,6 +171,7 @@ AI 客户端只能读取数据，不能结束进程或更改设置；命令行�
 在上游版本的基础上，性能页的内存视图底部新增内存优化卡片，作用与 Wise Memory Optimizer 类似，可把物理内存中可回收的部分交还系统：
 
 - **立即优化**：整理各进程的工作集、清空待机列表、裁剪系统文件缓存，三项可分别勾选，标准权限下仅整理工作集生效。
+- **只清该清的**：默认跳过屏幕上有窗口的程序、当前前台程序、会话 0 的系统服务、桌面窗口管理器与内存压缩进程，以及工作集小于 32 MB 的程序；待机列表默认只清优先级最低的缓存页，勾选**深度清理待机列表**才清空全部。
 - **阈值清理**：内存使用率达到 70%、80%、85% 或 90% 时自动清理。
 - **定时清理**：每隔 15、30、60 或 120 分钟自动清理。
 - **闲时清理**：无键鼠输入达到 5、15、30 或 60 分钟且处理器占用不高于 10% 时自动清理。
@@ -211,7 +214,7 @@ AI 客户端只能读取数据，不能结束进程或更改设置；命令行�
 
 Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
 
-当前已接入测试签名，正式发布仍使用未签署 Windows Authenticode 的文件。正式签名启用后，签名范围为本仓库源码经 GitHub Actions 构建的 Argus 主程序、任务管理器辅助程序、卸载程序与安装程序；随附的第三方程序保留其原有签名。
+当前已接入测试签名，正式发布仍使用未签署 Windows Authenticode 的文件。正式签名启用后，签名范围为本仓库源码经 GitHub Actions 构建的 OmniTask 主程序、任务管理器辅助程序、卸载程序与安装程序；随附的第三方程序保留其原有签名。
 
 - **代码提交与审查（Committers and reviewers）**：[@Ray-lea](https://github.com/Ray-lea)，负责维护代码及审查外部贡献。
 - **签名审批（Approvers）**：[@Ray-lea](https://github.com/Ray-lea)，负责人工批准每个正式签名请求。
@@ -221,7 +224,7 @@ Free code signing provided by [SignPath.io](https://about.signpath.io/), certifi
 
 ## 🙏 致谢
 
-Argus 构建于以下开源项目之上，谨致谢忱：
+OmniTask 构建于以下开源项目之上，谨致谢忱：
 
 | 项目 | 用途 |
 | --- | --- |
@@ -245,12 +248,12 @@ Argus 构建于以下开源项目之上，谨致谢忱：
 
 ## ⭐ Star 趋势与认可
 
-如果 Argus 对日常使用有所帮助，欢迎在 GitHub 上点亮 Star。这是对项目最直接的支持，也能让更多人发现它。
+如果 OmniTask 对日常使用有所帮助，欢迎在 GitHub 上点亮 Star。这是对项目最直接的支持，也能让更多人发现它。
 
 <a href="https://www.star-history.com/#Sohoad/Argus&Date">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Sohoad/Argus&type=Date&theme=dark">
-    <img src="https://api.star-history.com/svg?repos=Sohoad/Argus&type=Date" alt="Argus 的 Star 数量变化">
+    <img src="https://api.star-history.com/svg?repos=Sohoad/Argus&type=Date" alt="OmniTask 的 Star 数量变化">
   </picture>
 </a>
 
@@ -267,9 +270,9 @@ Argus 构建于以下开源项目之上，谨致谢忱：
 
 ## 📄 许可证
 
-Argus 是自由软件，依据 [GNU Affero General Public License](LICENSE) 第 3 版或任何更高版本（`AGPL-3.0-or-later`）发布。
+OmniTask 是自由软件，依据 [GNU Affero General Public License](LICENSE) 第 3 版或任何更高版本（`AGPL-3.0-or-later`）发布。
 
 <div align="center">
 <br>
-<sub>Argus · Windows 任务管理器 · © 2026 Argus contributors</sub>
+<sub>OmniTask · Windows 任务管理器 · © 2026 Argus contributors</sub>
 </div>

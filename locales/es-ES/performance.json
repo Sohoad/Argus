@@ -333,7 +333,10 @@
         "interval": "Limpieza programada",
         "idle": "Limpieza en inactividad"
       },
-      "note": "Vaciar la lista de reserva y reducir la caché requieren ejecutar Argus como administrador; un conjunto de trabajo reducido se vuelve a leer, lo que puede ir más lento un momento."
+      "note": "Vaciar la lista de reserva y reducir la caché requieren ejecutar Argus como administrador; un conjunto de trabajo reducido se vuelve a leer, lo que puede ir más lento un momento.",
+      "cleanup": "Qué limpia cada pasada",
+      "deepStandby": "Vaciado profundo de la lista de reserva",
+      "skipActive": "No tocar los programas en pantalla"
     }
   },
   "disk": {

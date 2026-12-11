@@ -17,8 +17,9 @@ use super::super::super::widgets::{ButtonExt as _, Tone};
 use super::super::super::*;
 use argus_core::memory_optimizer::{self as native, OptimizeOptions, OptimizeOutcome};
 use argus_view_logic::memory_optimizer::{
-    AUTO, IDLE, IDLE_CHOICES, INTERVAL, INTERVAL_CHOICES, PURGE_STANDBY, Reading, THRESHOLD,
-    THRESHOLD_CHOICES, TRIM_FILE_CACHE, TRIM_WORKING_SETS, Trigger, trigger,
+    AUTO, DEEP_STANDBY, IDLE, IDLE_CHOICES, INTERVAL, INTERVAL_CHOICES, PURGE_STANDBY, Reading,
+    SKIP_ACTIVE, THRESHOLD, THRESHOLD_CHOICES, TRIM_FILE_CACHE, TRIM_WORKING_SETS, Trigger,
+    trigger,
 };
 
 /// How often the triggers are checked. A threshold crossing is the reason for
@@ -26,9 +27,12 @@ use argus_view_logic::memory_optimizer::{
 /// keeping the processor busy.
 const TICK: Duration = Duration::from_secs(30);
 
+/// How wide a trigger's name is, so the three segmented controls line up.
+const CHOICE_LABEL: f32 = 84.;
+
 impl Desktop {
     /// The card under the memory figures: what the last pass did, the button,
-    /// and the three automatic triggers with the pieces of a pass.
+    /// what a pass cleans, and the three automatic triggers.
     pub(super) fn memory_optimizer_section(
         &self,
         window: &mut Window,
@@ -37,7 +41,6 @@ impl Desktop {
         let p = self.nav.palette;
         let settings = self.memory_opt.settings;
         let running = self.memory_opt.running;
-        let status = self.optimizer_status();
         let run = self.btn(
             "memory-optimize-run",
             if running {
@@ -57,69 +60,80 @@ impl Desktop {
         };
         let head = div()
             .flex()
-            .flex_wrap()
             .items_center()
-            .gap(px(12.))
+            .gap(px(10.))
+            .child(icon("MemoryIcon", p.memory).size(px(16.)))
             .child(
                 div()
-                    .flex()
-                    .items_center()
-                    .gap(px(8.))
                     .flex_shrink_0()
-                    .child(icon("MemoryIcon", p.memory).size(px(16.)))
-                    .child(
-                        div()
-                            .text_size(theme::font(14.))
-                            .font_weight(theme::LABEL_WEIGHT)
-                            .child(label("performance.memory.optimizer.title")),
-                    ),
+                    .text_size(theme::font(14.))
+                    .font_weight(theme::LABEL_WEIGHT)
+                    .child(label("performance.memory.optimizer.title")),
             )
             .child(
                 div()
                     .flex_1()
-                    .min_w(px(120.))
+                    .min_w_0()
+                    .truncate()
                     .text_size(theme::font(12.))
                     .text_color(p.muted)
-                    .child(status),
+                    .child(self.optimizer_status()),
             )
             .child(run.into_any_element());
-        let toggles = div()
-            .flex()
-            .flex_wrap()
-            .items_center()
-            .gap_x(px(20.))
-            .gap_y(px(8.))
-            .child(self.optimizer_toggle(
+        // What a pass cleans, one switch a row: the switches line up on the
+        // right, and each row is the same height as the others.
+        let clean = vec![
+            self.optimizer_row(
                 "memory-trim-working-sets",
                 "performance.memory.optimizer.trimWorkingSets",
                 settings.trim_working_sets,
                 TRIM_WORKING_SETS,
                 window,
                 cx,
-            ))
-            .child(self.optimizer_toggle(
+            ),
+            self.optimizer_row(
                 "memory-purge-standby",
                 "performance.memory.optimizer.purgeStandby",
                 settings.purge_standby,
                 PURGE_STANDBY,
                 window,
                 cx,
-            ))
-            .child(self.optimizer_toggle(
+            ),
+            self.optimizer_row(
+                "memory-deep-standby",
+                "performance.memory.optimizer.deepStandby",
+                settings.deep_standby,
+                DEEP_STANDBY,
+                window,
+                cx,
+            ),
+            self.optimizer_row(
                 "memory-trim-file-cache",
                 "performance.memory.optimizer.trimFileCache",
                 settings.trim_file_cache,
                 TRIM_FILE_CACHE,
                 window,
                 cx,
-            ));
+            ),
+            self.optimizer_row(
+                "memory-skip-active",
+                "performance.memory.optimizer.skipActive",
+                settings.skip_active,
+                SKIP_ACTIVE,
+                window,
+                cx,
+            ),
+        ];
         let auto = div()
             .flex()
             .items_center()
-            .gap(px(10.))
+            .justify_between()
+            .gap(px(12.))
+            .h(px(28.))
             .child(
                 div()
                     .text_size(theme::font(13.))
+                    .font_weight(theme::LABEL_WEIGHT)
                     .child(label("performance.memory.optimizer.auto")),
             )
             .child(self.toggle(
@@ -133,12 +147,14 @@ impl Desktop {
                 window,
                 cx,
             ));
-        // The three triggers, each off or at one of the offered values.
+        // The three triggers stay in place when the switch is off, dimmed:
+        // the card keeps its height, and the choices can be set before the
+        // first pass runs by itself.
         let triggers = div()
             .flex()
             .flex_col()
-            .gap(px(8.))
-            .when(!settings.auto_enabled, |d| d.opacity(0.55))
+            .gap(px(6.))
+            .when(!settings.auto_enabled, |d| d.opacity(0.45))
             .child(
                 self.optimizer_choice(
                     "memory-threshold",
@@ -160,7 +176,7 @@ impl Desktop {
                     settings.interval_minutes,
                     &INTERVAL_CHOICES
                         .iter()
-                        .map(|value| (*value, self.optimizer_minutes(true, *value)))
+                        .map(|value| (*value, self.optimizer_minutes(*value)))
                         .collect::<Vec<_>>(),
                     cx,
                 ),
@@ -173,23 +189,37 @@ impl Desktop {
                     settings.idle_minutes,
                     &IDLE_CHOICES
                         .iter()
-                        .map(|value| (*value, self.optimizer_minutes(false, *value)))
+                        .map(|value| (*value, self.optimizer_minutes(*value)))
                         .collect::<Vec<_>>(),
                     cx,
                 ),
             );
+        let divider = || div().h(px(1.)).w_full().bg(p.stroke).my(px(4.));
+        let group = |key: &str| {
+            div()
+                .text_size(theme::font(12.))
+                .font_weight(theme::LABEL_WEIGHT)
+                .text_color(p.muted)
+                .child(label(key))
+        };
         div()
             .flex()
             .flex_col()
-            .gap(px(10.))
-            .mt(px(4.))
-            .pt(px(14.))
-            .border_t_1()
+            .gap(px(8.))
+            .mt(px(6.))
+            .p(px(14.))
+            .border_1()
             .border_color(p.stroke)
+            .rounded(px(8.))
+            .bg(p.layer)
             .child(head)
-            .child(toggles)
+            .child(divider())
+            .child(group("performance.memory.optimizer.cleanup"))
+            .children(clean)
+            .child(divider())
             .child(auto)
-            .children(settings.auto_enabled.then_some(triggers))
+            .child(triggers)
+            .child(divider())
             .child(
                 div()
                     .text_size(theme::font(12.))
@@ -226,8 +256,9 @@ impl Desktop {
         )
     }
 
-    /// A switch that saves one of the pass's pieces.
-    fn optimizer_toggle(
+    /// One switch of the card: its name on the left, the switch on the right,
+    /// both on the same row height as the others.
+    fn optimizer_row(
         &self,
         id: &str,
         title: &str,
@@ -239,8 +270,16 @@ impl Desktop {
         div()
             .flex()
             .items_center()
-            .gap(px(8.))
-            .child(div().text_size(theme::font(13.)).child(label(title)))
+            .justify_between()
+            .gap(px(12.))
+            .h(px(28.))
+            .child(
+                div()
+                    .min_w_0()
+                    .truncate()
+                    .text_size(theme::font(13.))
+                    .child(label(title)),
+            )
             .child(self.toggle(
                 id,
                 label(title),
@@ -273,8 +312,9 @@ impl Desktop {
             .gap(px(10.))
             .child(
                 div()
-                    .w(px(76.))
+                    .w(px(CHOICE_LABEL))
                     .flex_shrink_0()
+                    .truncate()
                     .text_size(theme::font(13.))
                     .text_color(self.nav.palette.muted)
                     .child(label(title)),
@@ -307,14 +347,13 @@ impl Desktop {
         }
     }
 
-    fn optimizer_minutes(&self, every: bool, value: u16) -> String {
+    /// A minute count, `0` reading as off. The trigger's name already says
+    /// what the minutes are for, so the option is the number alone.
+    fn optimizer_minutes(&self, value: u16) -> String {
         if value == 0 {
-            return label("performance.memory.optimizer.off");
-        }
-        if every {
-            tr!("performance.memory.optimizer.every", count = value)
+            label("performance.memory.optimizer.off")
         } else {
-            tr!("performance.memory.optimizer.idleAfter", count = value)
+            tr!("performance.span.minutes", count = value)
         }
     }
 
@@ -350,7 +389,9 @@ impl Desktop {
         let options = OptimizeOptions {
             trim_working_sets: settings.trim_working_sets,
             purge_standby: settings.purge_standby,
+            deep_standby: settings.deep_standby,
             trim_file_cache: settings.trim_file_cache,
+            skip_active: settings.skip_active,
             min_working_set: settings.min_working_set(),
         };
         self.memory_opt.running = true;
@@ -367,7 +408,9 @@ impl Desktop {
                 working_set_freed: (512 << 20).min(total / 8),
                 processes_trimmed: 24,
                 processes_skipped: 3,
+                processes_skipped_active: 6,
                 standby_purged: settings.purge_standby,
+                standby_deep: settings.deep_standby,
                 file_cache_trimmed: settings.trim_file_cache,
                 elapsed: Duration::from_millis(180),
             };

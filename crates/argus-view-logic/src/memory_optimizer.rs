@@ -35,6 +35,10 @@ pub const TRIM_WORKING_SETS: &str = "memoryOptimizer.trimWorkingSets";
 pub const PURGE_STANDBY: &str = "memoryOptimizer.purgeStandby";
 /// Shrink the system file cache.
 pub const TRIM_FILE_CACHE: &str = "memoryOptimizer.trimFileCache";
+/// Empty every standby page, not just the low-priority ones.
+pub const DEEP_STANDBY: &str = "memoryOptimizer.deepStandby";
+/// Leave programs with a window on screen alone.
+pub const SKIP_ACTIVE: &str = "memoryOptimizer.skipActive";
 /// The smallest working set a pass trims, MB.
 pub const MIN_WORKING_SET: &str = "memoryOptimizer.minWorkingSetMb";
 
@@ -79,6 +83,13 @@ pub struct MemoryOptimizerSettings {
     pub purge_standby: bool,
     /// Shrink the system file cache.
     pub trim_file_cache: bool,
+    /// Empty every standby page, not just the low-priority ones Windows would
+    /// drop first. Deep purges also throw away the file cache programs are
+    /// about to read, so the default is the shallow one.
+    pub deep_standby: bool,
+    /// Leave programs with a window on screen alone: they fault a trimmed
+    /// page back at once, so trimming them costs more than it returns.
+    pub skip_active: bool,
     /// Leave processes holding less than this alone, MB.
     pub min_working_set_mb: u16,
 }
@@ -99,7 +110,10 @@ impl Default for MemoryOptimizerSettings {
             // Off by default: it also drops the file cache Explorer and
             // programs read through, which makes the next launch slower.
             trim_file_cache: false,
-            min_working_set_mb: 8,
+            deep_standby: false,
+            skip_active: true,
+            // Programs below this hold too little to be worth the faults.
+            min_working_set_mb: 32,
         }
     }
 }
@@ -118,6 +132,8 @@ impl MemoryOptimizerSettings {
             trim_working_sets: prefs.get(TRIM_WORKING_SETS, default.trim_working_sets),
             purge_standby: prefs.get(PURGE_STANDBY, default.purge_standby),
             trim_file_cache: prefs.get(TRIM_FILE_CACHE, default.trim_file_cache),
+            deep_standby: prefs.get(DEEP_STANDBY, default.deep_standby),
+            skip_active: prefs.get(SKIP_ACTIVE, default.skip_active),
             min_working_set_mb: prefs.get(MIN_WORKING_SET, default.min_working_set_mb),
         }
         .sanitized()
@@ -135,6 +151,8 @@ impl MemoryOptimizerSettings {
         prefs.set(TRIM_WORKING_SETS, settings.trim_working_sets);
         prefs.set(PURGE_STANDBY, settings.purge_standby);
         prefs.set(TRIM_FILE_CACHE, settings.trim_file_cache);
+        prefs.set(DEEP_STANDBY, settings.deep_standby);
+        prefs.set(SKIP_ACTIVE, settings.skip_active);
         prefs.set(MIN_WORKING_SET, settings.min_working_set_mb);
     }
 
@@ -353,9 +371,10 @@ mod tests {
     #[test]
     fn a_pass_leaves_small_processes_alone_by_default() {
         let settings = MemoryOptimizerSettings::default();
-        assert_eq!(settings.min_working_set(), 8 << 20);
+        assert_eq!(settings.min_working_set(), 32 << 20);
         assert!(settings.trim_working_sets && settings.purge_standby);
         assert!(!settings.trim_file_cache);
+        assert!(!settings.deep_standby && settings.skip_active);
         assert!(!settings.auto_enabled);
     }
 }

@@ -2,9 +2,11 @@
 
 <img src="../resources/logo.svg" width="112" height="112" alt="Логотип Argus">
 
-# Argus
+# OmniTask
 
 **Быстрый, современный и информативный диспетчер задач для Windows**
+
+Это приложение — изменённая версия проекта [Argus](https://github.com/Ray-lea/Argus) с открытым исходным кодом, распространяемая по лицензии AGPL-3.0-or-later.
 
 <!-- languages:start · node scripts/lang-bar.mjs -->
 <p align="center">

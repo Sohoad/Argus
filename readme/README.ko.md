@@ -2,9 +2,11 @@
 
 <img src="../resources/logo.svg" width="112" height="112" alt="Argus 로고">
 
-# Argus
+# OmniTask
 
 **빠르고 현대적이며 다양한 정보를 한눈에 보여 주는 Windows 작업 관리자**
+
+이 애플리케이션은 오픈 소스 프로젝트 [Argus](https://github.com/Ray-lea/Argus)를 수정한 것이며 AGPL-3.0-or-later 라이선스로 배포됩니다.
 
 <!-- languages:start · node scripts/lang-bar.mjs -->
 <p align="center">

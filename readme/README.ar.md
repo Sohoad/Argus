@@ -2,9 +2,11 @@
 
 <img src="../resources/logo.svg" width="112" height="112" alt="شعار Argus">
 
-# Argus
+# OmniTask
 
 **مدير مهام سريع وحديث وغني بالمعلومات لنظام Windows**
+
+هذا التطبيق نسخة معدّلة من مشروع [Argus](https://github.com/Ray-lea/Argus) مفتوح المصدر، ويُوزَّع بموجب رخصة AGPL-3.0-or-later.
 
 <!-- languages:start · node scripts/lang-bar.mjs -->
 <p align="center">

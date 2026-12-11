@@ -629,6 +629,11 @@
       "paused": "측정 일시 중지됨",
       "sensorReadings": "스냅샷의 센서 상태",
       "row": "{name}: {value}"
+    },
+    "fork": {
+      "title": "Argus 기반 수정판",
+      "desc": "이 애플리케이션은 오픈 소스 프로젝트 Argus를 수정한 것이며 AGPL-3.0-or-later 라이선스로 배포됩니다.",
+      "open": "원본 프로젝트 보기"
     }
   },
   "sensors": {

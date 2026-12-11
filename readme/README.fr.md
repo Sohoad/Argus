@@ -2,9 +2,11 @@
 
 <img src="../resources/logo.svg" width="112" height="112" alt="Logo d’Argus">
 
-# Argus
+# OmniTask
 
 **Un gestionnaire de tâches rapide, moderne et riche en informations pour Windows**
+
+Cette application est une copie modifiée du projet open source [Argus](https://github.com/Ray-lea/Argus), publiée sous licence AGPL-3.0-or-later.
 
 <!-- languages:start · node scripts/lang-bar.mjs -->
 <p align="center">

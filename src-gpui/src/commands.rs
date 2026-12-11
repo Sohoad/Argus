@@ -52,7 +52,7 @@ pub use settings::{
 };
 pub use updates::{
     check_update, install_update, open_download_page, open_help, open_latest_release,
-    open_project_page, open_release_page, open_repository, open_sensor_driver_page,
+    open_project_page, open_release_page, open_repository, open_sensor_driver_page, open_upstream,
     set_update_settings, update_status,
 };
 

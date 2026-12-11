@@ -747,6 +747,8 @@ pub enum AppCommand {
     },
     OpenSensorDriverPage,
     OpenRepository,
+    /// Opens the upstream project this fork is based on.
+    OpenUpstream,
     OpenDownloadPage,
     OpenProjectPage {
         page: String,
@@ -1189,6 +1191,7 @@ impl AppCommand {
             Self::OpenReleasePage { .. } => "open_release_page",
             Self::OpenSensorDriverPage => "open_sensor_driver_page",
             Self::OpenRepository => "open_repository",
+            Self::OpenUpstream => "open_upstream",
             Self::OpenDownloadPage => "open_download_page",
             Self::OpenProjectPage { .. } => "open_project_page",
             Self::OpenHelp { .. } => "open_help",

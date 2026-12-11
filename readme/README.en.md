@@ -2,9 +2,11 @@
 
 <img src="../resources/logo.svg" width="112" height="112" alt="Argus logo">
 
-# Argus
+# OmniTask
 
 **A fast, modern, information-rich Windows task manager**
+
+This application is a modified copy of the open-source project [Argus](https://github.com/Ray-lea/Argus), released under the AGPL-3.0-or-later licence.
 
 <!-- languages:start · node scripts/lang-bar.mjs -->
 <p align="center">

@@ -2,9 +2,11 @@
 
 <img src="../resources/logo.svg" width="112" height="112" alt="Argus 標誌">
 
-# Argus
+# OmniTask
 
 **快速、現代、資訊豐富的 Windows 工作管理員**
+
+本程式基於開源專案 [Argus](https://github.com/Ray-lea/Argus) 修改，依 AGPL-3.0-or-later 授權條款發布。
 
 <!-- languages:start · node scripts/lang-bar.mjs -->
 <p align="center">

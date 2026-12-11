@@ -333,7 +333,10 @@
         "interval": "Otimização agendada",
         "idle": "Otimização em inatividade"
       },
-      "note": "Esvaziar a lista de espera e reduzir o cache exigem executar o Argus como administrador; um conjunto de trabalho reduzido é lido novamente, o que pode deixar o programa mais lento por um instante."
+      "note": "Esvaziar a lista de espera e reduzir o cache exigem executar o Argus como administrador; um conjunto de trabalho reduzido é lido novamente, o que pode deixar o programa mais lento por um instante.",
+      "cleanup": "O que cada passagem limpa",
+      "deepStandby": "Esvaziamento completo da lista de espera",
+      "skipActive": "Ignorar os programas na tela"
     }
   },
   "disk": {

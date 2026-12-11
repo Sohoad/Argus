@@ -2,9 +2,11 @@
 
 <img src="../resources/logo.svg" width="112" height="112" alt="Argus のロゴ">
 
-# Argus
+# OmniTask
 
 **高速でモダンな、情報豊富な Windows タスク マネージャー**
+
+本アプリケーションはオープンソースプロジェクト [Argus](https://github.com/Ray-lea/Argus) を改変したもので、AGPL-3.0-or-later ライセンスで公開しています。
 
 <!-- languages:start · node scripts/lang-bar.mjs -->
 <p align="center">

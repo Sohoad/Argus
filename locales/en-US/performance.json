@@ -329,7 +329,10 @@
         "interval": "Scheduled pass",
         "idle": "Idle pass"
       },
-      "note": "Emptying the standby list and trimming the file cache need Argus to run as an administrator; a trimmed working set is read back as the program runs, which can be slower for a moment."
+      "note": "Emptying the standby list and trimming the file cache need Argus to run as an administrator; a trimmed working set is read back as the program runs, which can be slower for a moment.",
+      "cleanup": "What a pass cleans",
+      "deepStandby": "Deep standby purge",
+      "skipActive": "Leave programs on screen alone"
     }
   },
   "disk": {

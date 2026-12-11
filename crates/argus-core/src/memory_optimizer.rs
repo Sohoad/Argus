@@ -14,9 +14,11 @@
 //! holds the list, and reading it again through Toolhelp would cost more than
 //! the pass itself on a machine with many processes.
 
+use std::collections::HashSet;
 use std::time::{Duration, Instant};
 
 use windows::Wdk::System::SystemInformation::SYSTEM_INFORMATION_CLASS;
+use windows::Win32::Foundation::HANDLE;
 use windows::Win32::Security::{SE_INCREASE_QUOTA_NAME, SE_PROF_SINGLE_PROCESS_NAME};
 use windows::Win32::System::Memory::SetSystemFileCacheSize;
 use windows::Win32::System::ProcessStatus::{
@@ -24,7 +26,8 @@ use windows::Win32::System::ProcessStatus::{
 };
 use windows::Win32::System::SystemInformation::{GlobalMemoryStatusEx, MEMORYSTATUSEX};
 use windows::Win32::System::Threading::{
-    GetCurrentProcessId, OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION, PROCESS_SET_QUOTA,
+    GetCurrentProcessId, OpenProcess, PROCESS_NAME_WIN32, PROCESS_QUERY_LIMITED_INFORMATION,
+    PROCESS_SET_QUOTA, QueryFullProcessImageNameW,
 };
 
 use crate::util::OwnedHandle;
@@ -37,8 +40,17 @@ pub struct OptimizeOptions {
     pub trim_working_sets: bool,
     /// Empty the standby list (`MemoryPurgeStandbyList`).
     pub purge_standby: bool,
+    /// Empty every standby page rather than only the low-priority ones.
+    /// The low-priority list holds pages Windows would drop first anyway, so
+    /// clearing it costs little; the rest is the file cache programs are
+    /// about to read, which a deep purge makes them read from disk again.
+    pub deep_standby: bool,
     /// Shrink the system file cache (`SetSystemFileCacheSize`).
     pub trim_file_cache: bool,
+    /// Leave processes with a window on screen alone. A program the user is
+    /// looking at faults its pages straight back, so trimming it costs the
+    /// faults and returns nothing that lasts.
+    pub skip_active: bool,
     /// Processes whose working set is smaller than this are left alone:
     /// trimming a handful of pages costs more in page faults than it returns.
     /// Zero trims every process.
@@ -50,10 +62,12 @@ impl Default for OptimizeOptions {
         Self {
             trim_working_sets: true,
             purge_standby: true,
+            deep_standby: false,
             trim_file_cache: false,
-            // The smallest processes hold a few MB; below this a pass mostly
-            // moves the same pages back and forth.
-            min_working_set: 8 << 20,
+            skip_active: true,
+            // Programs below this hold too little to matter, and a pass over
+            // them mostly moves the same pages back and forth.
+            min_working_set: 32 << 20,
         }
     }
 }
@@ -70,7 +84,11 @@ pub struct OptimizeOutcome {
     pub processes_trimmed: u32,
     /// Processes left as they were: too small, protected, or gone.
     pub processes_skipped: u32,
+    /// Processes left alone because they have a window on screen.
+    pub processes_skipped_active: u32,
     pub standby_purged: bool,
+    /// The purge emptied the whole standby list, not just its low-priority part.
+    pub standby_deep: bool,
     pub file_cache_trimmed: bool,
     pub elapsed: Duration,
 }
@@ -144,13 +162,16 @@ pub fn optimize(options: OptimizeOptions, pids: &[u32]) -> OptimizeOutcome {
         ..Default::default()
     };
     if options.trim_working_sets {
-        let (trimmed, skipped, freed) = trim_working_sets(pids, options.min_working_set);
+        let (trimmed, skipped, skipped_active, freed) =
+            trim_working_sets(pids, options.min_working_set, options.skip_active);
         outcome.processes_trimmed = trimmed;
         outcome.processes_skipped = skipped;
+        outcome.processes_skipped_active = skipped_active;
         outcome.working_set_freed = freed;
     }
     if options.purge_standby {
-        outcome.standby_purged = purge_standby_list();
+        outcome.standby_deep = options.deep_standby;
+        outcome.standby_purged = purge_standby_list(options.deep_standby);
     }
     if options.trim_file_cache {
         outcome.file_cache_trimmed = trim_system_file_cache();
@@ -165,17 +186,35 @@ pub fn optimize(options: OptimizeOptions, pids: &[u32]) -> OptimizeOutcome {
     outcome
 }
 
-/// Working sets of `pids`, smallest first? No: the list is walked as given so
-/// the result does not depend on the sampler's order.
-fn trim_working_sets(pids: &[u32], min_working_set: u64) -> (u32, u32, u64) {
+/// Trims the working sets of `pids`, leaving the ones `active` holds alone.
+/// Returns how many were trimmed, how many were skipped for any reason, how
+/// many of those were skipped for having a window on screen, and the bytes
+/// they gave up.
+fn trim_working_sets(
+    pids: &[u32],
+    min_working_set: u64,
+    skip_active: bool,
+) -> (u32, u32, u32, u64) {
     let own = unsafe { GetCurrentProcessId() };
+    let active = if skip_active {
+        active_processes()
+    } else {
+        HashSet::new()
+    };
     let mut trimmed = 0;
     let mut skipped = 0;
+    let mut skipped_active = 0;
     let mut freed = 0u64;
     for &pid in pids {
-        // Argus trims its own working set when hidden (`memory_pressure`), and
-        // an empty working set here would drop the interface's caches mid-draw.
+        // OmniTask trims its own working set when hidden (`memory_pressure`),
+        // and an empty working set here would drop the interface's caches
+        // mid-draw.
         if pid == own || pid <= 4 {
+            continue;
+        }
+        // A program the user can see faults its pages straight back in.
+        if active.contains(&pid) {
+            skipped_active += 1;
             continue;
         }
         let Ok(process) = (unsafe {
@@ -189,6 +228,13 @@ fn trim_working_sets(pids: &[u32], min_working_set: u64) -> (u32, u32, u64) {
             continue;
         };
         let process = OwnedHandle(process);
+        // Session 0 holds the services, and the compositor and the memory
+        // manager are not ours to empty: trimming them slows the whole machine
+        // down and returns pages they ask for again at once.
+        if in_session_zero(process.0) || protected_name(process.0) {
+            skipped += 1;
+            continue;
+        }
         let mut counters = PROCESS_MEMORY_COUNTERS::default();
         let counters_ok = unsafe {
             GetProcessMemoryInfo(
@@ -228,21 +274,96 @@ fn trim_working_sets(pids: &[u32], min_working_set: u64) -> (u32, u32, u64) {
             }
         }
     }
-    (trimmed, skipped, freed)
+    (trimmed, skipped, skipped_active, freed)
+}
+
+/// Whether the process runs in session 0, where Windows runs its services.
+fn in_session_zero(process: HANDLE) -> bool {
+    use windows::Wdk::System::Threading::{NtQueryInformationProcess, PROCESSINFOCLASS};
+    let mut session = 0u32;
+    let mut returned = 0u32;
+    // `ProcessSessionInformation`, one ULONG.
+    let status = unsafe {
+        NtQueryInformationProcess(
+            process,
+            PROCESSINFOCLASS(24),
+            (&mut session as *mut u32).cast(),
+            std::mem::size_of::<u32>() as u32,
+            &mut returned,
+        )
+    };
+    status.is_ok() && session == 0
+}
+
+/// Whether the process is one a pass must leave alone whatever its session:
+/// the desktop compositor, the memory manager and the kernel's own processes.
+fn protected_name(process: HANDLE) -> bool {
+    use windows::core::PWSTR;
+    let mut buffer = [0u16; 512];
+    let mut len = buffer.len() as u32;
+    if unsafe {
+        QueryFullProcessImageNameW(
+            process,
+            PROCESS_NAME_WIN32,
+            PWSTR(buffer.as_mut_ptr()),
+            &mut len,
+        )
+    }
+    .is_err()
+    {
+        return false;
+    }
+    let path = String::from_utf16_lossy(&buffer[..len as usize]);
+    let file = path
+        .rsplit('\\')
+        .next()
+        .unwrap_or_default()
+        .to_ascii_lowercase();
+    matches!(
+        file.as_str(),
+        "dwm.exe" | "memory compression" | "system" | "registry" | "smss.exe" | "csrss.exe"
+    )
+}
+
+/// Processes with a window on screen: those whose windows the taskbar shows,
+/// and whichever one has the focus. Trimming them returns pages they fault
+/// back at once, so a pass leaves them out by default.
+fn active_processes() -> HashSet<u32> {
+    use windows::Win32::UI::WindowsAndMessaging::{GetForegroundWindow, GetWindowThreadProcessId};
+    let mut pids = crate::app_windows::owners();
+    unsafe {
+        let window = GetForegroundWindow();
+        if !window.is_invalid() {
+            let mut pid = 0u32;
+            GetWindowThreadProcessId(window, Some(&mut pid));
+            if pid != 0 {
+                pids.insert(pid);
+            }
+        }
+    }
+    pids
 }
 
 /// `SYSTEM_MEMORY_LIST_COMMAND::MemoryPurgeStandbyList`.
 const MEMORY_PURGE_STANDBY_LIST: u32 = 4;
+/// `SYSTEM_MEMORY_LIST_COMMAND::MemoryPurgeLowPriorityStandbyList`: the pages
+/// Windows would reuse last are dropped, the rest of the cache stays.
+const MEMORY_PURGE_LOW_PRIORITY_STANDBY_LIST: u32 = 5;
 /// `SystemMemoryListInformation`, the class the command is sent to.
 const SYSTEM_MEMORY_LIST_INFORMATION: SYSTEM_INFORMATION_CLASS = SYSTEM_INFORMATION_CLASS(80);
 
-/// Empties the standby list. Needs `SeProfileSingleProcessPrivilege`, which
-/// only an elevated process holds; standard rights report false.
-fn purge_standby_list() -> bool {
+/// Empties the standby list, or its low-priority part when `deep` is false.
+/// Needs `SeProfileSingleProcessPrivilege`, which only an elevated process
+/// holds; standard rights report false.
+fn purge_standby_list(deep: bool) -> bool {
     if !crate::privilege::enable_privilege(SE_PROF_SINGLE_PROCESS_NAME) {
         return false;
     }
-    let command = MEMORY_PURGE_STANDBY_LIST;
+    let command = if deep {
+        MEMORY_PURGE_STANDBY_LIST
+    } else {
+        MEMORY_PURGE_LOW_PRIORITY_STANDBY_LIST
+    };
     let status = unsafe {
         crate::nt::NtSetSystemInformation(
             SYSTEM_MEMORY_LIST_INFORMATION,
@@ -285,7 +406,9 @@ mod tests {
         let options = OptimizeOptions::default();
         assert!(options.trim_working_sets && options.purge_standby);
         assert!(!options.trim_file_cache);
-        assert_eq!(options.min_working_set, 8 << 20);
+        // A shallow purge and a pass that leaves the programs on screen alone.
+        assert!(!options.deep_standby && options.skip_active);
+        assert_eq!(options.min_working_set, 32 << 20);
     }
 
     #[test]
@@ -328,6 +451,7 @@ mod tests {
                 purge_standby: false,
                 trim_file_cache: false,
                 min_working_set: 0,
+                ..Default::default()
             },
             &[],
         );
@@ -345,7 +469,9 @@ mod tests {
                 trim_working_sets: true,
                 purge_standby: false,
                 trim_file_cache: false,
+                skip_active: false,
                 min_working_set: u64::MAX,
+                ..Default::default()
             },
             &[u32::MAX - 1],
         );

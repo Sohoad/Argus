@@ -657,6 +657,11 @@
       "paused": "Muestreo en pausa",
       "sensorReadings": "Estado de los sensores en la instantánea",
       "row": "{name}: {value}"
+    },
+    "fork": {
+      "title": "Basado en Argus",
+      "desc": "Esta aplicación es una copia modificada del proyecto de código abierto Argus, publicada bajo la licencia AGPL-3.0-or-later.",
+      "open": "Ver el proyecto original"
     }
   },
   "sensors": {

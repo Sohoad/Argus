@@ -362,6 +362,10 @@ pub fn execute(host: &Host, command: AppCommand) -> Result<AppReply, HostActionE
             commands::open_repository()?;
             Ok(AppReply::Unit)
         }
+        AppCommand::OpenUpstream => {
+            commands::open_upstream()?;
+            Ok(AppReply::Unit)
+        }
         AppCommand::OpenDownloadPage => {
             commands::open_download_page()?;
             Ok(AppReply::Unit)

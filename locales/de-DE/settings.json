@@ -650,6 +650,11 @@
       "paused": "Abtastung pausiert",
       "sensorReadings": "Sensorstatus in der Momentaufnahme",
       "row": "{name}: {value}"
+    },
+    "fork": {
+      "title": "Auf Argus basierend",
+      "desc": "Diese Anwendung ist eine geänderte Fassung des Open-Source-Projekts Argus und wird unter der Lizenz AGPL-3.0-or-later veröffentlicht.",
+      "open": "Originalprojekt ansehen"
     }
   },
   "sensors": {

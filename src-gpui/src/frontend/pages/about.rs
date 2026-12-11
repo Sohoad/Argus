@@ -339,6 +339,7 @@ impl Desktop {
             .flex_shrink_0()
             .gap(px(4.))
             .child(hero)
+            .child(self.fork_notice(cx))
             .child(self.project_links(narrow, cx))
             .child(
                 div()
@@ -350,6 +351,36 @@ impl Desktop {
             )
             .children(cards)
             .into_any_element()
+    }
+
+    /// The notice that this build is a modified copy of the upstream project,
+    /// with a way to reach it: the licence asks a modified version to say so.
+    fn fork_notice(&mut self, cx: &mut Context<Self>) -> AnyElement {
+        self.setting(
+            "fork",
+            self.glyph("GithubIcon"),
+            label("settings.about.fork.title"),
+            Some(label("settings.about.fork.desc").into_any_element()),
+            None,
+            vec![
+                self.btn(
+                    "fork-open",
+                    label("settings.about.fork.open"),
+                    Some("ExternalIcon"),
+                    Tone::Plain,
+                )
+                .on_click(cx.listener(|this, _, window, cx| {
+                    this.request(
+                        crate::app_command::AppCommand::OpenUpstream,
+                        None,
+                        crate::app_command::RequestMeta::default(),
+                        window,
+                        cx,
+                    )
+                }))
+                .into_any_element(),
+            ],
+        )
     }
 
     /// The project's repository on GitHub, under GitHub's mark in ink. A whole

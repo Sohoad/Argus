@@ -307,7 +307,30 @@
     "formFactor": "Bauform",
     "onboard": "Onboard",
     "type": "Typ",
-    "reserved": "Für Hardware reserviert"
+    "reserved": "Für Hardware reserviert",
+    "optimizer": {
+      "title": "Speicheroptimierung",
+      "run": "Jetzt optimieren",
+      "running": "Wird optimiert…",
+      "never": "Noch nicht optimiert",
+      "lastFreed": "{value} in {processes} Prozessen freigegeben",
+      "trimWorkingSets": "Arbeitsspeicher der Prozesse kürzen",
+      "purgeStandby": "Standbyliste leeren",
+      "trimFileCache": "Dateisystemcache kürzen",
+      "auto": "Automatisch optimieren",
+      "threshold": "Wenn der Speicher",
+      "interval": "Nach Zeitplan",
+      "idle": "Im Leerlauf",
+      "off": "Aus",
+      "every": "Alle {count} Min.",
+      "idleAfter": "Nach {count} Min. Leerlauf",
+      "trigger": {
+        "threshold": "Speichergrenze erreicht",
+        "interval": "Geplante Optimierung",
+        "idle": "Leerlauf-Optimierung"
+      },
+      "note": "Standbyliste und Dateicache lassen sich nur als Administrator leeren beziehungsweise kürzen; ein gekürzter Arbeitsspeicher wird bei Bedarf neu gelesen, was kurzzeitig langsamer sein kann."
+    }
   },
   "disk": {
     "performanceUnavailable": "Festplattenleistungsindikatoren sind vorübergehend nicht verfügbar.",

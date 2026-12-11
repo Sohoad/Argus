@@ -265,7 +265,7 @@ For external contributors' pull requests, credit the contributor and PR at the e
 In Simplified Chinese, Traditional Chinese, and Japanese, use full-width parentheses and `、` between multiple contributors:
 
 ```markdown
-（[@username](https://github.com/username) [#number](https://github.com/Ray-lea/Argus/pull/number)）
+（[@username](https://github.com/username) [#number](https://github.com/Sohoad/Argus/pull/number)）
 ```
 
 In other languages, precede with a space, use ASCII parentheses, and separate multiple contributors with a comma followed by a space:
@@ -274,7 +274,7 @@ In other languages, precede with a space, use ASCII parentheses, and separate mu
 ([@username](...) [#number](...))
 ```
 
-Link related issues at the end using `https://github.com/Ray-lea/Argus/issues/number` with the same parentheses and separators; combine contributor and issue links inside the same pair of parentheses when both apply.
+Link related issues at the end using `https://github.com/Sohoad/Argus/issues/number` with the same parentheses and separators; combine contributor and issue links inside the same pair of parentheses when both apply.
 
 ### Per-Language Changelogs
 
@@ -665,7 +665,7 @@ Mark the broken release as Pre-release, restore the previous stable release as L
 
    ```bash
    gh release view --json tagName                                                   # Should be the previous stable release
-   curl -sL https://github.com/Ray-lea/Argus/releases/latest/download/latest.json   # version should match the previous release
+   curl -sL https://github.com/Sohoad/Argus/releases/latest/download/latest.json   # version should match the previous release
    ```
 
 GitHub excludes Pre-releases from Latest, so `releases/latest/download/` immediately points back to the previous stable release's `latest.json` and `beta.json`, and older clients see "up to date".
@@ -718,16 +718,16 @@ Because the latest stable release's `latest.json` has the same contents as its o
 3. Look up asset IDs, rename the existing `beta.json` to `beta.json.previous`, rename `beta.json.next` to `beta.json`, and delete `beta.json.previous`. Do not use `--clobber`, which deletes `beta.json` before uploading and leaves the channel without a manifest if upload fails:
 
    ```bash
-   gh api repos/Ray-lea/Argus/releases/tags/vX.Y.W --jq '.assets[] | "\(.id) \(.name)"'
-   gh api -X PATCH repos/Ray-lea/Argus/releases/assets/<beta.json-id> -f name=beta.json.previous
-   gh api -X PATCH repos/Ray-lea/Argus/releases/assets/<beta.json.next-id> -f name=beta.json
+   gh api repos/Sohoad/Argus/releases/tags/vX.Y.W --jq '.assets[] | "\(.id) \(.name)"'
+   gh api -X PATCH repos/Sohoad/Argus/releases/assets/<beta.json-id> -f name=beta.json.previous
+   gh api -X PATCH repos/Sohoad/Argus/releases/assets/<beta.json.next-id> -f name=beta.json
    gh release delete-asset vX.Y.W beta.json.previous --yes
    ```
 
 4. Confirm the beta manifest has reverted to the stable release:
 
    ```bash
-   curl -sL https://github.com/Ray-lea/Argus/releases/latest/download/beta.json   # version should match the stable release
+   curl -sL https://github.com/Sohoad/Argus/releases/latest/download/beta.json   # version should match the stable release
    ```
 
 [Already-Downloaded Updates](#already-downloaded-updates) and [Syncing Mirrors and Proxies](#syncing-mirrors-and-proxies) apply equally to beta-channel users. Publishing the next fixed beta or stable release updates `beta.json` again via `release.yml`.

@@ -25,16 +25,12 @@
 </p>
 <!-- languages:end -->
 
-<a href="https://argustask.com/zh-TW/"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/website/zh-TW-dark.svg"><img src="../docs/images/website/zh-TW-light.svg" alt="官網與線上體驗"></picture></a>
 
-[![最新版本](https://img.shields.io/github/v/release/Ray-lea/Argus?include_prereleases&sort=semver&label=Release&color=2f80ed)](https://github.com/Ray-lea/Argus/releases)
-[![下載次數](https://img.shields.io/github/downloads/Ray-lea/Argus/total?label=Downloads&color=2ea44f)](https://github.com/Ray-lea/Argus/releases)
+[![最新版本](https://img.shields.io/github/v/release/Sohoad/Argus?include_prereleases&sort=semver&label=Release&color=2f80ed)](https://github.com/Sohoad/Argus/releases)
+[![下載次數](https://img.shields.io/github/downloads/Sohoad/Argus/total?label=Downloads&color=2ea44f)](https://github.com/Sohoad/Argus/releases)
 [![平台](https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011%20(x64%20%C2%B7%20ARM64)-0078D4)](#system-requirements)
 [![授權條款](https://img.shields.io/badge/License-AGPL--3.0--or--later-A42E2B?logo=gnu&logoColor=white)](../LICENSE)
 
-<a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily" alt="Ray-lea/Argus | Trendshift" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily?language=Rust" alt="Ray-lea/Argus | Trendshift Rust" width="250" height="55"/></a>
-<a href="https://upstar.dev/r/Ray-lea/Argus"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/Ray-lea/Argus/day/windows-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Windows, December 6, 2026" src="https://upstar.dev/badge/Ray-lea/Argus/day/windows.svg" width="250" height="55"></picture></a>
 
 [功能](#features) · [比較](#comparison) · [下載](#download) · [文件](#documentation) · [交流與意見反應](#community)
 
@@ -124,13 +120,12 @@ AI 用戶端只能讀取資料，無法結束處理程序或變更設定；不�
 
 </details>
 
-<sub>受 README 篇幅與圖片格式所限，以上示範為依據程式介面重新繪製的簡化示意，所示處理程序與資料均為範例，僅供參考；實際介面與功能以程式為準。在 [官方網站](https://argustask.com/zh-TW/) 可直接透過瀏覽器體驗完整介面與功能導覽，無需下載安裝。</sub>
 
 <a id="download"></a>
 
 ## 📦 下載
 
-可在 [GitHub Releases](https://github.com/Ray-lea/Argus/releases/latest) 或[官網下載頁](https://argustask.com/zh-TW/download/)取得最新版本。
+可在 [GitHub Releases](https://github.com/Sohoad/Argus/releases/latest) 取得最新版本。
 
 安裝版與免安裝版的差異、下載驗證與更新方式見[安裝與更新](../docs/start/install.md)（簡體中文）。
 
@@ -163,7 +158,7 @@ AI 用戶端只能讀取資料，無法結束處理程序或變更設定；不�
 
 ## 📚 文件
 
-詳細文件使用簡體中文，可瀏覽[線上文件](https://argustask.com/docs/)（含穩定版與開發版）。
+詳細文件使用簡體中文，可瀏覽[線上文件](https://github.com/Sohoad/Argus/tree/main/docs)（含穩定版與開發版）。
 
 | 文件 | 內容概覽 |
 | --- | --- |
@@ -179,9 +174,9 @@ AI 用戶端只能讀取資料，無法結束處理程序或變更設定；不�
 
 ## 💬 交流與意見反應
 
-[![GitHub 討論區](https://img.shields.io/badge/GitHub-%E8%A8%8E%E8%AB%96%E5%8D%80-181717?logo=github&logoColor=white)](https://github.com/Ray-lea/Argus/discussions) [![QQ 群組 453803497](https://img.shields.io/badge/QQ-453803497-12B7F5?logo=qq&logoColor=white)](https://qm.qq.com/q/97YqJAQRNK) [![Telegram 頻道 @argustask](https://img.shields.io/badge/Telegram-%40argustask-26A5E4?logo=telegram&logoColor=white)](https://t.me/argustask)
+[![GitHub Issues](https://img.shields.io/badge/GitHub-Issues-181717?logo=github&logoColor=white)](https://github.com/Sohoad/Argus/issues)
 
-使用問題可在 [GitHub 討論區](https://github.com/Ray-lea/Argus/discussions/categories/q-a)提問。也歡迎加入 QQ 群組回報問題、提出建議或交流使用心得，或加入 Telegram 頻道取得版本更新與專案動態。也可透過應用程式的「關於 → 加入 QQ 群」或「關於 → 加入頻道」開啟。
+使用問題可在 [GitHub Issues](https://github.com/Sohoad/Argus/issues) 提問。
 
 <a id="build-from-source"></a>
 
@@ -257,10 +252,10 @@ Argus 建構於以下開放原始碼專案之上，謹致謝忱：
 
 若 Argus 對日常使用有所幫助，歡迎在 GitHub 上加上星標，支持專案並協助更多使用者發現 Argus。
 
-<a href="https://www.star-history.com/#Ray-lea/Argus&Date">
+<a href="https://www.star-history.com/#Sohoad/Argus&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Ray-lea/Argus&type=Date&theme=dark">
-    <img src="https://api.star-history.com/svg?repos=Ray-lea/Argus&type=Date" alt="Argus 的 Star 數量變化">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Sohoad/Argus&type=Date&theme=dark">
+    <img src="https://api.star-history.com/svg?repos=Sohoad/Argus&type=Date" alt="Argus 的 Star 數量變化">
   </picture>
 </a>
 
@@ -269,7 +264,7 @@ Argus 建構於以下開放原始碼專案之上，謹致謝忱：
 <a href="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors?repo_id=1415551131&limit=30" target="_blank" style="display: block" align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=dark" width="655" height="auto">
-    <img alt="Active Contributors of Ray-lea/Argus - Last 28 days" src="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=light" width="655" height="auto">
+    <img alt="Active Contributors of Sohoad/Argus - Last 28 days" src="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=light" width="655" height="auto">
   </picture>
 </a>
 

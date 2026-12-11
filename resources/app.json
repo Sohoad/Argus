@@ -4,11 +4,11 @@
   "identifier": "dev.argus.taskmanager",
   "publisher": "Argus contributors",
   "copyright": "© 2026 Argus contributors",
-  "homepage": "https://argustask.com",
+  "homepage": "https://github.com/Sohoad/Argus",
   "community": {
-    "url": "https://qm.qq.com/q/97YqJAQRNK",
-    "group": "453803497",
-    "channel": "https://t.me/argustask"
+    "url": "https://github.com/Sohoad/Argus/issues",
+    "group": "",
+    "channel": "https://github.com/Sohoad/Argus/discussions"
   },
   "window": {
     "width": 1000,

@@ -8,7 +8,7 @@ import { Readable, Transform } from "node:stream";
 import { pipeline } from "node:stream/promises";
 import { setTimeout as delay } from "node:timers/promises";
 
-export const repo = "https://github.com/Ray-lea/Argus";
+export const repo = "https://github.com/Sohoad/Argus";
 export const origin = "https://argustask.com";
 export const downloadOrigin = "https://dl.argustask.com";
 export const feedOrigin = "https://update.argustask.com";
@@ -139,7 +139,7 @@ function verify(root, version, path, signature) {
 export async function repositoryStats() {
   const [info, releases] = await Promise.all(
     ["", "/releases?per_page=100"].map(async (path) =>
-      JSON.parse(await smallText("https://api.github.com/repos/Ray-lea/Argus" + path)),
+      JSON.parse(await smallText("https://api.github.com/repos/Sohoad/Argus" + path)),
     ),
   );
   const published = releases.filter((r) => !r.draft);
@@ -161,7 +161,7 @@ export async function repositoryStats() {
 export async function buildRelease(root, cache, downloads, feeds) {
   const release = JSON.parse(
     await smallText(
-      "https://api.github.com/repos/Ray-lea/Argus/releases/latest",
+      "https://api.github.com/repos/Sohoad/Argus/releases/latest",
     ),
   );
   const tag = release.tag_name;

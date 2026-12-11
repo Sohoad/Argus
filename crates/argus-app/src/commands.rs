@@ -1388,10 +1388,6 @@ pub fn open_sensor_driver_page(shell: &dyn ShellPort) -> Result<(), String> {
     shell.open_url("https://pawnio.eu/")
 }
 
-pub fn open_homepage(shell: &dyn ShellPort) -> Result<(), String> {
-    shell.open_url(homepage())
-}
-
 pub fn open_repository(shell: &dyn ShellPort, repository: &str) -> Result<(), String> {
     shell.open_url(repository)
 }
@@ -1416,22 +1412,6 @@ pub fn open_project_page(
 
 pub fn open_latest_release(shell: &dyn ShellPort, repository: &str) -> Result<(), String> {
     shell.open_url(&format!("{repository}/releases/latest"))
-}
-
-pub fn open_community(shell: &dyn ShellPort) -> Result<(), String> {
-    shell.open_url(
-        manifest()["community"]["url"]
-            .as_str()
-            .expect("community URL"),
-    )
-}
-
-pub fn open_channel(shell: &dyn ShellPort) -> Result<(), String> {
-    shell.open_url(
-        manifest()["community"]["channel"]
-            .as_str()
-            .expect("channel URL"),
-    )
 }
 
 pub fn open_log_dir(shell: &dyn ShellPort, app_log_dir: &Path) -> Result<(), String> {

@@ -25,16 +25,12 @@
 </p>
 <!-- languages:end -->
 
-<a href="https://argustask.com/ko/"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/website/ko-dark.svg"><img src="../docs/images/website/ko-light.svg" alt="공식 웹 사이트 및 라이브 데모"></picture></a>
 
-[![최신 버전](https://img.shields.io/github/v/release/Ray-lea/Argus?include_prereleases=&sort=semver&label=%EC%B5%9C%EC%8B%A0+%EB%B2%84%EC%A0%84&color=2f80ed)](https://github.com/Ray-lea/Argus/releases)
-[![다운로드](https://img.shields.io/github/downloads/Ray-lea/Argus/total?label=%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C&color=2ea44f)](https://github.com/Ray-lea/Argus/releases)
+[![최신 버전](https://img.shields.io/github/v/release/Sohoad/Argus?include_prereleases=&sort=semver&label=%EC%B5%9C%EC%8B%A0+%EB%B2%84%EC%A0%84&color=2f80ed)](https://github.com/Sohoad/Argus/releases)
+[![다운로드](https://img.shields.io/github/downloads/Sohoad/Argus/total?label=%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C&color=2ea44f)](https://github.com/Sohoad/Argus/releases)
 [![플랫폼](https://img.shields.io/static/v1?label=%ED%94%8C%EB%9E%AB%ED%8F%BC&message=Windows+10+%2F+11+(x64+%C2%B7+ARM64)&color=0078D4)](#system-requirements)
 [![라이선스](https://img.shields.io/static/v1?label=%EB%9D%BC%EC%9D%B4%EC%84%A0%EC%8A%A4&message=AGPL-3.0-or-later&color=A42E2B&logo=gnu&logoColor=white)](../LICENSE)
 
-<a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily" alt="Ray-lea/Argus | Trendshift" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily?language=Rust" alt="Ray-lea/Argus | Trendshift Rust" width="250" height="55"/></a>
-<a href="https://upstar.dev/r/Ray-lea/Argus"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/Ray-lea/Argus/day/windows-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Windows, December 6, 2026" src="https://upstar.dev/badge/Ray-lea/Argus/day/windows.svg" width="250" height="55"></picture></a>
 
 [주요 기능](#features) · [비교](#comparison) · [다운로드](#download) · [문서](#documentation) · [커뮤니티](#community)
 
@@ -126,13 +122,12 @@ AI 클라이언트는 데이터를 읽기만 할 수 있으며 프로세스를 �
 
 </details>
 
-<sub>README의 공간과 이미지 형식 제약으로 인해 위 데모는 프로그램 화면을 바탕으로 단순화해 다시 그린 예시이며, 표시된 프로세스와 데이터는 참고용 가상 값입니다. 실제 화면과 기능은 프로그램을 기준으로 합니다. [공식 웹 사이트](https://argustask.com/ko/)에서 설치 없이 브라우저로 인터페이스를 직접 조작하고 기능 둘러보기를 체험할 수 있습니다.</sub>
 
 <a id="download"></a>
 
 ## 📦 다운로드
 
-최신 버전은 [GitHub Releases](https://github.com/Ray-lea/Argus/releases/latest) 또는 [공식 다운로드 페이지](https://argustask.com/ko/download/)에서 받을 수 있습니다.
+최신 버전은 [GitHub Releases](https://github.com/Sohoad/Argus/releases/latest)에서 받을 수 있습니다.
 
 설치 버전과 포터블 버전의 차이, 다운로드 확인 및 업데이트 방법은 [설치 및 업데이트](../docs-en/start/install.md)(영어)를 참고하세요.
 
@@ -165,7 +160,7 @@ AI 클라이언트는 데이터를 읽기만 할 수 있으며 프로세스를 �
 
 ## 📚 문서
 
-상세 문서는 영어로 작성되어 있으며, [온라인 문서](https://argustask.com/en/docs/)에서 안정 버전과 개발 버전 문서를 볼 수 있습니다.
+상세 문서는 영어로 작성되어 있으며, [온라인 문서](https://github.com/Sohoad/Argus/tree/main/docs)에서 안정 버전과 개발 버전 문서를 볼 수 있습니다.
 
 | 문서 | 내용 요약 |
 | --- | --- |
@@ -181,9 +176,9 @@ AI 클라이언트는 데이터를 읽기만 할 수 있으며 프로세스를 �
 
 ## 💬 커뮤니티
 
-[![GitHub Discussions](https://img.shields.io/badge/GitHub-Discussions-181717?logo=github&logoColor=white)](https://github.com/Ray-lea/Argus/discussions) [![QQ 그룹 453803497](https://img.shields.io/badge/QQ-453803497-12B7F5?logo=qq&logoColor=white)](https://qm.qq.com/q/97YqJAQRNK) [![Telegram 채널 @argustask](https://img.shields.io/badge/Telegram-%40argustask-26A5E4?logo=telegram&logoColor=white)](https://t.me/argustask)
+[![GitHub Issues](https://img.shields.io/badge/GitHub-Issues-181717?logo=github&logoColor=white)](https://github.com/Sohoad/Argus/issues)
 
-사용 방법에 관한 질문은 [GitHub Discussions](https://github.com/Ray-lea/Argus/discussions/categories/q-a)에서 할 수 있습니다. 중국어 QQ 그룹에서 문제를 제보하거나 기능을 제안하고 사용 경험을 나눌 수 있으며, Telegram 채널에서 새 버전과 프로젝트 소식을 받아 볼 수 있습니다. 앱 안의 **앱 정보 → QQ 그룹 참여** 또는 **앱 정보 → 채널 참여**에서도 열 수 있습니다.
+사용 방법에 관한 질문은 [GitHub Issues](https://github.com/Sohoad/Argus/issues)에서 할 수 있습니다.
 
 <a id="build-from-source"></a>
 
@@ -267,10 +262,10 @@ Argus는 다음 오픈 소스 프로젝트를 바탕으로 만들어졌습니다
 
 일상적인 작업에 Argus가 도움이 된다면 GitHub에서 Star를 눌러 응원해 주세요. 프로젝트를 직접 후원하고 더 많은 사용자에게 알리는 데 큰 도움이 됩니다.
 
-<a href="https://www.star-history.com/#Ray-lea/Argus&Date">
+<a href="https://www.star-history.com/#Sohoad/Argus&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Ray-lea/Argus&type=Date&theme=dark">
-    <img src="https://api.star-history.com/svg?repos=Ray-lea/Argus&type=Date" alt="Argus의 GitHub Star 추이">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Sohoad/Argus&type=Date&theme=dark">
+    <img src="https://api.star-history.com/svg?repos=Sohoad/Argus&type=Date" alt="Argus의 GitHub Star 추이">
   </picture>
 </a>
 
@@ -279,7 +274,7 @@ Argus는 다음 오픈 소스 프로젝트를 바탕으로 만들어졌습니다
 <a href="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors?repo_id=1415551131&limit=30" target="_blank" style="display: block" align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=dark" width="655" height="auto">
-    <img alt="Active Contributors of Ray-lea/Argus - Last 28 days" src="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=light" width="655" height="auto">
+    <img alt="Active Contributors of Sohoad/Argus - Last 28 days" src="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=light" width="655" height="auto">
   </picture>
 </a>
 

@@ -24,7 +24,7 @@ Artifact configuration requirements:
 - Foundation subscriptions auto-generate signing descriptions, so `authenticode-sign` does not set `description` or `description-url`.
 - Only the specified Argus binaries are signed; third-party PawnIO or NSIS components are not re-signed.
 
-When enabling trusted build verification, bind GitHub.com to the project and set the repository URL to `https://github.com/Ray-lea/Argus`. Existing organization origin restrictions and approval rules continue to apply.
+When enabling trusted build verification, bind GitHub.com to the project and set the repository URL to `https://github.com/Sohoad/Argus`. Existing organization origin restrictions and approval rules continue to apply.
 
 ## Test Workflow
 

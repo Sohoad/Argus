@@ -311,7 +311,30 @@
     "formFactor": "Factor de forma",
     "onboard": "Integrada",
     "type": "Tipo",
-    "reserved": "Reservada para hardware"
+    "reserved": "Reservada para hardware",
+    "optimizer": {
+      "title": "Optimización de memoria",
+      "run": "Optimizar ahora",
+      "running": "Optimizando…",
+      "never": "Aún no se ha optimizado",
+      "lastFreed": "Se liberaron {value} en {processes} procesos",
+      "trimWorkingSets": "Reducir los conjuntos de trabajo",
+      "purgeStandby": "Vaciar la lista de reserva",
+      "trimFileCache": "Reducir la caché de archivos",
+      "auto": "Optimizar automáticamente",
+      "threshold": "Cuando la memoria llegue a",
+      "interval": "Con un intervalo",
+      "idle": "Mientras está inactivo",
+      "off": "Desactivado",
+      "every": "Cada {count} min",
+      "idleAfter": "Tras {count} min inactivo",
+      "trigger": {
+        "threshold": "La memoria alcanzó el umbral",
+        "interval": "Limpieza programada",
+        "idle": "Limpieza en inactividad"
+      },
+      "note": "Vaciar la lista de reserva y reducir la caché requieren ejecutar Argus como administrador; un conjunto de trabajo reducido se vuelve a leer, lo que puede ir más lento un momento."
+    }
   },
   "disk": {
     "performanceUnavailable": "Los contadores de rendimiento del disco no están disponibles temporalmente.",

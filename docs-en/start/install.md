@@ -31,7 +31,7 @@ Both editions share the same settings and history data, so switching from the po
 
 ## Download and verification
 
-Download the latest stable release from the [official download page](https://argustask.com/download/) or any release from [GitHub Releases](https://github.com/Ray-lea/Argus/releases). Every release includes a `SHA256SUMS.txt` file listing the SHA-256 checksums for all published files.
+Download the latest stable release or any earlier one from [GitHub Releases](https://github.com/Sohoad/Argus/releases). Every release includes a `SHA256SUMS.txt` file listing the SHA-256 checksums for all published files.
 
 Depending on whether you downloaded the x64 or ARM64 installer, run the corresponding command in PowerShell to compute its SHA-256 hash and compare it with `SHA256SUMS.txt`:
 

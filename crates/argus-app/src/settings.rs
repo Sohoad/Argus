@@ -325,7 +325,11 @@ impl Default for Settings {
             history_processes: Recording::default().processes,
             kernel_sensors: false,
             ai_access: false,
-            update_check: true,
+            // This fork publishes no signed releases of its own: the update
+            // key in `resources/app.json` is the upstream project's, so a
+            // check would find nothing it could install. Off until the fork
+            // has a release channel with its own key.
+            update_check: false,
             update_notify: true,
             update_channel: UpdateChannel::default(),
             update_route: UpdateRoute::default(),

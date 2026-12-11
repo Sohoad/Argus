@@ -90,7 +90,7 @@ async function fetchText(url, token) {
 async function fetchReleaseFromGitHub(version) {
   const tag = `v${version}`;
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
-  const apiUrl = `https://api.github.com/repos/Ray-lea/Argus/releases/tags/${tag}`;
+  const apiUrl = `https://api.github.com/repos/Sohoad/Argus/releases/tags/${tag}`;
   const release = JSON.parse(await fetchText(apiUrl, token));
   if (release.draft || release.prerelease) {
     throw new Error(

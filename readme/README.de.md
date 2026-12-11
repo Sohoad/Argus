@@ -25,16 +25,12 @@
 </p>
 <!-- languages:end -->
 
-<a href="https://argustask.com/de/"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/website/de-dark.svg"><img src="../docs/images/website/de-light.svg" alt="Website und Live-Demo"></picture></a>
 
-[![Aktuelle Version](https://img.shields.io/github/v/release/Ray-lea/Argus?include_prereleases=&sort=semver&label=Aktuelle+Version&color=2f80ed)](https://github.com/Ray-lea/Argus/releases)
-[![Downloads](https://img.shields.io/github/downloads/Ray-lea/Argus/total?label=Downloads&color=2ea44f)](https://github.com/Ray-lea/Argus/releases)
+[![Aktuelle Version](https://img.shields.io/github/v/release/Sohoad/Argus?include_prereleases=&sort=semver&label=Aktuelle+Version&color=2f80ed)](https://github.com/Sohoad/Argus/releases)
+[![Downloads](https://img.shields.io/github/downloads/Sohoad/Argus/total?label=Downloads&color=2ea44f)](https://github.com/Sohoad/Argus/releases)
 [![Plattform](https://img.shields.io/static/v1?label=Plattform&message=Windows+10+%2F+11+(x64+%C2%B7+ARM64)&color=0078D4)](#system-requirements)
 [![Lizenz](https://img.shields.io/static/v1?label=Lizenz&message=AGPL-3.0-or-later&color=A42E2B&logo=gnu&logoColor=white)](../LICENSE)
 
-<a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily" alt="Ray-lea/Argus | Trendshift" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily?language=Rust" alt="Ray-lea/Argus | Trendshift Rust" width="250" height="55"/></a>
-<a href="https://upstar.dev/r/Ray-lea/Argus"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/Ray-lea/Argus/day/windows-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Windows, December 6, 2026" src="https://upstar.dev/badge/Ray-lea/Argus/day/windows.svg" width="250" height="55"></picture></a>
 
 [Funktionen](#features) · [Vergleich](#comparison) · [Download](#download) · [Dokumentation](#documentation) · [Community](#community)
 
@@ -126,13 +122,12 @@ KI-Clients können nur Daten lesen, aber keine Prozesse beenden oder Einstellung
 
 </details>
 
-<sub>Aufgrund der Platz- und Bildformatgrenzen einer README sind die obigen Demos vereinfachte Nachzeichnungen der Argus-Oberfläche mit Beispielprozessen und -daten. Sie dienen nur zur Orientierung; maßgeblich ist die Anwendung selbst. Die interaktive Oberfläche und die Funktionsübersicht können auf der [offiziellen Website](https://argustask.com/de/) direkt im Browser ausprobiert werden, ohne Installation.</sub>
 
 <a id="download"></a>
 
 ## 📦 Download
 
-Die aktuelle Version steht unter [GitHub Releases](https://github.com/Ray-lea/Argus/releases/latest) oder auf der [offiziellen Downloadseite](https://argustask.com/de/download/) bereit.
+Die aktuelle Version steht unter [GitHub Releases](https://github.com/Sohoad/Argus/releases/latest) bereit.
 
 Die Unterschiede zwischen installierter und portabler Version, die Prüfung der Downloads und Updates beschreibt [Installation und Updates](../docs-en/start/install.md) auf Englisch.
 
@@ -165,7 +160,7 @@ Die vollständige Liste steht unter **Einstellungen → Tastenkombinationen → 
 
 ## 📚 Dokumentation
 
-Die ausführliche Dokumentation ist auf Englisch verfasst. Die [Online-Dokumentation](https://argustask.com/en/docs/) bietet eine stabile und eine Entwicklungsausgabe.
+Die ausführliche Dokumentation ist auf Englisch verfasst. Die [Online-Dokumentation](https://github.com/Sohoad/Argus/tree/main/docs) bietet eine stabile und eine Entwicklungsausgabe.
 
 | Dokument | Inhalt |
 | --- | --- |
@@ -181,9 +176,9 @@ Die ausführliche Dokumentation ist auf Englisch verfasst. Die [Online-Dokumenta
 
 ## 💬 Community
 
-[![GitHub Discussions](https://img.shields.io/badge/GitHub-Discussions-181717?logo=github&logoColor=white)](https://github.com/Ray-lea/Argus/discussions) [![QQ-Gruppe 453803497](https://img.shields.io/badge/QQ-453803497-12B7F5?logo=qq&logoColor=white)](https://qm.qq.com/q/97YqJAQRNK) [![Telegram-Kanal @argustask](https://img.shields.io/badge/Telegram-%40argustask-26A5E4?logo=telegram&logoColor=white)](https://t.me/argustask)
+[![GitHub Issues](https://img.shields.io/badge/GitHub-Issues-181717?logo=github&logoColor=white)](https://github.com/Sohoad/Argus/issues)
 
-Fragen zur Nutzung können in [GitHub Discussions](https://github.com/Ray-lea/Argus/discussions/categories/q-a) gestellt werden. In der chinesischsprachigen QQ-Gruppe können Probleme gemeldet, Funktionen vorgeschlagen und Erfahrungen ausgetauscht werden. Der Telegram-Kanal veröffentlicht Neuigkeiten zu Versionen und zum Projekt. Beide sind auch über **Info → QQ-Gruppe beitreten** und **Info → Kanal beitreten** in Argus erreichbar.
+Fragen zur Nutzung können in [GitHub Issues](https://github.com/Sohoad/Argus/issues) gestellt werden.
 
 <a id="build-from-source"></a>
 
@@ -267,10 +262,10 @@ Vielen Dank an die Community [LINUX DO](https://linux.do/) für ihre Unterstütz
 
 Wenn Argus im Alltag hilfreich ist, unterstützt ein Stern auf GitHub das Projekt und macht es für weitere Interessierte sichtbar.
 
-<a href="https://www.star-history.com/#Ray-lea/Argus&Date">
+<a href="https://www.star-history.com/#Sohoad/Argus&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Ray-lea/Argus&type=Date&theme=dark">
-    <img src="https://api.star-history.com/svg?repos=Ray-lea/Argus&type=Date" alt="Entwicklung der GitHub-Sterne von Argus">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Sohoad/Argus&type=Date&theme=dark">
+    <img src="https://api.star-history.com/svg?repos=Sohoad/Argus&type=Date" alt="Entwicklung der GitHub-Sterne von Argus">
   </picture>
 </a>
 
@@ -279,7 +274,7 @@ Ausgewählt für den [offiziellen App-Showcase von GPUI Kit](https://gpui-kit.co
 <a href="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors?repo_id=1415551131&limit=30" target="_blank" style="display: block" align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=dark" width="655" height="auto">
-    <img alt="Active Contributors of Ray-lea/Argus - Last 28 days" src="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=light" width="655" height="auto">
+    <img alt="Active Contributors of Sohoad/Argus - Last 28 days" src="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=light" width="655" height="auto">
   </picture>
 </a>
 

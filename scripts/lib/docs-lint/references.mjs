@@ -1,7 +1,7 @@
 // References to docs/ from the files of the repository, which `pnpm docs:lint`
 // always checks in full: paths such as docs/guide/settings.md#更新 in any text
 // (AGENTS.md, the changelog, comments in scripts and workflows), the files'
-// addresses on GitHub (https://github.com/Ray-lea/Argus/blob/main/docs/…), and
+// addresses on GitHub (https://github.com/Sohoad/Argus/blob/main/docs/…), and
 // relative links of Markdown files that lead into docs/ (../docs/x.md#y).
 // The file must exist with that case and the anchor must be on the page.
 import { readFileSync } from "node:fs";
@@ -11,7 +11,7 @@ import { isReferenceSource } from "./scope.mjs";
 import { checkTarget, resolveLink } from "./targets.mjs";
 
 const FRAGMENT = String.raw`[\p{L}\p{M}\p{N}_%-]+`;
-const GITHUB = new RegExp(String.raw`https?://github\.com/Ray-lea/Argus/blob/main/(docs(?:-en)?/[A-Za-z0-9_./-]*?\.md)(?:\?[^\s#"'<>()[\]]*)?(?:#(${FRAGMENT}))?`, "gu");
+const GITHUB = new RegExp(String.raw`https?://github\.com/Sohoad/Argus/blob/main/(docs(?:-en)?/[A-Za-z0-9_./-]*?\.md)(?:\?[^\s#"'<>()[\]]*)?(?:#(${FRAGMENT}))?`, "gu");
 // A path that starts with docs/ or docs-en/ itself: not ../docs/ or website/content/docs/.
 const MENTION = new RegExp(String.raw`(?<![\p{L}\p{N}_./\\-])(docs(?:-en)?/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.md)(?:#(${FRAGMENT}))?`, "gu");
 // Destinations of Markdown links and images, link definitions, and HTML attributes.

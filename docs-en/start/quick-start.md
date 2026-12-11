@@ -6,7 +6,7 @@ This guide walks through downloading, installing, and launching Argus for the fi
 
 The installed version supports in-app updates and is recommended for most users. Follow these steps to install:
 
-1. Open the [official download page](https://argustask.com/download/) and download the installer matching your PC's architecture: `Argus_<version>_x64-setup.exe` for x64 PCs or `Argus_<version>_arm64-setup.exe` for ARM64 PCs.
+1. Open [GitHub Releases](https://github.com/Sohoad/Argus/releases/latest) and download the installer matching your PC's architecture: `Argus_<version>_x64-setup.exe` for x64 PCs or `Argus_<version>_arm64-setup.exe` for ARM64 PCs.
 2. Run the installer and approve the Windows administrator prompt.
 3. Click **Install** on the setup page.
 4. Once installation completes, click **Launch Argus**.
@@ -110,4 +110,4 @@ Settings are stored in `%APPDATA%\dev.argus.taskmanager`, and history records an
 
 </details>
 
-For other questions, ask in [GitHub Discussions](https://github.com/Ray-lea/Argus/discussions/categories/q-a) or follow the [Contributing guide](../../.github/CONTRIBUTING.md) to report a bug.
+For other questions, ask in [GitHub Discussions](https://github.com/Sohoad/Argus/discussions/categories/q-a) or follow the [Contributing guide](../../.github/CONTRIBUTING.md) to report a bug.

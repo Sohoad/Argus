@@ -35,7 +35,7 @@ use serde::{Deserialize, Serialize};
 use crate::settings::{UpdateChannel, UpdateRoute};
 
 /// The upstream repository and its official release distribution hosts.
-pub(crate) const REPO: &str = "https://github.com/Ray-lea/Argus";
+pub(crate) const REPO: &str = "https://github.com/Sohoad/Argus";
 const OFFICIAL_FEEDS: &str = "https://update.argustask.com";
 const OFFICIAL_DOWNLOADS: &str = "https://dl.argustask.com";
 /// Public GitHub proxies that served release downloads byte for byte when

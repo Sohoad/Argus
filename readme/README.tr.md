@@ -25,18 +25,13 @@
 </p>
 <!-- languages:end -->
 
-<a href="https://argustask.com/tr/"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/website/tr-dark.svg"><img src="../docs/images/website/tr-light.svg" alt="Web sitesi ve canlı demo"></picture></a>
 
-[Resmî web sitesinde](https://argustask.com/tr/) tam etkileşimli arayüzü ve rehberli turu kurulum gerekmeden doğrudan tarayıcınızda deneyin
 
-[![Son sürüm](https://img.shields.io/github/v/release/Ray-lea/Argus?include_prereleases&sort=semver&label=s%C3%BCr%C3%BCm&color=2f80ed)](https://github.com/Ray-lea/Argus/releases)
-[![İndirmeler](https://img.shields.io/github/downloads/Ray-lea/Argus/total?label=indirmeler&color=2ea44f)](https://github.com/Ray-lea/Argus/releases)
+[![Son sürüm](https://img.shields.io/github/v/release/Sohoad/Argus?include_prereleases&sort=semver&label=s%C3%BCr%C3%BCm&color=2f80ed)](https://github.com/Sohoad/Argus/releases)
+[![İndirmeler](https://img.shields.io/github/downloads/Sohoad/Argus/total?label=indirmeler&color=2ea44f)](https://github.com/Sohoad/Argus/releases)
 [![Platform](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20(x64%20%C2%B7%20ARM64)-0078D4)](#-sistem-gereksinimleri)
 [![Lisans](https://img.shields.io/badge/license-AGPL--3.0--or--later-A42E2B?logo=gnu&logoColor=white)](../LICENSE)
 
-<a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily" alt="Ray-lea/Argus | Trendshift" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily?language=Rust" alt="Ray-lea/Argus | Trendshift Rust" width="250" height="55"/></a>
-<a href="https://upstar.dev/r/Ray-lea/Argus"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/Ray-lea/Argus/day/windows-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Windows, December 6, 2026" src="https://upstar.dev/badge/Ray-lea/Argus/day/windows.svg" width="250" height="55"></picture></a>
 
 [Özellikler](#-özellikler) · [İndir](#download) · [Kaynaktan derle](#-kaynaktan-derle) · [Klavye kısayolları](#-klavye-kısayolları) · [Belgeler](#-belgeler) · [Topluluk](#-topluluk)
 
@@ -57,10 +52,10 @@ Argus, Rust ile Windows yerel API'lerini doğrudan sorgular; GPUI Kit yerel bile
 
 Argus günlük iş akışınızda işinize yarıyorsa lütfen GitHub'da yıldız vermeyi düşünün. Bu, projeyi desteklemenin en doğrudan yoludur ve daha fazla kişinin keşfetmesine yardımcı olur.
 
-<a href="https://www.star-history.com/#Ray-lea/Argus&Date">
+<a href="https://www.star-history.com/#Sohoad/Argus&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Ray-lea/Argus&type=Date&theme=dark">
-    <img src="https://api.star-history.com/svg?repos=Ray-lea/Argus&type=Date" alt="Argus'un zaman içindeki yıldız sayısı">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Sohoad/Argus&type=Date&theme=dark">
+    <img src="https://api.star-history.com/svg?repos=Sohoad/Argus&type=Date" alt="Argus'un zaman içindeki yıldız sayısı">
   </picture>
 </a>
 
@@ -128,7 +123,7 @@ Yapay zekâ istemcileri yalnızca veri okuyabilir: işlemleri sonlandıramaz vey
 
 ## 📦 İndir
 
-En son kararlı sürümü ve SHA-256 sağlama toplamlarını [resmî indirme sayfasından](https://argustask.com/tr/download/) edinin. Tüm sürümler [GitHub Releases](https://github.com/Ray-lea/Argus/releases) üzerinde mevcuttur.
+En son kararlı sürümü ve SHA-256 sağlama toplamlarını [GitHub Releases](https://github.com/Sohoad/Argus/releases/latest) üzerinden edinebilirsiniz.
 
 | Dosya | Açıklama |
 | --- | --- |
@@ -178,7 +173,7 @@ Tam kısayol listesi **Ayarlar → Klavye kısayolları → Kısayolları görü
 
 ## 📚 Belgeler
 
-Resmî belgeler İngilizce (`docs-en/`) ve Çince (`docs/`) olarak sunulmaktadır; [çevrimiçi belgeler](https://argustask.com/en/docs/) (hem kararlı hem geliştirme sürümleri) de mevcuttur.
+Resmî belgeler İngilizce (`docs-en/`) ve Çince (`docs/`) olarak sunulmaktadır; [çevrimiçi belgeler](https://github.com/Sohoad/Argus/tree/main/docs) (hem kararlı hem geliştirme sürümleri) de mevcuttur.
 
 | Belge | Genel bakış |
 | --- | --- |
@@ -192,9 +187,9 @@ Resmî belgeler İngilizce (`docs-en/`) ve Çince (`docs/`) olarak sunulmaktadı
 
 ## 💬 Topluluk
 
-[![QQ grubu 453803497](https://img.shields.io/badge/QQ%20grubu-453803497-12B7F5?logo=qq&logoColor=white)](https://qm.qq.com/q/97YqJAQRNK) [![Telegram kanalı @argustask](https://img.shields.io/badge/Telegram-%40argustask-26A5E4?logo=telegram&logoColor=white)](https://t.me/argustask)
+[![GitHub Issues](https://img.shields.io/badge/GitHub-Issues-181717?logo=github&logoColor=white)](https://github.com/Sohoad/Argus/issues)
 
-Sorun bildirmek, özellik önermek veya diğer kullanıcılarla deneyim paylaşmak için Çince konuşulan QQ grubuna katılabilirsiniz. Telegram kanalı sürüm güncellemelerini ve proje haberlerini paylaşır. Her ikisine de Argus içinden **Hakkında → QQ grubuna katıl** ve **Hakkında → Kanala katıl** yoluyla ulaşabilirsiniz.
+Kullanım sorularınızı [GitHub Issues](https://github.com/Sohoad/Argus/issues) üzerinden sorabilirsiniz.
 
 ## 🤝 Katkıda bulunma
 
@@ -254,7 +249,7 @@ Argus, [GNU Affero Genel Kamu Lisansı](../LICENSE) sürüm 3 veya (isteğinize 
 <a href="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors?repo_id=1415551131&limit=30" target="_blank" style="display: block" align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=dark" width="655" height="auto">
-    <img alt="Ray-lea/Argus Etkin Katkıda Bulunanlar - Son 28 gün" src="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=light" width="655" height="auto">
+    <img alt="Sohoad/Argus Etkin Katkıda Bulunanlar - Son 28 gün" src="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=light" width="655" height="auto">
   </picture>
 </a>
 

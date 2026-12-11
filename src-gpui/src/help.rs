@@ -176,31 +176,18 @@ impl Help {
     /// The section's address on the website: the Chinese guide for Chinese,
     /// the English one for every other language. These are the guide of the
     /// latest release, which the website builds from its tag.
-    pub fn url(self, homepage: &str, locale: Locale) -> String {
+    pub fn url(self, repository: &str, locale: Locale) -> String {
         let (zh, en) = self.sections();
         let chinese = matches!(locale, Locale::ZhCn | Locale::ZhTw);
-        let (section, base) = if chinese {
-            (zh, "/docs/")
-        } else {
-            (en, "/en/docs/")
-        };
+        // The guide is in the repository, so a section opens its Markdown
+        // page on GitHub rather than a documentation website.
+        let section = if chinese { zh } else { en };
         let (file, heading) = section
             .split_once('#')
             .expect("a section names its heading");
-        let page = file
-            .split_once('/')
-            .map(|(_, page)| page)
-            .expect("a section is in docs/ or docs-en/")
-            .trim_end_matches(".md");
-        let page = page.strip_suffix("README").unwrap_or(page);
-        let page = if page.is_empty() || page.ends_with('/') {
-            page.to_owned()
-        } else {
-            format!("{page}/")
-        };
         format!(
-            "{}{base}{page}#{}",
-            homepage.trim_end_matches('/'),
+            "{}/blob/main/{file}#{}",
+            repository.trim_end_matches('/'),
             fragment(heading)
         )
     }
@@ -276,7 +263,7 @@ mod tests {
         assert_eq!(
             Help::FolderWritable.url(HOME, Locale::ZhCn),
             format!(
-                "{HOME}/docs/guide/troubleshooting/#{}",
+                "{HOME}/blob/main/docs/guide/troubleshooting/#{}",
                 fragment("目录允许其他账户写入")
             )
         );
@@ -286,11 +273,13 @@ mod tests {
         );
         assert_eq!(
             Help::FolderWritable.url(&format!("{HOME}/"), Locale::JaJp),
-            format!("{HOME}/en/docs/guide/troubleshooting/#a-folder-is-writable-by-other-accounts")
+            format!(
+                "{HOME}/blob/main/docs-en/guide/troubleshooting/#a-folder-is-writable-by-other-accounts"
+            )
         );
         assert_eq!(
             Help::ServiceDamaged.url(HOME, Locale::EnUs),
-            format!("{HOME}/en/docs/guide/settings/permissions/#damaged-service")
+            format!("{HOME}/blob/main/docs-en/guide/settings/permissions/#damaged-service")
         );
     }
 

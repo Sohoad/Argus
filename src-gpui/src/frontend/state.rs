@@ -105,6 +105,24 @@ pub(in crate::frontend) struct NetworkListState {
     pub connection_building: Option<lists::ConnectionInputs>,
 }
 
+/// The memory optimizer's state: the settings the memory page's controls
+/// save, what the last pass did, and the timer that lets the triggers run a
+/// pass by themselves.
+#[derive(Default)]
+pub(in crate::frontend) struct MemoryOptimizerState {
+    pub settings: argus_view_logic::memory_optimizer::MemoryOptimizerSettings,
+    /// A pass is running: the card says so and holds the button.
+    pub running: bool,
+    /// What asked for the pass being run, or for the one last run; `None` for
+    /// the button.
+    pub trigger: Option<argus_view_logic::memory_optimizer::Trigger>,
+    pub last: Option<argus_core::memory_optimizer::OptimizeOutcome>,
+    /// When the last pass finished, for the triggers' gaps.
+    pub last_at: Option<Instant>,
+    /// The clock that checks the triggers, once started (`ensure_…_tick`).
+    pub tick: Option<Task<()>>,
+}
+
 /// Performance, vitals, and history/watch page state.
 pub(in crate::frontend) struct PerformanceState {
     pub device: String,

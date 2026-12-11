@@ -137,7 +137,7 @@ node scripts/live-tests.mjs [组名…]   # --list 列出各组
 
 ### comment-guard
 
-[`comment-guard.yml`](../../.github/workflows/comment-guard.yml) 在评论发表或编辑时运行，只检查与仓库无关的账号在他人的 issue、拉取请求或讨论下发表的评论；所有者、成员、协作者、贡献者、机器人与 issue 作者本人的评论不检查。这类评论由机器人账号在新 issue 发出后几十秒内发表，伪装成排查建议，要求运行 `iex (irm …)` 一类的命令，从网络下载脚本并直接执行，见 [#297](https://github.com/Ray-lea/Argus/issues/297)。
+[`comment-guard.yml`](../../.github/workflows/comment-guard.yml) 在评论发表或编辑时运行，只检查与仓库无关的账号在他人的 issue、拉取请求或讨论下发表的评论；所有者、成员、协作者、贡献者、机器人与 issue 作者本人的评论不检查。这类评论由机器人账号在新 issue 发出后几十秒内发表，伪装成排查建议，要求运行 `iex (irm …)` 一类的命令，从网络下载脚本并直接执行，见 [#297](https://github.com/Sohoad/Argus/issues/297)。
 
 判断规则在 `scripts/lib/comment-guard.mjs`，宁可漏判，不误判他人的正常评论：
 
@@ -203,8 +203,8 @@ node scripts/comment-guard.mjs <文件>
 
 ```powershell
 node scripts/issue-triage.mjs event --event <事件文件> --event-name <事件名> --dry-run
-node scripts/issue-triage.mjs nightly --repo Ray-lea/Argus --digest --dry-run
-node scripts/issue-triage.mjs backfill --repo Ray-lea/Argus --dry-run
+node scripts/issue-triage.mjs nightly --repo Sohoad/Argus --digest --dry-run
+node scripts/issue-triage.mjs backfill --repo Sohoad/Argus --dry-run
 ```
 
 确认输出无误后去掉 `--dry-run` 即可执行回填；`backfill` 只为非维护者创建的打开条目补标签，不发送评论。
@@ -349,7 +349,7 @@ pnpm commitlint --message "feat(ui): 新功能"  # 检查一条信息
 简体中文、繁体中文与日文写作以下格式，多位贡献者以“、”分隔：
 
 ```markdown
-（[@用户名](https://github.com/用户名) [#编号](https://github.com/Ray-lea/Argus/pull/编号)）
+（[@用户名](https://github.com/用户名) [#编号](https://github.com/Sohoad/Argus/pull/编号)）
 ```
 
 其他语言先空一格，再写作以下格式，多位贡献者以半角逗号加空格分隔：
@@ -358,7 +358,7 @@ pnpm commitlint --message "feat(ui): 新功能"  # 检查一条信息
 ([@用户名](…) [#编号](…))
 ```
 
-条目对应的 issue 同样在末尾链接 `https://github.com/Ray-lea/Argus/issues/编号`，括号与分隔符同上。同一条目既有贡献者又有 issue 时，写在同一对括号内。
+条目对应的 issue 同样在末尾链接 `https://github.com/Sohoad/Argus/issues/编号`，括号与分隔符同上。同一条目既有贡献者又有 issue 时，写在同一对括号内。
 
 ### 各语言的更新日志
 
@@ -749,7 +749,7 @@ GitHub 上最新稳定版的 Release 提供 `releases/latest/download/latest.jso
 
    ```bash
    gh release view --json tagName    # 应为上一个稳定版
-   curl -sL https://github.com/Ray-lea/Argus/releases/latest/download/latest.json   # version 应为上一个版本
+   curl -sL https://github.com/Sohoad/Argus/releases/latest/download/latest.json   # version 应为上一个版本
    ```
 
 GitHub 的最新稳定版不包括 Pre-release，`releases/latest/download/` 随之指向上一个稳定版的 `latest.json` 与 `beta.json`。旧版本检查时得到“已是最新版本”。
@@ -802,16 +802,16 @@ gh release delete-asset vX.Y.Z Argus_X.Y.Z_x64-setup.exe
 3. 查出各资源的 id，按 id 把原有的 `beta.json` 改名为 `beta.json.previous`、把 `beta.json.next` 改名为 `beta.json`，再删除 `beta.json.previous`。不使用 `--clobber`：它先删除原有的 `beta.json` 再上传，上传失败时通道就没有清单。
 
    ```bash
-   gh api repos/Ray-lea/Argus/releases/tags/vX.Y.W --jq '.assets[] | "\(.id) \(.name)"'
-   gh api -X PATCH repos/Ray-lea/Argus/releases/assets/<beta.json 的 id> -f name=beta.json.previous
-   gh api -X PATCH repos/Ray-lea/Argus/releases/assets/<beta.json.next 的 id> -f name=beta.json
+   gh api repos/Sohoad/Argus/releases/tags/vX.Y.W --jq '.assets[] | "\(.id) \(.name)"'
+   gh api -X PATCH repos/Sohoad/Argus/releases/assets/<beta.json 的 id> -f name=beta.json.previous
+   gh api -X PATCH repos/Sohoad/Argus/releases/assets/<beta.json.next 的 id> -f name=beta.json
    gh release delete-asset vX.Y.W beta.json.previous --yes
    ```
 
 4. 确认测试版通道的清单已回到该稳定版：
 
    ```bash
-   curl -sL https://github.com/Ray-lea/Argus/releases/latest/download/beta.json   # version 应为该稳定版
+   curl -sL https://github.com/Sohoad/Argus/releases/latest/download/beta.json   # version 应为该稳定版
    ```
 
 此后，[已下载的更新](#已下载的更新)与[同步镜像与代理](#同步镜像与代理)同样适用于测试版通道的用户。修复后发布新的测试版或稳定版时，`release.yml` 会再次写入 `beta.json`。
@@ -882,12 +882,12 @@ NSIS 的 `SetCtlColors` 只接受编译时的颜色，因此界面使用 Argus �
 
 ```powershell
 node scripts/packages.mjs generate <版本号> --from-github --out target/packages/v<版本号>
-node scripts/packages.mjs validate target/packages/v<版本号>/manifests/r/Ray-lea/Argus/<版本号>
+node scripts/packages.mjs validate target/packages/v<版本号>/manifests/r/Sohoad/Argus/<版本号>
 ```
 
 自动提交需要以下一次性准备与仓库配置：
 
-1. 使用仅持有 `microsoft/winget-pkgs` fork、对 `Ray-lea/Argus` 无写权限的专用 Bot 账号，完成一次 Microsoft CLA 签署。
+1. 使用仅持有 `microsoft/winget-pkgs` fork、对 `Sohoad/Argus` 无写权限的专用 Bot 账号，完成一次 Microsoft CLA 签署。
 2. 为该 Bot 账号创建带 `public_repo`（同步上游工作流变更时含 `workflow`）权限的 Classic PAT，保存为仓库 Secret `WINGET_GITHUB_TOKEN`。
 3. 视需要设置仓库变量 `ARGUS_WINGET_FORK_OWNER`（默认取令牌对应的账号名），并将 `ARGUS_WINGET_PUBLISH` 设为 `true`。
 4. 正式启用后，停用第三方自动抓取任务（如 `SpecterShell/Dumplings` 的 `Tasks/Ray-lea.Argus`），避免同一版本重复提交拉取请求。

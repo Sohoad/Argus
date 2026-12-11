@@ -8,7 +8,7 @@
 
 安全漏洞可通过以下任一渠道私下报告。
 
-- [GitHub 私密漏洞报告](https://github.com/Ray-lea/Argus/security/advisories/new)
+- [GitHub 私密漏洞报告](https://github.com/Sohoad/Argus/security/advisories/new)
 - [security@argustask.com](mailto:security@argustask.com)
 
 报告请尽量包含以下信息。

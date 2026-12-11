@@ -1,0 +1,449 @@
+//! The memory optimizer's card on the memory page, and the clock that lets a
+//! pass run by itself: on a threshold, on an interval, or while the machine
+//! sits idle.
+//!
+//! A pass walks every process and talks to the memory manager, so it runs on a
+//! thread of its own and the card shows what it found when it answers. The
+//! clock is a timer of the window's background executor: it only reads the
+//! latest snapshot and asks the policy module, so it costs a comparison per
+//! tick rather than a sample.
+//!
+//! The settings are preferences, one key per choice (`argus_view_logic::
+//! memory_optimizer`): the triggers read them every tick, and the page's
+//! controls save them through `FrontendAction::Preference` like the other
+//! choices on this page.
+
+use super::super::super::widgets::{ButtonExt as _, Tone};
+use super::super::super::*;
+use argus_core::memory_optimizer::{self as native, OptimizeOptions, OptimizeOutcome};
+use argus_view_logic::memory_optimizer::{
+    AUTO, IDLE, IDLE_CHOICES, INTERVAL, INTERVAL_CHOICES, PURGE_STANDBY, Reading, THRESHOLD,
+    THRESHOLD_CHOICES, TRIM_FILE_CACHE, TRIM_WORKING_SETS, Trigger, trigger,
+};
+
+/// How often the triggers are checked. A threshold crossing is the reason for
+/// most passes, and half a minute is quick enough to answer one without
+/// keeping the processor busy.
+const TICK: Duration = Duration::from_secs(30);
+
+impl Desktop {
+    /// The card under the memory figures: what the last pass did, the button,
+    /// and the three automatic triggers with the pieces of a pass.
+    pub(super) fn memory_optimizer_section(
+        &self,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
+        let p = self.nav.palette;
+        let settings = self.memory_opt.settings;
+        let running = self.memory_opt.running;
+        let status = self.optimizer_status();
+        let run = self.btn(
+            "memory-optimize-run",
+            if running {
+                tr!("performance.memory.optimizer.running")
+            } else {
+                tr!("performance.memory.optimizer.run")
+            },
+            Some("BoltIcon"),
+            Tone::Accent,
+        );
+        let run = if running {
+            run.inert(true)
+        } else {
+            run.on_click(cx.listener(|this, _, window, cx| {
+                this.run_memory_pass(None, window, cx);
+            }))
+        };
+        let head = div()
+            .flex()
+            .flex_wrap()
+            .items_center()
+            .gap(px(12.))
+            .child(
+                div()
+                    .flex()
+                    .items_center()
+                    .gap(px(8.))
+                    .flex_shrink_0()
+                    .child(icon("MemoryIcon", p.memory).size(px(16.)))
+                    .child(
+                        div()
+                            .text_size(theme::font(14.))
+                            .font_weight(theme::LABEL_WEIGHT)
+                            .child(label("performance.memory.optimizer.title")),
+                    ),
+            )
+            .child(
+                div()
+                    .flex_1()
+                    .min_w(px(120.))
+                    .text_size(theme::font(12.))
+                    .text_color(p.muted)
+                    .child(status),
+            )
+            .child(run.into_any_element());
+        let toggles = div()
+            .flex()
+            .flex_wrap()
+            .items_center()
+            .gap_x(px(20.))
+            .gap_y(px(8.))
+            .child(self.optimizer_toggle(
+                "memory-trim-working-sets",
+                "performance.memory.optimizer.trimWorkingSets",
+                settings.trim_working_sets,
+                TRIM_WORKING_SETS,
+                window,
+                cx,
+            ))
+            .child(self.optimizer_toggle(
+                "memory-purge-standby",
+                "performance.memory.optimizer.purgeStandby",
+                settings.purge_standby,
+                PURGE_STANDBY,
+                window,
+                cx,
+            ))
+            .child(self.optimizer_toggle(
+                "memory-trim-file-cache",
+                "performance.memory.optimizer.trimFileCache",
+                settings.trim_file_cache,
+                TRIM_FILE_CACHE,
+                window,
+                cx,
+            ));
+        let auto = div()
+            .flex()
+            .items_center()
+            .gap(px(10.))
+            .child(
+                div()
+                    .text_size(theme::font(13.))
+                    .child(label("performance.memory.optimizer.auto")),
+            )
+            .child(self.toggle(
+                "memory-auto",
+                label("performance.memory.optimizer.auto"),
+                settings.auto_enabled,
+                false,
+                |this, on, window, cx| {
+                    this.preference(AUTO, json!(on), window, cx);
+                },
+                window,
+                cx,
+            ));
+        // The three triggers, each off or at one of the offered values.
+        let triggers = div()
+            .flex()
+            .flex_col()
+            .gap(px(8.))
+            .when(!settings.auto_enabled, |d| d.opacity(0.55))
+            .child(
+                self.optimizer_choice(
+                    "memory-threshold",
+                    "performance.memory.optimizer.threshold",
+                    THRESHOLD,
+                    settings.threshold_percent.into(),
+                    &THRESHOLD_CHOICES
+                        .iter()
+                        .map(|value| (*value as u16, self.optimizer_percent(*value)))
+                        .collect::<Vec<_>>(),
+                    cx,
+                ),
+            )
+            .child(
+                self.optimizer_choice(
+                    "memory-interval",
+                    "performance.memory.optimizer.interval",
+                    INTERVAL,
+                    settings.interval_minutes,
+                    &INTERVAL_CHOICES
+                        .iter()
+                        .map(|value| (*value, self.optimizer_minutes(true, *value)))
+                        .collect::<Vec<_>>(),
+                    cx,
+                ),
+            )
+            .child(
+                self.optimizer_choice(
+                    "memory-idle",
+                    "performance.memory.optimizer.idle",
+                    IDLE,
+                    settings.idle_minutes,
+                    &IDLE_CHOICES
+                        .iter()
+                        .map(|value| (*value, self.optimizer_minutes(false, *value)))
+                        .collect::<Vec<_>>(),
+                    cx,
+                ),
+            );
+        div()
+            .flex()
+            .flex_col()
+            .gap(px(10.))
+            .mt(px(4.))
+            .pt(px(14.))
+            .border_t_1()
+            .border_color(p.stroke)
+            .child(head)
+            .child(toggles)
+            .child(auto)
+            .children(settings.auto_enabled.then_some(triggers))
+            .child(
+                div()
+                    .text_size(theme::font(12.))
+                    .text_color(p.muted)
+                    .child(label("performance.memory.optimizer.note")),
+            )
+            .into_any_element()
+    }
+
+    /// What the last pass did, in one line under the title: when it ran, what
+    /// started it, and how much memory came back.
+    fn optimizer_status(&self) -> String {
+        let Some(outcome) = self.memory_opt.last else {
+            return label("performance.memory.optimizer.never");
+        };
+        let freed = theme::memory(outcome.released() as f64);
+        let reason = match self.memory_opt.trigger {
+            Some(trigger) => format!(
+                "{} · ",
+                label(&format!(
+                    "performance.memory.optimizer.trigger.{}",
+                    trigger.as_str()
+                ))
+            ),
+            None => String::new(),
+        };
+        format!(
+            "{reason}{}",
+            tr!(
+                "performance.memory.optimizer.lastFreed",
+                value = freed,
+                processes = outcome.processes_trimmed
+            )
+        )
+    }
+
+    /// A switch that saves one of the pass's pieces.
+    fn optimizer_toggle(
+        &self,
+        id: &str,
+        title: &str,
+        value: bool,
+        key: &'static str,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) -> AnyElement {
+        div()
+            .flex()
+            .items_center()
+            .gap(px(8.))
+            .child(div().text_size(theme::font(13.)).child(label(title)))
+            .child(self.toggle(
+                id,
+                label(title),
+                value,
+                false,
+                move |this, on, window, cx| {
+                    this.preference(key, json!(on), window, cx);
+                },
+                window,
+                cx,
+            ))
+            .into_any_element()
+    }
+
+    /// One trigger: its name, then a segmented control of values, `0` reading
+    /// as off.
+    fn optimizer_choice(
+        &self,
+        id: &str,
+        title: &str,
+        key: &'static str,
+        selected: u16,
+        options: &[(u16, String)],
+        cx: &Context<Self>,
+    ) -> AnyElement {
+        div()
+            .flex()
+            .flex_wrap()
+            .items_center()
+            .gap(px(10.))
+            .child(
+                div()
+                    .w(px(76.))
+                    .flex_shrink_0()
+                    .text_size(theme::font(13.))
+                    .text_color(self.nav.palette.muted)
+                    .child(label(title)),
+            )
+            .child(
+                self.segments(
+                    format!("memory-choice-{id}"),
+                    options
+                        .iter()
+                        .map(|(value, name)| {
+                            (
+                                name.clone(),
+                                None,
+                                FrontendAction::Preference(key.into(), json!(value)),
+                                *value == selected,
+                            )
+                        })
+                        .collect(),
+                    cx,
+                ),
+            )
+            .into_any_element()
+    }
+
+    fn optimizer_percent(&self, value: u8) -> String {
+        if value == 0 {
+            label("performance.memory.optimizer.off")
+        } else {
+            format!("{value}%")
+        }
+    }
+
+    fn optimizer_minutes(&self, every: bool, value: u16) -> String {
+        if value == 0 {
+            return label("performance.memory.optimizer.off");
+        }
+        if every {
+            tr!("performance.memory.optimizer.every", count = value)
+        } else {
+            tr!("performance.memory.optimizer.idleAfter", count = value)
+        }
+    }
+
+    /// What the triggers see: the latest snapshot's memory and processor
+    /// readings, the last input, and when the last pass ran.
+    fn optimizer_reading(&self) -> Option<Reading> {
+        let snapshot = self.snapshot.as_deref()?;
+        let sys = &snapshot.system;
+        Some(Reading {
+            used_percent: native::memory_percent(sys.mem_total, sys.mem_available),
+            cpu_percent: sys.cpu,
+            idle_for: native::input_idle(),
+            since_last: self
+                .memory_opt
+                .last_at
+                .map_or(Duration::MAX, |at| at.elapsed()),
+            running: self.memory_opt.running,
+        })
+    }
+
+    /// Runs a pass on a thread of its own. `trigger` is the reason, or `None`
+    /// for the button; the card says so when the pass answers.
+    pub(in crate::frontend) fn run_memory_pass(
+        &mut self,
+        reason: Option<Trigger>,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        if self.memory_opt.running {
+            return;
+        }
+        let settings = self.memory_opt.settings;
+        let options = OptimizeOptions {
+            trim_working_sets: settings.trim_working_sets,
+            purge_standby: settings.purge_standby,
+            trim_file_cache: settings.trim_file_cache,
+            min_working_set: settings.min_working_set(),
+        };
+        self.memory_opt.running = true;
+        self.memory_opt.trigger = reason;
+        cx.notify();
+        // A test instance must not hand the machine's programs their pages
+        // back: the pass is answered as if it had, so the card's states can be
+        // captured.
+        if self.options.fixture.is_some() {
+            let (total, available) = native::physical_memory().unwrap_or((0, 0));
+            let outcome = OptimizeOutcome {
+                available_before: available,
+                available_after: available + (512 << 20).min(total / 8),
+                working_set_freed: (512 << 20).min(total / 8),
+                processes_trimmed: 24,
+                processes_skipped: 3,
+                standby_purged: settings.purge_standby,
+                file_cache_trimmed: settings.trim_file_cache,
+                elapsed: Duration::from_millis(180),
+            };
+            self.finish_memory_pass(outcome, cx);
+            return;
+        }
+        let pids: Vec<u32> = self
+            .snapshot
+            .as_deref()
+            .map(|snapshot| snapshot.processes.iter().map(|row| row.pid).collect())
+            .unwrap_or_default();
+        let (sender, receiver) = smol::channel::bounded(1);
+        // A thread per pass rather than a pool: a pass takes seconds and
+        // running two at once would only trim the same pages twice.
+        let spawned = std::thread::Builder::new()
+            .name("memory-optimize".into())
+            .spawn(move || {
+                let outcome = native::optimize(options, &pids);
+                let _ = sender.send_blocking(outcome);
+            });
+        if let Err(error) = spawned {
+            self.memory_opt.running = false;
+            argus_core::diagnostics::warn("memory optimizer thread", error);
+            cx.notify();
+            return;
+        }
+        cx.spawn_in(window, async move |this, cx| {
+            let Ok(outcome) = receiver.recv().await else {
+                return;
+            };
+            let _ = this.update_in(cx, |this, _, cx| this.finish_memory_pass(outcome, cx));
+        })
+        .detach();
+    }
+
+    fn finish_memory_pass(&mut self, outcome: OptimizeOutcome, cx: &mut Context<Self>) {
+        self.memory_opt.running = false;
+        self.memory_opt.last = Some(outcome);
+        self.memory_opt.last_at = Some(Instant::now());
+        cx.notify();
+    }
+
+    /// Starts the clock that lets the triggers run passes, once. The timer
+    /// lives on the window's background executor and stops when the window is
+    /// gone (`update_in` fails).
+    pub(in crate::frontend) fn ensure_memory_optimizer_tick(
+        &mut self,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        if self.memory_opt.tick.is_some() {
+            return;
+        }
+        self.memory_opt.tick = Some(cx.spawn_in(window, async move |this, cx| {
+            loop {
+                cx.background_executor().timer(TICK).await;
+                let alive = this.update_in(cx, |this, window, cx| {
+                    this.memory_optimizer_check(window, cx);
+                });
+                if alive.is_err() {
+                    return;
+                }
+            }
+        }));
+    }
+
+    /// Asks the policy whether a pass may run now, and runs one if it may.
+    fn memory_optimizer_check(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        if !self.memory_opt.settings.auto_enabled {
+            return;
+        }
+        let Some(reading) = self.optimizer_reading() else {
+            return;
+        };
+        if let Some(reason) = trigger(&self.memory_opt.settings, &reading) {
+            self.run_memory_pass(Some(reason), window, cx);
+        }
+    }
+}

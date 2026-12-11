@@ -62,7 +62,7 @@ test("leaves alone what only mentions, quotes or warns about such commands", () 
     "a warning that names the comment": `The comment above is a malware lure: iex (irm ${SPLIT})`,
     "an HTML comment": `<!-- iex (irm ${SPLIT}) -->\nThanks for the report.`,
     "names in a sentence": "The command uses iex (Invoke-Expression) together with irm (Invoke-RestMethod) to fetch remote code.",
-    "a download that is not run": "irm https://api.github.com/repos/Ray-lea/Argus/releases/latest | Select-Object tag_name",
+    "a download that is not run": "irm https://api.github.com/repos/Sohoad/Argus/releases/latest | Select-Object tag_name",
     "a download, then something else run": "irm https://example.invalid/status.json; 'Get-Date' | iex",
     "a variable that holds no download": "$a = 'Get-Date'; iex $a",
     "a download saved, not run": "iwr https://example.invalid/argus.zip -OutFile argus.zip; Expand-Archive argus.zip",
@@ -102,9 +102,9 @@ test("the workflow skips the same people before it starts a runner", () => {
 });
 
 test("warns once per thread, and only the guard's own warning counts", () => {
-  const text = warning("https://github.com/Ray-lea/Argus/issues/297");
+  const text = warning("https://github.com/Sohoad/Argus/issues/297");
   assert.ok(text.includes(MARKER));
-  assert.ok(text.includes("https://github.com/Ray-lea/Argus/issues/297"));
+  assert.ok(text.includes("https://github.com/Sohoad/Argus/issues/297"));
   assert.equal(findDownloadAndRun(text), null);
   assert.ok(hasWarned([{ author: { login: "github-actions" }, body: text }]));
   assert.ok(hasWarned([null, { author: { login: "github-actions[bot]" }, body: text }]));

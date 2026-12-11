@@ -34,6 +34,13 @@ unsafe extern "system" {
         output: *mut core::ffi::c_void,
         output_len: u32,
     ) -> NTSTATUS;
+    /// Sends a command to a system information class, such as emptying the
+    /// standby list (`MemoryPurgeStandbyList`).
+    pub fn NtSetSystemInformation(
+        class: SYSTEM_INFORMATION_CLASS,
+        information: *const core::ffi::c_void,
+        length: u32,
+    ) -> NTSTATUS;
 }
 
 pub const STATUS_INFO_LENGTH_MISMATCH: i32 = 0xC000_0004_u32 as i32;

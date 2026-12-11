@@ -311,7 +311,30 @@
     "formFactor": "Format",
     "onboard": "Intégrée",
     "type": "Type",
-    "reserved": "Réservée au matériel"
+    "reserved": "Réservée au matériel",
+    "optimizer": {
+      "title": "Optimisation de la mémoire",
+      "run": "Optimiser maintenant",
+      "running": "Optimisation…",
+      "never": "Aucune optimisation pour l'instant",
+      "lastFreed": "{value} libérés sur {processes} processus",
+      "trimWorkingSets": "Réduire les espaces de travail",
+      "purgeStandby": "Vider la liste de veille",
+      "trimFileCache": "Réduire le cache de fichiers",
+      "auto": "Optimiser automatiquement",
+      "threshold": "Quand la mémoire atteint",
+      "interval": "À intervalle régulier",
+      "idle": "Pendant l'inactivité",
+      "off": "Désactivé",
+      "every": "Toutes les {count} min",
+      "idleAfter": "Après {count} min d'inactivité",
+      "trigger": {
+        "threshold": "Seuil de mémoire atteint",
+        "interval": "Optimisation planifiée",
+        "idle": "Optimisation en inactivité"
+      },
+      "note": "Vider la liste de veille et réduire le cache exigent d'exécuter Argus en administrateur ; un espace de travail réduit est relu au fil de l'exécution, ce qui peut ralentir un instant."
+    }
   },
   "disk": {
     "performanceUnavailable": "Les compteurs de performances du disque sont temporairement indisponibles.",

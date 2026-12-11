@@ -77,7 +77,7 @@ jobs:
       - name: Validate WinGet manifests
         run: |
           $ErrorActionPreference = "Stop"
-          node scripts/packages.mjs validate "winget-out/manifests/r/Ray-lea/Argus/$env:VERSION"
+          node scripts/packages.mjs validate "winget-out/manifests/r/Sohoad/Argus/$env:VERSION"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -94,7 +94,7 @@ jobs:
           DRY_RUN: ${{ inputs.dry_run == true }}
         run: |
           $ErrorActionPreference = "Stop"
-          $manifestDir = "winget-out/manifests/r/Ray-lea/Argus/$env:VERSION"
+          $manifestDir = "winget-out/manifests/r/Sohoad/Argus/$env:VERSION"
           $argsList = @("scripts/packages.mjs", "submit-winget", $env:VERSION, "--manifest-dir", $manifestDir)
           if ($env:DRY_RUN -eq "true") {
             $argsList += "--dry-run"

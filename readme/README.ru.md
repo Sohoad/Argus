@@ -25,16 +25,12 @@
 </p>
 <!-- languages:end -->
 
-<a href="https://argustask.com/ru/"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/website/ru-dark.svg"><img src="../docs/images/website/ru-light.svg" alt="Сайт и демо"></picture></a>
 
-[![Последняя версия](https://img.shields.io/github/v/release/Ray-lea/Argus?include_prereleases=&sort=semver&label=%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D1%8F%D1%8F+%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F&color=2f80ed)](https://github.com/Ray-lea/Argus/releases)
-[![Загрузки](https://img.shields.io/github/downloads/Ray-lea/Argus/total?label=%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8&color=2ea44f)](https://github.com/Ray-lea/Argus/releases)
+[![Последняя версия](https://img.shields.io/github/v/release/Sohoad/Argus?include_prereleases=&sort=semver&label=%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D1%8F%D1%8F+%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F&color=2f80ed)](https://github.com/Sohoad/Argus/releases)
+[![Загрузки](https://img.shields.io/github/downloads/Sohoad/Argus/total?label=%D0%97%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8&color=2ea44f)](https://github.com/Sohoad/Argus/releases)
 [![Платформа](https://img.shields.io/static/v1?label=%D0%9F%D0%BB%D0%B0%D1%82%D1%84%D0%BE%D1%80%D0%BC%D0%B0&message=Windows+10+%2F+11+(x64+%C2%B7+ARM64)&color=0078D4)](#system-requirements)
 [![Лицензия](https://img.shields.io/static/v1?label=%D0%9B%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F&message=AGPL-3.0-or-later&color=A42E2B&logo=gnu&logoColor=white)](../LICENSE)
 
-<a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily" alt="Ray-lea/Argus | Trendshift" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily?language=Rust" alt="Ray-lea/Argus | Trendshift Rust" width="250" height="55"/></a>
-<a href="https://upstar.dev/r/Ray-lea/Argus"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/Ray-lea/Argus/day/windows-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Windows, December 6, 2026" src="https://upstar.dev/badge/Ray-lea/Argus/day/windows.svg" width="250" height="55"></picture></a>
 
 [Возможности](#features) · [Сравнение](#comparison) · [Загрузка](#download) · [Документация](#documentation) · [Сообщество](#community)
 
@@ -126,13 +122,12 @@ Argus обращается к нативным API Windows напрямую из
 
 </details>
 
-<sub>Из-за ограничений README по объёму и форматам изображений демонстрации выше — упрощённые перерисовки интерфейса Argus с примерными процессами и данными. Они приведены только для справки; ориентиром служит сама программа. На [официальном сайте](https://argustask.com/ru/) можно опробовать интерактивный интерфейс и обзор функций прямо в браузере, без установки приложения.</sub>
 
 <a id="download"></a>
 
 ## 📦 Загрузка
 
-Последняя версия доступна в [GitHub Releases](https://github.com/Ray-lea/Argus/releases/latest) или на [официальной странице загрузки](https://argustask.com/ru/download/).
+Последняя версия доступна в [GitHub Releases](https://github.com/Sohoad/Argus/releases/latest).
 
 Различия между установленной и портативной версиями, проверка загрузок и обновление описаны на странице [Установка и обновление](../docs-en/start/install.md) на английском.
 
@@ -165,7 +160,7 @@ Argus обращается к нативным API Windows напрямую из
 
 ## 📚 Документация
 
-Подробная документация написана на английском. [Онлайн-документация](https://argustask.com/en/docs/) содержит материалы для стабильной версии и версии в разработке.
+Подробная документация написана на английском. [Онлайн-документация](https://github.com/Sohoad/Argus/tree/main/docs) содержит материалы для стабильной версии и версии в разработке.
 
 | Документ | Содержание |
 | --- | --- |
@@ -181,9 +176,9 @@ Argus обращается к нативным API Windows напрямую из
 
 ## 💬 Сообщество
 
-[![GitHub Discussions](https://img.shields.io/badge/GitHub-Discussions-181717?logo=github&logoColor=white)](https://github.com/Ray-lea/Argus/discussions) [![Группа QQ 453803497](https://img.shields.io/badge/QQ-453803497-12B7F5?logo=qq&logoColor=white)](https://qm.qq.com/q/97YqJAQRNK) [![Канал в Telegram @argustask](https://img.shields.io/badge/Telegram-%40argustask-26A5E4?logo=telegram&logoColor=white)](https://t.me/argustask)
+[![GitHub Issues](https://img.shields.io/badge/GitHub-Issues-181717?logo=github&logoColor=white)](https://github.com/Sohoad/Argus/issues)
 
-Вопросы по использованию можно задать в [GitHub Discussions](https://github.com/Ray-lea/Argus/discussions/categories/q-a). В китайскоязычной группе QQ можно сообщить о проблеме, предложить функцию и пообщаться с другими пользователями. В канале в Telegram публикуются новости о выпусках и проекте. Ссылки также доступны в Argus: **О программе → Присоединиться к группе QQ** и **О программе → Подписаться на канал**.
+Вопросы по использованию можно задать в [GitHub Issues](https://github.com/Sohoad/Argus/issues).
 
 <a id="build-from-source"></a>
 
@@ -267,10 +262,10 @@ Argus использует следующие проекты с открытым
 
 Если Argus полезен в повседневной работе, звезда на GitHub поможет поддержать проект и познакомить с ним других пользователей.
 
-<a href="https://www.star-history.com/#Ray-lea/Argus&Date">
+<a href="https://www.star-history.com/#Sohoad/Argus&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Ray-lea/Argus&type=Date&theme=dark">
-    <img src="https://api.star-history.com/svg?repos=Ray-lea/Argus&type=Date" alt="Изменение числа звёзд Argus на GitHub">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Sohoad/Argus&type=Date&theme=dark">
+    <img src="https://api.star-history.com/svg?repos=Sohoad/Argus&type=Date" alt="Изменение числа звёзд Argus на GitHub">
   </picture>
 </a>
 
@@ -279,7 +274,7 @@ Argus использует следующие проекты с открытым
 <a href="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors?repo_id=1415551131&limit=30" target="_blank" style="display: block" align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=dark" width="655" height="auto">
-    <img alt="Active Contributors of Ray-lea/Argus - Last 28 days" src="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=light" width="655" height="auto">
+    <img alt="Active Contributors of Sohoad/Argus - Last 28 days" src="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=light" width="655" height="auto">
   </picture>
 </a>
 

@@ -8,6 +8,7 @@ mod disk_details;
 mod engines;
 mod kernel_fade;
 mod memory;
+mod memory_optimizer;
 mod network;
 pub(in crate::frontend) mod rail;
 mod rail_view;

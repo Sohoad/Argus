@@ -301,6 +301,7 @@ impl Desktop {
             bar.into_any_element(),
             legend.into_any_element(),
             self.perf_stats(stats, rows, false, window),
+            self.memory_optimizer_section(window, cx),
         ]
     }
 }

@@ -307,7 +307,30 @@
     "formFactor": "Form factor",
     "onboard": "Onboard",
     "type": "Type",
-    "reserved": "Hardware reserved"
+    "reserved": "Hardware reserved",
+    "optimizer": {
+      "title": "Memory optimization",
+      "run": "Optimize now",
+      "running": "Optimizing…",
+      "never": "No optimization has run yet",
+      "lastFreed": "Freed {value} across {processes} processes",
+      "trimWorkingSets": "Trim process working sets",
+      "purgeStandby": "Empty the standby list",
+      "trimFileCache": "Trim the system file cache",
+      "auto": "Optimize automatically",
+      "threshold": "When memory reaches",
+      "interval": "On a schedule",
+      "idle": "While idle",
+      "off": "Off",
+      "every": "Every {count} min",
+      "idleAfter": "After {count} min idle",
+      "trigger": {
+        "threshold": "Memory reached the threshold",
+        "interval": "Scheduled pass",
+        "idle": "Idle pass"
+      },
+      "note": "Emptying the standby list and trimming the file cache need Argus to run as an administrator; a trimmed working set is read back as the program runs, which can be slower for a moment."
+    }
   },
   "disk": {
     "title": "Disk {index}",

@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { changelogEntries } from "./release-notes.ts";
 
-export const PACKAGE_REPO = "https://github.com/Ray-lea/Argus";
+export const PACKAGE_REPO = "https://github.com/Sohoad/Argus";
 export const PACKAGE_ORIGIN = "https://argustask.com";
 export const WINGET_ID = "Ray-lea.Argus";
 export const WINGET_UPSTREAM_REPO = "microsoft/winget-pkgs";
@@ -249,7 +249,7 @@ function validateHttpsUrl(url, label) {
 
 /**
  * Render the 4 WinGet 1.28.0 multi-file manifests for a stable Argus release.
- * Returns a map of repo-relative paths (`manifests/r/Ray-lea/Argus/<ver>/...`) -> content.
+ * Returns a map of repo-relative paths (`manifests/r/Sohoad/Argus/<ver>/...`) -> content.
  */
 export function renderWingetManifests({
   version,

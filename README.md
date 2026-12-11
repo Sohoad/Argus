@@ -25,16 +25,12 @@
 </p>
 <!-- languages:end -->
 
-<a href="https://argustask.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/website/zh-CN-dark.svg"><img src="docs/images/website/zh-CN-light.svg" alt="官网与在线体验"></picture></a>
 
-[![最新版本](https://img.shields.io/github/v/release/Ray-lea/Argus?include_prereleases&sort=semver&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=2f80ed)](https://github.com/Ray-lea/Argus/releases)
-[![下载量](https://img.shields.io/github/downloads/Ray-lea/Argus/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F&color=2ea44f)](https://github.com/Ray-lea/Argus/releases)
+[![最新版本](https://img.shields.io/github/v/release/Sohoad/Argus?include_prereleases&sort=semver&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&color=2f80ed)](https://github.com/Sohoad/Argus/releases)
+[![下载量](https://img.shields.io/github/downloads/Sohoad/Argus/total?label=%E4%B8%8B%E8%BD%BD%E9%87%8F&color=2ea44f)](https://github.com/Sohoad/Argus/releases)
 [![平台](https://img.shields.io/badge/%E5%B9%B3%E5%8F%B0-Windows%2010%20%2F%2011%20(x64%20%C2%B7%20ARM64)-0078D4)](#-系统要求)
 [![许可证](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF%E8%AF%81-AGPL--3.0--or--later-A42E2B?logo=gnu&logoColor=white)](LICENSE)
 
-<a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily" alt="Ray-lea/Argus | Trendshift" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily?language=Rust" alt="Ray-lea/Argus | Trendshift Rust" width="250" height="55"/></a>
-<a href="https://upstar.dev/r/Ray-lea/Argus"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/Ray-lea/Argus/day/windows-dark.svg"><img alt="Upstar: #1 Riser Of The Day in Windows, December 6, 2026" src="https://upstar.dev/badge/Ray-lea/Argus/day/windows.svg" width="250" height="55"></picture></a>
 
 [特性](#-特性) · [对比](#-与系统任务管理器对比) · [下载](#-下载) · [文档](#-文档) · [交流与反馈](#-交流与反馈)
 
@@ -120,11 +116,10 @@ AI 客户端只能读取数据，不能结束进程或更改设置；命令行�
 
 </details>
 
-<sub>受 README 篇幅与图片格式所限，以上演示为依据程序界面重新绘制的简化示意，所示进程与数据均为示例，仅供参考；实际界面与功能以程序为准。在 [官方网站](https://argustask.com/) 可直接在浏览器中交互体验完整界面与功能导览，无需下载安装。</sub>
 
 ## 📦 下载
 
-可在 [GitHub Releases](https://github.com/Ray-lea/Argus/releases/latest) 或[官网下载页](https://argustask.com/download/)获取最新版本。
+可在 [GitHub Releases](https://github.com/Sohoad/Argus/releases/latest) 获取最新版本。
 
 安装版与免安装版的区别、下载校验与更新方法见[安装与更新](docs/start/install.md)。
 
@@ -151,7 +146,7 @@ AI 客户端只能读取数据，不能结束进程或更改设置；命令行�
 
 ## 📚 文档
 
-除仓库内文档外，亦可浏览[在线文档](https://argustask.com/docs/)（含稳定版与开发版）。
+仓库内文档见下表。
 
 | 文档 | 内容概览 |
 | --- | --- |
@@ -165,9 +160,20 @@ AI 客户端只能读取数据，不能结束进程或更改设置；命令行�
 
 ## 💬 交流与反馈
 
-[![GitHub 讨论区](https://img.shields.io/badge/GitHub-%E8%AE%A8%E8%AE%BA%E5%8C%BA-181717?logo=github&logoColor=white)](https://github.com/Ray-lea/Argus/discussions) [![QQ 群 453803497](https://img.shields.io/badge/QQ%20%E7%BE%A4-453803497-12B7F5?logo=qq&logoColor=white)](https://qm.qq.com/q/97YqJAQRNK) [![Telegram 频道 @argustask](https://img.shields.io/badge/Telegram-%40argustask-26A5E4?logo=telegram&logoColor=white)](https://t.me/argustask)
+[![GitHub Issues](https://img.shields.io/badge/GitHub-Issues-181717?logo=github&logoColor=white)](https://github.com/Sohoad/Argus/issues)
 
-使用问题可在 [GitHub 讨论区](https://github.com/Ray-lea/Argus/discussions/categories/q-a)提问。也欢迎加入 QQ 群反馈问题、提出建议或交流使用心得，或加入 Telegram 频道获取版本更新与项目动态。也可通过应用内“关于 → 加入 QQ 群”或“关于 → 加入频道”打开。
+使用问题可在 [GitHub Issues](https://github.com/Sohoad/Argus/issues) 提问。
+
+## 🧹 内存优化（本仓库扩展）
+
+在上游版本的基础上，性能页的内存视图底部新增内存优化卡片，作用与 Wise Memory Optimizer 类似，可把物理内存中可回收的部分交还系统：
+
+- **立即优化**：整理各进程的工作集、清空待机列表、裁剪系统文件缓存，三项可分别勾选，标准权限下仅整理工作集生效。
+- **阈值清理**：内存使用率达到 70%、80%、85% 或 90% 时自动清理。
+- **定时清理**：每隔 15、30、60 或 120 分钟自动清理。
+- **闲时清理**：无键鼠输入达到 5、15、30 或 60 分钟且处理器占用不高于 10% 时自动清理。
+
+三项触发可同时启用，优先顺序为阈值、定时、闲时；两次清理之间至少间隔 60 秒。清理完成后的释放量与整理的进程数显示在卡片上方。自动优化默认关闭。各项的含义与权限要求见[内存优化](docs/guide/performance.md#内存优化)。
 
 ## 🔧 从源码构建
 
@@ -241,10 +247,10 @@ Argus 构建于以下开源项目之上，谨致谢忱：
 
 如果 Argus 对日常使用有所帮助，欢迎在 GitHub 上点亮 Star。这是对项目最直接的支持，也能让更多人发现它。
 
-<a href="https://www.star-history.com/#Ray-lea/Argus&Date">
+<a href="https://www.star-history.com/#Sohoad/Argus&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Ray-lea/Argus&type=Date&theme=dark">
-    <img src="https://api.star-history.com/svg?repos=Ray-lea/Argus&type=Date" alt="Argus 的 Star 数量变化">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Sohoad/Argus&type=Date&theme=dark">
+    <img src="https://api.star-history.com/svg?repos=Sohoad/Argus&type=Date" alt="Argus 的 Star 数量变化">
   </picture>
 </a>
 
@@ -253,7 +259,7 @@ Argus 构建于以下开源项目之上，谨致谢忱：
 <a href="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors?repo_id=1415551131&limit=30" target="_blank" style="display: block" align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=dark" width="655" height="auto">
-    <img alt="Active Contributors of Ray-lea/Argus - Last 28 days" src="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=light" width="655" height="auto">
+    <img alt="Active Contributors of Sohoad/Argus - Last 28 days" src="https://next.ossinsight.io/widgets/official/compose-recent-active-contributors/thumbnail.png?repo_id=1415551131&limit=30&image_size=auto&color_scheme=light" width="655" height="auto">
   </picture>
 </a>
 

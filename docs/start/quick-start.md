@@ -6,7 +6,7 @@
 
 安装版支持应用内更新，推荐大多数用户使用。按以下步骤安装：
 
-1. 打开[官网下载页](https://argustask.com/download/)，下载与电脑架构对应的安装程序：x64 电脑选 `Argus_<版本>_x64-setup.exe`，ARM64 电脑选 `Argus_<版本>_arm64-setup.exe`。
+1. 打开 [GitHub Releases](https://github.com/Sohoad/Argus/releases/latest)，下载与电脑架构对应的安装程序：x64 电脑选 `Argus_<版本>_x64-setup.exe`，ARM64 电脑选 `Argus_<版本>_arm64-setup.exe`。
 2. 运行安装程序，在 Windows 的管理员授权提示中允许。
 3. 在安装页单击**立即安装**。
 4. 安装完成后，单击**启动 Argus**。
@@ -110,4 +110,4 @@ CPU 温度取自处理器的内部传感器，需要开启**设置 → 权限 �
 
 </details>
 
-使用中遇到其他问题，可在 [GitHub 讨论区](https://github.com/Ray-lea/Argus/discussions/categories/q-a)提问，或按[参与贡献](../../.github/CONTRIBUTING.md)中的说明报告缺陷。
+使用中遇到其他问题，可在 [GitHub 讨论区](https://github.com/Sohoad/Argus/discussions/categories/q-a)提问，或按[参与贡献](../../.github/CONTRIBUTING.md)中的说明报告缺陷。

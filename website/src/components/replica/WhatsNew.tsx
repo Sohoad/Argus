@@ -15,7 +15,7 @@ interface Note {
   introHtml: string;
   groups: { title: string; kind: string; items: { label: string; html: string }[] }[];
 }
-const repo = "https://github.com/Ray-lea/Argus";
+const repo = "https://github.com/Sohoad/Argus";
 
 // This version's notes, in the site's language or else its source language,
 // as the changelog page shows them.

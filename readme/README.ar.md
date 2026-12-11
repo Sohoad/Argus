@@ -25,17 +25,13 @@
 </p>
 <!-- languages:end -->
 
-<a href="https://argustask.com/en/"><picture><source media="(prefers-color-scheme: dark)" srcset="../docs/images/website/ar-dark.svg"><img src="../docs/images/website/ar-light.svg" alt="الموقع الرسمي والتجربة المباشرة"></picture></a>
 
-جرّب الواجهة الكاملة والجولة الإرشادية مباشرة في المتصفح على [الموقع الرسمي](https://argustask.com/en/) دون الحاجة إلى التثبيت
 
-[![أحدث إصدار](https://img.shields.io/github/v/release/Ray-lea/Argus?include_prereleases&sort=semver&label=release&color=2f80ed)](https://github.com/Ray-lea/Argus/releases)
-[![التنزيلات](https://img.shields.io/github/downloads/Ray-lea/Argus/total?label=downloads&color=2ea44f)](https://github.com/Ray-lea/Argus/releases)
+[![أحدث إصدار](https://img.shields.io/github/v/release/Sohoad/Argus?include_prereleases&sort=semver&label=release&color=2f80ed)](https://github.com/Sohoad/Argus/releases)
+[![التنزيلات](https://img.shields.io/github/downloads/Sohoad/Argus/total?label=downloads&color=2ea44f)](https://github.com/Sohoad/Argus/releases)
 [![المنصة](https://img.shields.io/badge/platform-Windows%2010%20%2F%2011%20(x64%20%C2%B7%20ARM64)-0078D4)](#-متطلبات-النظام)
 [![الترخيص](https://img.shields.io/badge/license-AGPL--3.0--or--later-A42E2B?logo=gnu&logoColor=white)](../LICENSE)
 
-<a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily" alt="Ray-lea/Argus | Trendshift" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/310031?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-310031" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/310031/daily?language=Rust" alt="Ray-lea/Argus | Trendshift Rust" width="250" height="55"/></a>
 
 [الميزات](#-الميزات) · [التنزيل](#-التنزيل) · [البناء من المصدر](#-البناء-من-المصدر) · [اختصارات لوحة المفاتيح](#-اختصارات-لوحة-المفاتيح) · [التوثيق](#-التوثيق) · [المجتمع](#-المجتمع)
 
@@ -58,10 +54,10 @@
 
 إذا كان Argus مفيدًا في عملك اليومي، فنرجو منحه نجمة على GitHub. فهي أبسط وسيلة لدعم المشروع، وتساعد مزيدًا من الناس على اكتشافه.
 
-<a href="https://www.star-history.com/#Ray-lea/Argus&Date">
+<a href="https://www.star-history.com/#Sohoad/Argus&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Ray-lea/Argus&type=Date&theme=dark">
-    <img src="https://api.star-history.com/svg?repos=Ray-lea/Argus&type=Date" alt="عدد نجوم Argus عبر الزمن">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Sohoad/Argus&type=Date&theme=dark">
+    <img src="https://api.star-history.com/svg?repos=Sohoad/Argus&type=Date" alt="عدد نجوم Argus عبر الزمن">
   </picture>
 </a>
 
@@ -127,7 +123,7 @@
 
 ## 📦 التنزيل
 
-احصل على أحدث إصدار مستقر وقيم SHA-256 للتحقق من [صفحة التنزيل الرسمية](https://argustask.com/en/download/). وجميع الإصدارات متاحة في [GitHub Releases](https://github.com/Ray-lea/Argus/releases).
+احصل على أحدث إصدار مستقر وقيم SHA-256 للتحقق من [GitHub Releases](https://github.com/Sohoad/Argus/releases/latest).
 
 | الملف | الوصف |
 | --- | --- |
@@ -177,7 +173,7 @@
 
 ## 📚 التوثيق
 
-التوثيق مكتوب بالصينية؛ وتتوفر أيضًا [وثائق على الإنترنت](https://argustask.com/docs/) (للإصدار المستقر وإصدار التطوير).
+التوثيق مكتوب بالصينية؛ وتتوفر أيضًا [وثائق على الإنترنت](https://github.com/Sohoad/Argus/tree/main/docs) (للإصدار المستقر وإصدار التطوير).
 
 | الوثيقة | نبذة |
 | --- | --- |
@@ -191,9 +187,9 @@
 
 ## 💬 المجتمع
 
-[![مجموعة QQ ‏453803497](https://img.shields.io/badge/QQ%20group-453803497-12B7F5?logo=qq&logoColor=white)](https://qm.qq.com/q/97YqJAQRNK) [![قناة Telegram ‏@argustask](https://img.shields.io/badge/Telegram-%40argustask-26A5E4?logo=telegram&logoColor=white)](https://t.me/argustask)
+[![GitHub Issues](https://img.shields.io/badge/GitHub-Issues-181717?logo=github&logoColor=white)](https://github.com/Sohoad/Argus/issues)
 
-انضم إلى مجموعة QQ الناطقة بالصينية للإبلاغ عن المشكلات واقتراح الميزات وتبادل الخبرات مع المستخدمين الآخرين. وتنشر قناة Telegram أخبار الإصدارات والمشروع. ويمكن الوصول إلى الاثنتين من Argus عبر «حول» ← «الانضمام إلى مجموعة QQ» و«حول» ← «الانضمام إلى القناة».
+يمكن طرح أسئلة الاستخدام في [GitHub Issues](https://github.com/Sohoad/Argus/issues).
 
 ## 🤝 المساهمة
 

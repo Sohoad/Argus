@@ -295,7 +295,30 @@
     "formFactor": "外形规格",
     "onboard": "板载",
     "type": "类型",
-    "reserved": "为硬件保留"
+    "reserved": "为硬件保留",
+    "optimizer": {
+      "title": "内存优化",
+      "run": "立即优化",
+      "running": "正在优化…",
+      "never": "尚未执行优化",
+      "lastFreed": "已释放 {value}，整理 {processes} 个进程",
+      "trimWorkingSets": "整理进程工作集",
+      "purgeStandby": "清理待机列表",
+      "trimFileCache": "裁剪系统文件缓存",
+      "auto": "自动优化",
+      "threshold": "内存达到",
+      "interval": "定时清理",
+      "idle": "空闲清理",
+      "off": "关闭",
+      "every": "每 {count} 分钟",
+      "idleAfter": "空闲 {count} 分钟后",
+      "trigger": {
+        "threshold": "内存达到阈值",
+        "interval": "定时清理",
+        "idle": "空闲清理"
+      },
+      "note": "清理待机列表与系统文件缓存需要以管理员身份运行；整理工作集会令程序重新读取页面，短时间内可能略慢。"
+    }
   },
   "disk": {
     "title": "磁盘 {index}",

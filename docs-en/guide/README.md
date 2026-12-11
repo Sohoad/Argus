@@ -270,12 +270,12 @@ Each new sample shifts all columns left by one cell while dot positions stay fix
 
 Release builds show the release version number. Test builds built from unreleased commits append the commit count and short commit hash, such as `0.3.4+583.g4c638d7`, to identify the exact build.
 
-Two cards below the version info link to the [Argus website](https://argustask.com/) and the [GitHub repository](https://github.com/Ray-lea/Argus). Clicking a card opens its homepage, and the buttons at the bottom jump directly to common pages:
+A card below the version info links to the [GitHub repository](https://github.com/Sohoad/Argus). Clicking it opens the repository, and the buttons along its foot jump directly to common pages:
 
 - **Website**: **Download**, **User Guide**, and **Changelog**. Download and Changelog follow the interface language; the User Guide is currently Chinese-only.
 - **GitHub**: **Report an issue** (issue template chooser), **Discussions**, and **Releases**.
 
-**Community & feedback** opens the QQ group invite or copies group number `453803497`; **Telegram channel** opens the channel page or copies [t.me/argustask](https://t.me/argustask). **Third-party components** lists open-source components and their licenses.
+**Community & feedback** opens [GitHub Issues](https://github.com/Sohoad/Argus/issues) to report a problem or suggest a feature. **Third-party components** lists open-source components and their licenses.
 
 ### Logs
 

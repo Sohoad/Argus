@@ -42,4 +42,4 @@ CPU 的内部传感器（例如每个核心的温度与电压）需要开启**�
 
 ## 许可与名称
 
-Argus 以 [GNU Affero General Public License 第 3 版或任何更高版本](../../LICENSE)（AGPL-3.0-or-later）发布，源代码托管在 [GitHub](https://github.com/Ray-lea/Argus)。名称取自希腊神话中的百眼巨人阿尔戈斯（Argus Panoptes）。
+Argus 以 [GNU Affero General Public License 第 3 版或任何更高版本](../../LICENSE)（AGPL-3.0-or-later）发布，源代码托管在 [GitHub](https://github.com/Sohoad/Argus)。名称取自希腊神话中的百眼巨人阿尔戈斯（Argus Panoptes）。

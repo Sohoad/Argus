@@ -307,7 +307,30 @@
     "formFactor": "Form faktörü",
     "onboard": "Kart üzerinde",
     "type": "Tür",
-    "reserved": "Donanıma ayrılmış"
+    "reserved": "Donanıma ayrılmış",
+    "optimizer": {
+      "title": "Bellek iyileştirme",
+      "run": "Şimdi iyileştir",
+      "running": "İyileştiriliyor…",
+      "never": "Henüz iyileştirilmedi",
+      "lastFreed": "{processes} süreçte {value} boşaltıldı",
+      "trimWorkingSets": "Süreç çalışma kümelerini daralt",
+      "purgeStandby": "Bekleme listesini boşalt",
+      "trimFileCache": "Sistem dosya önbelleğini daralt",
+      "auto": "Otomatik iyileştir",
+      "threshold": "Bellek şuna ulaşınca",
+      "interval": "Belirli aralıkla",
+      "idle": "Boştayken",
+      "off": "Kapalı",
+      "every": "Her {count} dk",
+      "idleAfter": "{count} dk boşta",
+      "trigger": {
+        "threshold": "Bellek eşiğine ulaşıldı",
+        "interval": "Zamanlanmış iyileştirme",
+        "idle": "Boşta iyileştirme"
+      },
+      "note": "Bekleme listesini boşaltmak ve dosya önbelleğini daraltmak için Argus'un yönetici olarak çalışması gerekir; daraltılan çalışma kümesi program çalışırken yeniden okunur ve bir süre yavaşlayabilir."
+    }
   },
   "disk": {
     "title": "Disk {index}",

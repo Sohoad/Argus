@@ -24,7 +24,7 @@
 - 基金会订阅自动生成签名说明，`authenticode-sign` 不设置 `description` 或 `description-url`。
 - 仅签指定的 Argus 程序，不重新签署 PawnIO 或 NSIS 的第三方组件。
 
-启用可信构建验证时，将 GitHub.com 绑定到项目，并将仓库 URL 设为 `https://github.com/Ray-lea/Argus`。组织已有的来源限制和审批规则继续生效。
+启用可信构建验证时，将 GitHub.com 绑定到项目，并将仓库 URL 设为 `https://github.com/Sohoad/Argus`。组织已有的来源限制和审批规则继续生效。
 
 ## 测试工作流
 

@@ -6,7 +6,7 @@ Vielen Dank für das Interesse an Argus. Bitte diese Hinweise vor dem Erstellen 
 
 ## Probleme melden
 
-- Die Issue-Vorlagen decken Fehlerberichte, fehlerhafte Messwerte, Funktionsvorschläge und Übersetzungsprobleme ab; allgemeine Anwendungsfragen gehören in [Discussions](https://github.com/Ray-lea/Argus/discussions/categories/q-a). Jeder Issue sollte genau ein Problem oder Anliegen behandeln.
+- Die Issue-Vorlagen decken Fehlerberichte, fehlerhafte Messwerte, Funktionsvorschläge und Übersetzungsprobleme ab; allgemeine Anwendungsfragen gehören in [Discussions](https://github.com/Sohoad/Argus/discussions/categories/q-a). Jeder Issue sollte genau ein Problem oder Anliegen behandeln.
 - Fehlerberichte und Meldungen zu auffälligen Messwerten erfordern Diagnoseinformationen: Auf der Seite **Info** auf **Diagnoseinformationen kopieren** klicken und den Inhalt einfügen (Version, Laufzeitstatus, Hardware- und Anzeigeeinstellungen). Falls diese Schaltfläche in einer älteren Version fehlt oder Argus nicht startet, bitte vollständige Argus-Version, Windows-Version und Installationsart angeben.
 - Fehlerberichte und Meldungen zu fehlerhaften Messwerten müssen Diagnoseprotokolle enthalten; Issues ohne Protokolle werden direkt geschlossen. Die Protokolle finden sich unter **Info → Protokollordner öffnen**. Startet Argus nicht, in der Adressleiste des Datei-Explorers `%LOCALAPPDATA%\dev.argus.taskmanager\logs\diagnostics` eingeben. Protokolle für den betreffenden Zeitraum anhängen sowie Zeitpunkt und Zeitzone angeben. Bei Systemabstürzen oder Bluescreens vorhandene Protokolle verwenden und den Fehler nicht erneut auslösen.
 - Sicherheitslücken nicht öffentlich melden, sondern vertraulich gemäß der [Sicherheitsrichtlinie](../SECURITY.md) (auf Chinesisch).

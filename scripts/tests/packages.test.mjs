@@ -63,7 +63,7 @@ function sampleWingetFiles(version = "0.8.0") {
 test("WinGet manifests render complete 1.28.0 multi-file metadata with en-US defaultLocale and dual arch", () => {
   const files = sampleWingetFiles("0.8.0");
   const dir = wingetManifestDir("0.8.0");
-  assert.equal(dir, "manifests/r/Ray-lea/Argus/0.8.0");
+  assert.equal(dir, "manifests/r/Sohoad/Argus/0.8.0");
   assert.deepEqual(Object.keys(files).sort(), [
     `${dir}/${WINGET_ID}.installer.yaml`,
     `${dir}/${WINGET_ID}.locale.en-US.yaml`,
@@ -259,7 +259,7 @@ test("submitWingetManifests creates a PR via Git Data API, updates existing PRs,
     token: "test-token",
     request: async (url, init) => {
       assert.equal(init.method, "GET");
-      assert(url.endsWith("/repos/microsoft/winget-pkgs/contents/manifests/r/Ray-lea/Argus/0.8.0"));
+      assert(url.endsWith("/repos/microsoft/winget-pkgs/contents/manifests/r/Sohoad/Argus/0.8.0"));
       return jsonResponse([{ name: "Ray-lea.Argus.yaml" }], 200);
     },
   });
@@ -272,7 +272,7 @@ test("submitWingetManifests creates a PR via Git Data API, updates existing PRs,
     async (url, init) => {
       const path = url.replace("https://api.github.com", "");
       calls.push(`${init.method} ${path}`);
-      if (init.method === "GET" && path === "/repos/microsoft/winget-pkgs/contents/manifests/r/Ray-lea/Argus/0.8.0")
+      if (init.method === "GET" && path === "/repos/microsoft/winget-pkgs/contents/manifests/r/Sohoad/Argus/0.8.0")
         return jsonResponse({ message: "Not Found" }, 404);
       if (init.method === "GET" && path === "/user") return jsonResponse({ login: "argus-bot" });
       if (init.method === "GET" && path === "/repos/microsoft/winget-pkgs") return jsonResponse({ default_branch: "master" });

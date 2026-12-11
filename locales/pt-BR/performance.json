@@ -311,7 +311,30 @@
     "formFactor": "Fator forma",
     "onboard": "Integrada",
     "type": "Tipo",
-    "reserved": "Reservada para hardware"
+    "reserved": "Reservada para hardware",
+    "optimizer": {
+      "title": "Otimização de memória",
+      "run": "Otimizar agora",
+      "running": "Otimizando…",
+      "never": "Ainda não otimizado",
+      "lastFreed": "{value} liberados em {processes} processos",
+      "trimWorkingSets": "Reduzir conjuntos de trabalho",
+      "purgeStandby": "Esvaziar a lista de espera",
+      "trimFileCache": "Reduzir o cache de arquivos",
+      "auto": "Otimizar automaticamente",
+      "threshold": "Quando a memória atingir",
+      "interval": "Em intervalos",
+      "idle": "Em inatividade",
+      "off": "Desativado",
+      "every": "A cada {count} min",
+      "idleAfter": "Após {count} min inativo",
+      "trigger": {
+        "threshold": "Limite de memória atingido",
+        "interval": "Otimização agendada",
+        "idle": "Otimização em inatividade"
+      },
+      "note": "Esvaziar a lista de espera e reduzir o cache exigem executar o Argus como administrador; um conjunto de trabalho reduzido é lido novamente, o que pode deixar o programa mais lento por um instante."
+    }
   },
   "disk": {
     "title": "Disco {index}",

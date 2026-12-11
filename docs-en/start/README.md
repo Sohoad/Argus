@@ -42,4 +42,4 @@ Settings are stored in `%APPDATA%\dev.argus.taskmanager`, and history records an
 
 ## License and name
 
-Argus is released under the [GNU Affero General Public License v3.0 or later](../../LICENSE) (AGPL-3.0-or-later), with source code hosted on [GitHub](https://github.com/Ray-lea/Argus). Its name comes from Argus Panoptes, the hundred-eyed giant of Greek mythology.
+Argus is released under the [GNU Affero General Public License v3.0 or later](../../LICENSE) (AGPL-3.0-or-later), with source code hosted on [GitHub](https://github.com/Sohoad/Argus). Its name comes from Argus Panoptes, the hundred-eyed giant of Greek mythology.

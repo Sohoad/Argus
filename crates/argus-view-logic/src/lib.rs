@@ -18,6 +18,7 @@ pub mod fonts;
 pub mod gpu_usage;
 pub mod heat;
 pub mod history_series;
+pub mod memory_optimizer;
 pub mod model;
 pub mod monitor_projection;
 pub mod page;

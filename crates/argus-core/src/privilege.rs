@@ -80,7 +80,9 @@ pub fn enable_debug_privilege() -> bool {
     enable_privilege(SE_DEBUG_NAME)
 }
 
-fn enable_privilege(name: PCWSTR) -> bool {
+/// Enables a named privilege on this process's token when the token holds it.
+/// Returns whether it is now enabled; a standard token holds few of them.
+pub(crate) fn enable_privilege(name: PCWSTR) -> bool {
     unsafe {
         let mut token = HANDLE::default();
         if OpenProcessToken(

@@ -8,9 +8,9 @@ body:
       value: |
         **缺陷报告必须附上诊断日志，未提供日志的 Issue 将直接关闭。/ Diagnostic logs are required. Issues without logs will be closed directly.**
 
-        提交前请搜索已有的 Issue，包括已关闭的。每份报告只写一个问题。读数错误或缺失请使用“读数异常”。安全漏洞请按[安全策略](https://github.com/Ray-lea/Argus/security/policy)私下报告。可使用中文或英文。
+        提交前请搜索已有的 Issue，包括已关闭的。每份报告只写一个问题。读数错误或缺失请使用“读数异常”。安全漏洞请按[安全策略](https://github.com/Sohoad/Argus/security/policy)私下报告。可使用中文或英文。
 
-        Search the open and closed issues first. Write one problem in each report. For a wrong or missing value, use "Incorrect reading". Report security vulnerabilities privately as the [security policy](https://github.com/Ray-lea/Argus/security/policy) tells. Write in Chinese or English.
+        Search the open and closed issues first. Write one problem in each report. For a wrong or missing value, use "Incorrect reading". Report security vulnerabilities privately as the [security policy](https://github.com/Sohoad/Argus/security/policy) tells. Write in Chinese or English.
   - type: textarea
     id: description
     attributes:

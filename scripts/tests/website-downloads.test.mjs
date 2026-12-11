@@ -64,7 +64,7 @@ test("release building retains both channels through serialization and verifies 
     await writeFile(join(root, "resources/app.json"), JSON.stringify({ updater: { pubkey, ...(pq && { pqPubkeys: [pqFixture.publicKey] }) } }));
     const pqSigned = (version, artifact, body) => (pq && version === beta ? { pqSignature: pqSign(artifact, version, body) } : {});
     const f = fixture(beta, hasArm64), upstream = new Map();
-    upstream.set("https://api.github.com/repos/Ray-lea/Argus/releases/latest", JSON.stringify({ tag_name: "v1.0.0", published_at: "2026-01-01T00:00:00Z" }));
+    upstream.set("https://api.github.com/repos/Sohoad/Argus/releases/latest", JSON.stringify({ tag_name: "v1.0.0", published_at: "2026-01-01T00:00:00Z" }));
     for (const { version, files } of f.release.downloads) {
       for (const file of Object.values(files)) upstream.set(file.upstream, f.bodies.get(file.url));
       upstream.set(`${repo}/releases/download/v${version}/SHA256SUMS.txt`, Object.values(files).map(file => `${file.sha256}  ${file.name}\n`).join(""));

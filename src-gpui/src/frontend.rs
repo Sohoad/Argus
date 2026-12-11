@@ -386,6 +386,8 @@ struct Desktop {
     process: state::ProcessPageState,
     net_lists: state::NetworkListState,
     perf: state::PerformanceState,
+    /// The memory optimizer's settings, last pass and clock (`memory_optimizer`).
+    memory_opt: state::MemoryOptimizerState,
     charts: state::ChartRuntime,
     table_chrome: state::TableChromeState,
     nav: state::NavigationChromeState,
@@ -425,6 +427,10 @@ impl Desktop {
         let palette = Palette::current(cx);
         // Every list opens in its saved order, before its first rows are built.
         let sorts = tables::Sorts::saved(&prefs);
+        // The memory optimizer's settings, read before `prefs` moves into the
+        // desktop.
+        let memory_settings =
+            argus_view_logic::memory_optimizer::MemoryOptimizerSettings::load(&prefs);
         let tips = tips::Tips::default();
         let tip_layer = cx.new(|cx| tips::TipLayer::new(tips.clone(), cx));
         // A name that is no page's, on the command line or saved by another
@@ -578,6 +584,10 @@ impl Desktop {
                 watch_generation: None,
                 watch_query_at: None,
                 hundred_place: Rc::default(),
+            },
+            memory_opt: state::MemoryOptimizerState {
+                settings: memory_settings,
+                ..Default::default()
             },
             charts: state::ChartRuntime {
                 timeline: model::Timeline::new(),
@@ -820,6 +830,8 @@ impl Desktop {
         }
         this.poll_page(window, cx);
         this.apply_motion(cx);
+        // The memory optimizer's triggers run whether or not its page is open.
+        this.ensure_memory_optimizer_tick(window, cx);
         this
     }
 }

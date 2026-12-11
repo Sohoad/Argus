@@ -652,6 +652,16 @@ impl Desktop {
                 return;
             }
             DISK_RAW_HEX => self.perf.disk_raw_hex = value.as_bool().unwrap_or(false),
+            // The memory optimizer's choices: the triggers read the settings
+            // saved here, so the page keeps its copy in step.
+            key if key.starts_with(argus_view_logic::memory_optimizer::PREFIX) => {
+                self.prefs.set(key, value);
+                self.memory_opt.settings =
+                    argus_view_logic::memory_optimizer::MemoryOptimizerSettings::load(&self.prefs);
+                self.ensure_memory_optimizer_tick(window, cx);
+                cx.notify();
+                return;
+            }
             star::REMIND => {
                 // Turned off while its card shows: the card leaves.
                 if value.as_bool() == Some(false) {

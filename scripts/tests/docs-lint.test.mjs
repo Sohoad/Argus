@@ -186,12 +186,12 @@ test("argus-links: files, their case and anchors; relative links in docs; descri
   });
   try {
     const run = (markdown) => check("argus-links", markdown, { root: dir }, join(dir, "docs", "a.md"));
-    assert.deepEqual(await run("见[兼容范围](b.md#系统兼容范围)、[默认](b.md#%E8%AE%BE%E7%BD%AE%E9%BB%98%E8%AE%A4)、[自定义](b.md#custom)、[源码](../src/main.rs#L1)、[本页](#甲)与 [GitHub](https://github.com/Ray-lea/Argus/issues/1)。\n"), []);
+    assert.deepEqual(await run("见[兼容范围](b.md#系统兼容范围)、[默认](b.md#%E8%AE%BE%E7%BD%AE%E9%BB%98%E8%AE%A4)、[自定义](b.md#custom)、[源码](../src/main.rs#L1)、[本页](#甲)与 [GitHub](https://github.com/Sohoad/Argus/issues/1)。\n"), []);
     const cases = [
       ["[乙](b.md#不存在)", /锚点|anchor/],
       ["[丙](c.md)", /不存在|no such file/],
       ["[乙](B.md)", /大小写|case/],
-      ["[乙](https://github.com/Ray-lea/Argus/blob/main/docs/b.md)", /相对路径|relative/],
+      ["[乙](https://github.com/Sohoad/Argus/blob/main/docs/b.md)", /相对路径|relative/],
       ["[这里](b.md)", /链接文字|link text/],
     ];
     for (const [link, pattern] of cases) assert.match(details(await run(`见${link}。\n`)).join("\n"), pattern, link);
@@ -248,7 +248,7 @@ test("references to docs/ from other files: paths, GitHub addresses and relative
   const found = (text, path) => findReferences(text, { path, root: "/repo" }).map((reference) => [reference.kind, reference.target.fragment]);
   assert.deepEqual(found("见 [规范](../docs/x.md#y) 与 docs/a.md#b。", ".github/CONTRIBUTING.md"), [["link", "y"], ["path", "b"]]);
   assert.deepEqual(found("// docs/guide/settings.md#更新 and docs/x.md", "scripts/a.mjs"), [["path", "更新"], ["path", null]]);
-  assert.deepEqual(found("see https://github.com/Ray-lea/Argus/blob/main/docs/x.md#%E7%B3%BB", "src/a.rs"), [["url", "%E7%B3%BB"]]);
+  assert.deepEqual(found("see https://github.com/Sohoad/Argus/blob/main/docs/x.md#%E7%B3%BB", "src/a.rs"), [["url", "%E7%B3%BB"]]);
   assert.deepEqual(found("website/content/docs/x.md and ../docs/x.md in code", "scripts/a.mjs"), []);
   assert.deepEqual(found("`[更新](settings.md#更新)`\n\n```\n[x](../docs/y.md)\n```\n", "docs/z.md"), [], "links in code are examples");
   assert.equal(maskCode("a `b` c").length, 7);
@@ -257,7 +257,7 @@ test("references to docs/ from other files: paths, GitHub addresses and relative
     "docs/x.md": "# 标题\n\n## 系统兼容范围\n",
     "AGENTS.md": "见 `docs/x.md#系统兼容范围`、docs/x.md#%E7%B3%BB%E7%BB%9F%E5%85%BC%E5%AE%B9%E8%8C%83%E5%9B%B4 与 docs/x.md#不存在。\n",
     ".github/CONTRIBUTING.md": "见[规范](../docs/x.md#系统兼容范围)与[缺失](../docs/missing.md)。\n",
-    "scripts/a.mjs": "// https://github.com/Ray-lea/Argus/blob/main/docs/x.md#标题\n",
+    "scripts/a.mjs": "// https://github.com/Sohoad/Argus/blob/main/docs/x.md#标题\n",
     "image.png": "\u0000binary docs/missing.md",
   });
   try {

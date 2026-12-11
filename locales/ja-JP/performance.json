@@ -303,7 +303,30 @@
     "formFactor": "フォーム ファクター",
     "onboard": "オンボード",
     "type": "種類",
-    "reserved": "ハードウェア予約済み"
+    "reserved": "ハードウェア予約済み",
+    "optimizer": {
+      "title": "メモリの最適化",
+      "run": "今すぐ最適化",
+      "running": "最適化しています…",
+      "never": "まだ最適化していません",
+      "lastFreed": "{value} を解放（{processes} 個のプロセス）",
+      "trimWorkingSets": "プロセスのワーキングセットを縮小",
+      "purgeStandby": "スタンバイリストを空にする",
+      "trimFileCache": "システムファイルキャッシュを縮小",
+      "auto": "自動最適化",
+      "threshold": "メモリ使用率",
+      "interval": "一定間隔",
+      "idle": "アイドル時",
+      "off": "オフ",
+      "every": "{count} 分ごと",
+      "idleAfter": "{count} 分のアイドル後",
+      "trigger": {
+        "threshold": "しきい値に到達",
+        "interval": "定時の最適化",
+        "idle": "アイドル時の最適化"
+      },
+      "note": "スタンバイリストの解放とファイルキャッシュの縮小には管理者としての実行が必要です。ワーキングセットを縮小すると、プログラムの動作中にページを読み直すため、しばらく遅くなることがあります。"
+    }
   },
   "disk": {
     "performanceUnavailable": "ディスク パフォーマンス カウンターは一時的に利用できません。",

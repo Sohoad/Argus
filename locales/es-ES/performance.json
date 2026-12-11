@@ -258,7 +258,7 @@
     "limitHistory": "Registro",
     "limitLogged": "Activado anteriormente",
     "limitNever": "Sin registro",
-    "limitHistoryHint": "Los eventos pueden ser anteriores al inicio de Argus.",
+    "limitHistoryHint": "Los eventos pueden ser anteriores al inicio de OmniTask.",
     "columnCoreType": "Tipo",
     "pCore": "Núcleo P",
     "eCore": "Núcleo E",
@@ -333,10 +333,21 @@
         "interval": "Limpieza programada",
         "idle": "Limpieza en inactividad"
       },
-      "note": "Vaciar la lista de reserva y reducir la caché requieren ejecutar Argus como administrador; un conjunto de trabajo reducido se vuelve a leer, lo que puede ir más lento un momento.",
+      "note": "Vaciar la lista de reserva y reducir la caché requieren ejecutar OmniTask como administrador; un conjunto de trabajo reducido se vuelve a leer, lo que puede ir más lento un momento.",
       "cleanup": "Qué limpia cada pasada",
       "deepStandby": "Vaciado profundo de la lista de reserva",
-      "skipActive": "No tocar los programas en pantalla"
+      "skipActive": "No tocar los programas en pantalla",
+      "hint": {
+        "trimWorkingSets": "Devuelve las páginas que cada proceso no usa; se vuelven a leer cuando hacen falta, lo que puede ir más lento un momento.",
+        "purgeStandby": "La lista de reserva guarda páginas en caché que Windows puede recuperar en cualquier momento. Vaciar su parte de menor prioridad libera memoria casi sin afectar la lectura. Requiere permisos de administrador.",
+        "deepStandby": "También vacía la caché de mayor prioridad: libera más memoria, pero los archivos habituales deben releerse del disco. No suele compensar. Requiere permisos de administrador.",
+        "trimFileCache": "Reduce la caché de archivos del sistema al mínimo; después, leer muchos archivos va más lento. Requiere permisos de administrador.",
+        "skipActive": "Omite los programas con ventana en pantalla y el que está en primer plano: vuelven a leer sus páginas al instante, así que reducirlos solo causa tirones. Desactivado, se reducen todos los procesos.",
+        "auto": "Ejecuta una limpieza por sí sola con las condiciones siguientes; las tres pueden estar activas a la vez.",
+        "threshold": "Limpia cuando la memoria en uso alcanza la proporción elegida, antes que las otras dos condiciones.",
+        "interval": "Limpia cuando ha pasado el tiempo elegido desde la última limpieza; útil en equipos encendidos mucho tiempo.",
+        "idle": "Limpia tras el tiempo elegido sin entrada y con el procesador tranquilo; no ralentiza lo que hace el usuario."
+      }
     }
   },
   "disk": {
@@ -370,7 +381,7 @@
     "unavailable": "No hay detalles del disco.",
     "held": {
       "title": "Lectura automática en pausa",
-      "reason": "Argus se cerró de forma inesperada durante la última lectura o poco después. Si Windows sufrió un bloqueo, podría volver a ocurrir al reintentar. La lectura automática se reanuda si Argus funciona con normalidad durante 2 minutos tras la lectura.",
+      "reason": "OmniTask se cerró de forma inesperada durante la última lectura o poco después. Si Windows sufrió un bloqueo, podría volver a ocurrir al reintentar. La lectura automática se reanuda si OmniTask funciona con normalidad durante 2 minutos tras la lectura.",
       "read": "Leer de todos modos"
     },
     "openFailed": "Este disco no se pudo abrir.",

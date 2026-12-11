@@ -1,17 +1,18 @@
-//! The memory optimizer's card on the memory page, and the clock that lets a
+//! The memory optimizer's row on the memory page, and the clock that lets a
 //! pass run by itself: on a threshold, on an interval, or while the machine
 //! sits idle.
 //!
+//! The row is folded to one line: the name, what the last pass did, a chevron
+//! that opens the settings, and the button. It wears no frame of its own — the
+//! memory page's other rows do not — so it reads as another row of the page
+//! until it is opened. Every setting carries a note on hover saying what it
+//! does and what it costs.
+//!
 //! A pass walks every process and talks to the memory manager, so it runs on a
-//! thread of its own and the card shows what it found when it answers. The
+//! thread of its own and the line says what it found when it answers. The
 //! clock is a timer of the window's background executor: it only reads the
 //! latest snapshot and asks the policy module, so it costs a comparison per
 //! tick rather than a sample.
-//!
-//! The settings are preferences, one key per choice (`argus_view_logic::
-//! memory_optimizer`): the triggers read them every tick, and the page's
-//! controls save them through `FrontendAction::Preference` like the other
-//! choices on this page.
 
 use super::super::super::widgets::{ButtonExt as _, Tone};
 use super::super::super::*;
@@ -31,37 +32,23 @@ const TICK: Duration = Duration::from_secs(30);
 const CHOICE_LABEL: f32 = 84.;
 
 impl Desktop {
-    /// The card under the memory figures: what the last pass did, the button,
-    /// what a pass cleans, and the three automatic triggers.
+    /// The memory optimizer as one row of the memory page: its name, the last
+    /// pass, the chevron that opens the settings and the button. No frame: the
+    /// page's other rows have none.
     pub(super) fn memory_optimizer_section(
         &self,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> AnyElement {
         let p = self.nav.palette;
-        let settings = self.memory_opt.settings;
-        let running = self.memory_opt.running;
-        let run = self.btn(
-            "memory-optimize-run",
-            if running {
-                tr!("performance.memory.optimizer.running")
-            } else {
-                tr!("performance.memory.optimizer.run")
-            },
-            Some("BoltIcon"),
-            Tone::Accent,
-        );
-        let run = if running {
-            run.inert(true)
-        } else {
-            run.on_click(cx.listener(|this, _, window, cx| {
-                this.run_memory_pass(None, window, cx);
-            }))
-        };
+        let expanded = self.memory_opt.expanded;
         let head = div()
             .flex()
             .items_center()
-            .gap(px(10.))
+            .gap(px(8.))
+            .pt(px(14.))
+            .border_t_1()
+            .border_color(p.stroke)
             .child(icon("MemoryIcon", p.memory).size(px(16.)))
             .child(
                 div()
@@ -74,18 +61,50 @@ impl Desktop {
                 div()
                     .flex_1()
                     .min_w_0()
-                    .truncate()
-                    .text_size(theme::font(12.))
-                    .text_color(p.muted)
-                    .child(self.optimizer_status()),
+                    .flex()
+                    .items_center()
+                    .gap(px(2.))
+                    .child(
+                        div()
+                            .min_w_0()
+                            .truncate()
+                            .text_size(theme::font(12.))
+                            .text_color(p.muted)
+                            .child(self.optimizer_status()),
+                    )
+                    .child(
+                        self.btn_small_glyph(
+                            "memory-expand",
+                            "",
+                            if expanded { "ChevronUp" } else { "ChevronDown" },
+                            16.,
+                            Tone::Ghost,
+                        )
+                        .role(Role::Button)
+                        .on_click(cx.listener(|this, _, _, cx| {
+                            this.memory_opt.expanded = !this.memory_opt.expanded;
+                            cx.notify();
+                        })),
+                    ),
             )
-            .child(run.into_any_element());
-        // What a pass cleans, one switch a row: the switches line up on the
-        // right, and each row is the same height as the others.
+            .child(self.optimizer_run_button(window, cx));
+        let mut row = div().flex().flex_col().gap(px(8.)).child(head);
+        if expanded {
+            row = row.child(self.optimizer_settings(window, cx));
+        }
+        row.into_any_element()
+    }
+
+    /// The settings under the folded row: what a pass cleans, then the three
+    /// automatic triggers, each with a note on what it does on hover.
+    fn optimizer_settings(&self, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
+        let p = self.nav.palette;
+        let settings = self.memory_opt.settings;
         let clean = vec![
             self.optimizer_row(
                 "memory-trim-working-sets",
                 "performance.memory.optimizer.trimWorkingSets",
+                "performance.memory.optimizer.hint.trimWorkingSets",
                 settings.trim_working_sets,
                 TRIM_WORKING_SETS,
                 window,
@@ -94,6 +113,7 @@ impl Desktop {
             self.optimizer_row(
                 "memory-purge-standby",
                 "performance.memory.optimizer.purgeStandby",
+                "performance.memory.optimizer.hint.purgeStandby",
                 settings.purge_standby,
                 PURGE_STANDBY,
                 window,
@@ -102,6 +122,7 @@ impl Desktop {
             self.optimizer_row(
                 "memory-deep-standby",
                 "performance.memory.optimizer.deepStandby",
+                "performance.memory.optimizer.hint.deepStandby",
                 settings.deep_standby,
                 DEEP_STANDBY,
                 window,
@@ -110,6 +131,7 @@ impl Desktop {
             self.optimizer_row(
                 "memory-trim-file-cache",
                 "performance.memory.optimizer.trimFileCache",
+                "performance.memory.optimizer.hint.trimFileCache",
                 settings.trim_file_cache,
                 TRIM_FILE_CACHE,
                 window,
@@ -118,6 +140,7 @@ impl Desktop {
             self.optimizer_row(
                 "memory-skip-active",
                 "performance.memory.optimizer.skipActive",
+                "performance.memory.optimizer.hint.skipActive",
                 settings.skip_active,
                 SKIP_ACTIVE,
                 window,
@@ -125,11 +148,15 @@ impl Desktop {
             ),
         ];
         let auto = div()
+            .id("memory-auto-row")
             .flex()
             .items_center()
             .justify_between()
             .gap(px(12.))
             .h(px(28.))
+            .tooltip(|window, cx| {
+                widgets::tooltip(label("performance.memory.optimizer.hint.auto"), window, cx)
+            })
             .child(
                 div()
                     .text_size(theme::font(13.))
@@ -147,9 +174,6 @@ impl Desktop {
                 window,
                 cx,
             ));
-        // The three triggers stay in place when the switch is off, dimmed:
-        // the card keeps its height, and the choices can be set before the
-        // first pass runs by itself.
         let triggers = div()
             .flex()
             .flex_col()
@@ -159,6 +183,7 @@ impl Desktop {
                 self.optimizer_choice(
                     "memory-threshold",
                     "performance.memory.optimizer.threshold",
+                    "performance.memory.optimizer.hint.threshold",
                     THRESHOLD,
                     settings.threshold_percent.into(),
                     &THRESHOLD_CHOICES
@@ -172,6 +197,7 @@ impl Desktop {
                 self.optimizer_choice(
                     "memory-interval",
                     "performance.memory.optimizer.interval",
+                    "performance.memory.optimizer.hint.interval",
                     INTERVAL,
                     settings.interval_minutes,
                     &INTERVAL_CHOICES
@@ -185,6 +211,7 @@ impl Desktop {
                 self.optimizer_choice(
                     "memory-idle",
                     "performance.memory.optimizer.idle",
+                    "performance.memory.optimizer.hint.idle",
                     IDLE,
                     settings.idle_minutes,
                     &IDLE_CHOICES
@@ -194,7 +221,6 @@ impl Desktop {
                     cx,
                 ),
             );
-        let divider = || div().h(px(1.)).w_full().bg(p.stroke).my(px(4.));
         let group = |key: &str| {
             div()
                 .text_size(theme::font(12.))
@@ -206,22 +232,15 @@ impl Desktop {
             .flex()
             .flex_col()
             .gap(px(8.))
-            .mt(px(6.))
-            .p(px(14.))
-            .border_1()
-            .border_color(p.stroke)
-            .rounded(px(8.))
-            .bg(p.layer)
-            .child(head)
-            .child(divider())
+            .pt(px(4.))
             .child(group("performance.memory.optimizer.cleanup"))
             .children(clean)
-            .child(divider())
+            .child(div().h(px(1.)).w_full().bg(p.stroke).my(px(2.)))
             .child(auto)
             .child(triggers)
-            .child(divider())
             .child(
                 div()
+                    .mt(px(2.))
                     .text_size(theme::font(12.))
                     .text_color(p.muted)
                     .child(label("performance.memory.optimizer.note")),
@@ -229,8 +248,32 @@ impl Desktop {
             .into_any_element()
     }
 
-    /// What the last pass did, in one line under the title: when it ran, what
-    /// started it, and how much memory came back.
+    /// The button that runs a pass now, or says one is running.
+    fn optimizer_run_button(&self, _window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
+        let running = self.memory_opt.running;
+        let button = self.btn(
+            "memory-optimize-run",
+            if running {
+                tr!("performance.memory.optimizer.running")
+            } else {
+                tr!("performance.memory.optimizer.run")
+            },
+            Some("BoltIcon"),
+            Tone::Accent,
+        );
+        if running {
+            button.inert(true).into_any_element()
+        } else {
+            button
+                .on_click(cx.listener(|this, _, window, cx| {
+                    this.run_memory_pass(None, window, cx);
+                }))
+                .into_any_element()
+        }
+    }
+
+    /// What the last pass did, in one line beside the title: what started it,
+    /// and how much memory came back.
     fn optimizer_status(&self) -> String {
         let Some(outcome) = self.memory_opt.last else {
             return label("performance.memory.optimizer.never");
@@ -257,22 +300,26 @@ impl Desktop {
     }
 
     /// One switch of the card: its name on the left, the switch on the right,
-    /// both on the same row height as the others.
+    /// both on the same row height as the others, with `hint` on hover.
+    #[allow(clippy::too_many_arguments)]
     fn optimizer_row(
         &self,
-        id: &str,
-        title: &str,
+        id: &'static str,
+        title: &'static str,
+        hint: &'static str,
         value: bool,
         key: &'static str,
         window: &mut Window,
         cx: &mut Context<Self>,
     ) -> AnyElement {
         div()
+            .id(id)
             .flex()
             .items_center()
             .justify_between()
             .gap(px(12.))
             .h(px(28.))
+            .tooltip(move |window, cx| widgets::tooltip(label(hint), window, cx))
             .child(
                 div()
                     .min_w_0()
@@ -295,11 +342,13 @@ impl Desktop {
     }
 
     /// One trigger: its name, then a segmented control of values, `0` reading
-    /// as off.
+    /// as off, with `hint` on hover over the name.
+    #[allow(clippy::too_many_arguments)]
     fn optimizer_choice(
         &self,
         id: &str,
-        title: &str,
+        title: &'static str,
+        hint: &'static str,
         key: &'static str,
         selected: u16,
         options: &[(u16, String)],
@@ -312,11 +361,13 @@ impl Desktop {
             .gap(px(10.))
             .child(
                 div()
+                    .id(ElementId::Name(format!("memory-hint-{id}").into()))
                     .w(px(CHOICE_LABEL))
                     .flex_shrink_0()
                     .truncate()
                     .text_size(theme::font(13.))
                     .text_color(self.nav.palette.muted)
+                    .tooltip(move |window, cx| widgets::tooltip(label(hint), window, cx))
                     .child(label(title)),
             )
             .child(
@@ -375,7 +426,7 @@ impl Desktop {
     }
 
     /// Runs a pass on a thread of its own. `trigger` is the reason, or `None`
-    /// for the button; the card says so when the pass answers.
+    /// for the button; the line says so when the pass answers.
     pub(in crate::frontend) fn run_memory_pass(
         &mut self,
         reason: Option<Trigger>,

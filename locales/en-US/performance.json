@@ -254,7 +254,7 @@
     "limitHistory": "Logged",
     "limitLogged": "Recorded",
     "limitNever": "Not recorded",
-    "limitHistoryHint": "Events may predate this Argus session.",
+    "limitHistoryHint": "Events may predate this OmniTask session.",
     "columnCoreType": "Type",
     "pCore": "P-core",
     "eCore": "E-core",
@@ -329,10 +329,21 @@
         "interval": "Scheduled pass",
         "idle": "Idle pass"
       },
-      "note": "Emptying the standby list and trimming the file cache need Argus to run as an administrator; a trimmed working set is read back as the program runs, which can be slower for a moment.",
+      "note": "Emptying the standby list and trimming the file cache need OmniTask to run as an administrator; a trimmed working set is read back as the program runs, which can be slower for a moment.",
       "cleanup": "What a pass cleans",
       "deepStandby": "Deep standby purge",
-      "skipActive": "Leave programs on screen alone"
+      "skipActive": "Leave programs on screen alone",
+      "hint": {
+        "trimWorkingSets": "Hands back the pages each process is not using; they are read in again when needed, which can be slower for a moment.",
+        "purgeStandby": "The standby list holds cached pages Windows can reclaim at any time. Clearing its lowest-priority part frees memory with almost no effect on reading. Requires administrator rights.",
+        "deepStandby": "Also clears the higher-priority cache, freeing more memory, but common files must be read from disk again. Usually not worth it. Requires administrator rights.",
+        "trimFileCache": "Shrinks the system file cache to its minimum; reading many files afterwards is slower. Requires administrator rights.",
+        "skipActive": "Skips programs with a window on screen and the one in front: they read their pages straight back, so trimming them only stutters. Off, every process is trimmed.",
+        "auto": "Runs a pass by itself under the conditions below; all three may be on at once.",
+        "threshold": "Runs a pass when memory in use reaches the chosen share, before the other two conditions.",
+        "interval": "Runs a pass once the chosen time has passed since the last one; suits a machine left running.",
+        "idle": "Runs a pass after the chosen time without input while the processor is quiet; nothing the user does is slowed."
+      }
     }
   },
   "disk": {
@@ -363,7 +374,7 @@
     "unavailable": "No disk details.",
     "held": {
       "title": "Automatic reading paused",
-      "reason": "Argus closed unexpectedly during or shortly after the last read. If Windows crashed, trying again could trigger another crash. Automatic reads resume after Argus runs normally for 2 minutes following the read.",
+      "reason": "OmniTask closed unexpectedly during or shortly after the last read. If Windows crashed, trying again could trigger another crash. Automatic reads resume after OmniTask runs normally for 2 minutes following the read.",
       "read": "Read anyway"
     },
     "performanceUnavailable": "Disk performance counters are temporarily unavailable.",

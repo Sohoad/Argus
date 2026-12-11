@@ -254,7 +254,7 @@
     "limitHistory": "Günlüğe alınan",
     "limitLogged": "Kaydedildi",
     "limitNever": "Kaydedilmedi",
-    "limitHistoryHint": "Olaylar bu Argus oturumundan önceye ait olabilir.",
+    "limitHistoryHint": "Olaylar bu OmniTask oturumundan önceye ait olabilir.",
     "columnCoreType": "Tür",
     "pCore": "P çekirdeği",
     "eCore": "E çekirdeği",
@@ -329,10 +329,21 @@
         "interval": "Zamanlanmış iyileştirme",
         "idle": "Boşta iyileştirme"
       },
-      "note": "Bekleme listesini boşaltmak ve dosya önbelleğini daraltmak için Argus'un yönetici olarak çalışması gerekir; daraltılan çalışma kümesi program çalışırken yeniden okunur ve bir süre yavaşlayabilir.",
+      "note": "Bekleme listesini boşaltmak ve dosya önbelleğini daraltmak için OmniTask'un yönetici olarak çalışması gerekir; daraltılan çalışma kümesi program çalışırken yeniden okunur ve bir süre yavaşlayabilir.",
       "cleanup": "Temizlenen öğeler",
       "deepStandby": "Bekleme listesini tamamen boşalt",
-      "skipActive": "Ekrandaki programlara dokunma"
+      "skipActive": "Ekrandaki programlara dokunma",
+      "hint": {
+        "trimWorkingSets": "Her sürecin kullanmadığı sayfaları geri verir; gerektiğinde yeniden okunur, bu bir süre yavaşlatabilir.",
+        "purgeStandby": "Bekleme listesi, Windows'un her an geri alabileceği önbellek sayfalarını tutar. En düşük öncelikli bölümünü boşaltmak, okumayı neredeyse etkilemeden bellek kazandırır. Yönetici hakları gerekir.",
+        "deepStandby": "Yüksek öncelikli önbelleği de boşaltır: daha çok bellek kazandırır ama sık kullanılan dosyalar diskten yeniden okunur. Genelde önerilmez. Yönetici hakları gerekir.",
+        "trimFileCache": "Sistem dosya önbelleğini en aza indirir; sonrasında çok dosya okumak yavaşlar. Yönetici hakları gerekir.",
+        "skipActive": "Ekranda penceresi olan ve öndeki programı atlar: sayfalarını hemen geri okurlar, daraltmak yalnızca takılmaya yol açar. Kapalıyken tüm süreçler daraltılır.",
+        "auto": "Aşağıdaki koşullarda kendiliğinden temizlik yapar; üçü birlikte açık olabilir.",
+        "threshold": "Kullanılan bellek seçilen orana ulaştığında temizler; diğer iki koşuldan önce gelir.",
+        "interval": "Son temizlikten seçilen süre geçince temizler; uzun süre açık kalan makineler için.",
+        "idle": "Seçilen süre boyunca giriş olmadan ve işlemci sakinken temizler; kullanımı yavaşlatmaz."
+      }
     }
   },
   "disk": {
@@ -363,7 +374,7 @@
     "unavailable": "Disk ayrıntısı yok.",
     "held": {
       "title": "Otomatik okuma duraklatıldı",
-      "reason": "Argus son okuma sırasında veya hemen sonrasında beklenmedik şekilde kapandı. Windows çöktüyse yeniden denemek başka bir çökmeyi tetikleyebilir. Otomatik okumalar, okumanın ardından Argus 2 dakika normal çalıştıktan sonra sürer.",
+      "reason": "OmniTask son okuma sırasında veya hemen sonrasında beklenmedik şekilde kapandı. Windows çöktüyse yeniden denemek başka bir çökmeyi tetikleyebilir. Otomatik okumalar, okumanın ardından OmniTask 2 dakika normal çalıştıktan sonra sürer.",
       "read": "Yine de oku"
     },
     "performanceUnavailable": "Disk performans sayaçları geçici olarak kullanılamıyor.",

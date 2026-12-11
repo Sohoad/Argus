@@ -33,16 +33,16 @@
     },
     "show": {
       "title": "Symbol im Infobereich anzeigen",
-      "desc": "Ausgeschaltet läuft Argus im Hintergrund weiter; Messung, Verlauf und Regeln bleiben aktiv.",
-      "onlyRelaunch": "Globale Tastenkombination, Taskleistenanzeige und Desktopanzeige sind aus: Nach dem Schließen öffnet nur ein erneuter Start von Argus das Fenster."
+      "desc": "Ausgeschaltet läuft OmniTask im Hintergrund weiter; Messung, Verlauf und Regeln bleiben aktiv.",
+      "onlyRelaunch": "Globale Tastenkombination, Taskleistenanzeige und Desktopanzeige sind aus: Nach dem Schließen öffnet nur ein erneuter Start von OmniTask das Fenster."
     },
     "hide": {
       "title": "Symbol im Infobereich ausblenden?",
-      "intro": "Argus läuft im Hintergrund weiter; Messung, Verlauf und Regeln arbeiten wie gewohnt.",
+      "intro": "OmniTask läuft im Hintergrund weiter; Messung, Verlauf und Regeln arbeiten wie gewohnt.",
       "lost": "Im ausgeblendeten Zustand nicht verfügbar",
       "icon": {
         "title": "Symbol im Infobereich",
-        "desc": "Argus erscheint nicht mehr im Infobereich; das Fenster lässt sich nicht mehr per Klick auf das Symbol ein- oder ausblenden."
+        "desc": "OmniTask erscheint nicht mehr im Infobereich; das Fenster lässt sich nicht mehr per Klick auf das Symbol ein- oder ausblenden."
       },
       "card": {
         "title": "Hoverkarte",
@@ -64,7 +64,7 @@
       "way": {
         "taskbar": "Klick auf die Taskleistenanzeige",
         "desktop": "Doppelklick auf die Desktopanzeige",
-        "relaunch": "Erneuten Start von Argus"
+        "relaunch": "Erneuten Start von OmniTask"
       },
       "later": "Das Symbol lässt sich jederzeit auf der Seite „Komponenten“ wieder einblenden.",
       "confirm": "Symbol ausblenden"
@@ -198,7 +198,7 @@
   },
   "desktop": {
     "title": "Desktopanzeige",
-    "desc": "Zeigt die ausgewählten Werte in einem kleinen Fenster auf dem Desktop. Ein Doppelklick öffnet Argus, ein Rechtsklick das Menü.",
+    "desc": "Zeigt die ausgewählten Werte in einem kleinen Fenster auf dem Desktop. Ein Doppelklick öffnet OmniTask, ein Rechtsklick das Menü.",
     "layout": {
       "title": "Darstellung",
       "desc": "Ein Bereich zeigt die Gerätegruppen untereinander; eine Leiste ordnet sie nebeneinander an und bricht bei Platzmangel zwischen den Gruppen um.",
@@ -232,7 +232,7 @@
       "title": "Deckkraft"
     },
     "menu": {
-      "open": "Argus öffnen",
+      "open": "OmniTask öffnen",
       "topmost": "Immer im Vordergrund",
       "locked": "Position sperren",
       "settings": "Komponenteneinstellungen…",
@@ -447,14 +447,14 @@
     }
   },
   "panel": {
-    "label": "Argus-Schnellfenster",
-    "open": "Argus öffnen",
+    "label": "OmniTask-Schnellfenster",
+    "open": "OmniTask öffnen",
     "busiest": "Höchste Auslastung",
     "update": "Version {version} ist bereit",
     "updateHint": "Neuerungen ansehen und installieren",
     "install": "Aktualisieren",
     "settings": "Einstellungen für den Infobereich",
-    "quit": "Argus beenden"
+    "quit": "OmniTask beenden"
   },
   "card": {
     "click": "Klicken: Fenster ein- oder ausblenden",

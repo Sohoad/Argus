@@ -254,7 +254,7 @@
     "limitHistory": "Protokolliert",
     "limitLogged": "Aufgezeichnet",
     "limitNever": "Nicht aufgezeichnet",
-    "limitHistoryHint": "Die Ereignisse können vor diesem Start von Argus liegen.",
+    "limitHistoryHint": "Die Ereignisse können vor diesem Start von OmniTask liegen.",
     "columnCoreType": "Typ",
     "pCore": "P-Kern",
     "eCore": "E-Kern",
@@ -332,7 +332,18 @@
       "note": "Standbyliste und Dateicache lassen sich nur als Administrator leeren beziehungsweise kürzen; ein gekürzter Arbeitsspeicher wird bei Bedarf neu gelesen, was kurzzeitig langsamer sein kann.",
       "cleanup": "Was ein Durchlauf bereinigt",
       "deepStandby": "Gründliche Standbyliste leeren",
-      "skipActive": "Programme auf dem Bildschirm auslassen"
+      "skipActive": "Programme auf dem Bildschirm auslassen",
+      "hint": {
+        "trimWorkingSets": "Gibt die Seiten zurück, die ein Prozess gerade nicht nutzt; bei Bedarf werden sie neu gelesen, was kurzzeitig langsamer sein kann.",
+        "purgeStandby": "Die Standbyliste hält zwischengespeicherte Seiten, die Windows jederzeit freigeben kann. Ihre niederprioren Teile zu leeren gibt Speicher frei, ohne das Lesen spürbar zu bremsen. Erfordert Administratorrechte.",
+        "deepStandby": "Leert auch den höherprioren Cache: mehr freier Speicher, aber häufige Dateien müssen erneut von der Platte gelesen werden. Meist nicht sinnvoll. Erfordert Administratorrechte.",
+        "trimFileCache": "Verkleinert den Dateisystemcache auf das Minimum; danach sind viele Dateizugriffe langsamer. Erfordert Administratorrechte.",
+        "skipActive": "Überspringt Programme mit Fenster auf dem Bildschirm und das im Vordergrund: sie lesen ihre Seiten sofort zurück, das Kürzen ruckelt nur. Aus werden alle Prozesse gekürzt.",
+        "auto": "Führt nach den folgenden Bedingungen selbst einen Durchlauf aus; alle drei können zugleich aktiv sein.",
+        "threshold": "Führt einen Durchlauf aus, wenn der belegte Speicher den gewählten Anteil erreicht — vor den anderen beiden Bedingungen.",
+        "interval": "Führt einen Durchlauf aus, sobald die gewählte Zeit seit dem letzten vergangen ist; für lange laufende Rechner.",
+        "idle": "Führt einen Durchlauf aus, wenn die gewählte Zeit ohne Eingabe vergangen ist und der Prozessor ruht; die Nutzung wird nicht gebremst."
+      }
     }
   },
   "disk": {
@@ -366,7 +377,7 @@
     "unavailable": "Keine Datenträgerdetails.",
     "held": {
       "title": "Automatisches Lesen angehalten",
-      "reason": "Argus wurde während oder kurz nach dem letzten Auslesen unerwartet beendet. Falls Windows dabei abgestürzt ist, kann ein neuer Versuch erneut einen Absturz auslösen. Das automatische Auslesen wird fortgesetzt, wenn Argus danach 2 Minuten lang normal läuft.",
+      "reason": "OmniTask wurde während oder kurz nach dem letzten Auslesen unerwartet beendet. Falls Windows dabei abgestürzt ist, kann ein neuer Versuch erneut einen Absturz auslösen. Das automatische Auslesen wird fortgesetzt, wenn OmniTask danach 2 Minuten lang normal läuft.",
       "read": "Trotzdem lesen"
     },
     "openFailed": "Dieser Datenträger konnte nicht geöffnet werden.",

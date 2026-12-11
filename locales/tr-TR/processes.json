@@ -377,10 +377,10 @@
       "action": "Oturumu kapat",
       "title": "{name} oturumu kapatılsın mı?",
       "body": "Bu kullanıcının çalıştırdığı tüm programlar kapatılacak. Kaydedilmemiş veriler kaybolabilir.",
-      "bodyCurrent": "Geçerli hesapta çalışan Argus dahil tüm programlar kapatılacak. Kaydedilmemiş veriler kaybolabilir.",
+      "bodyCurrent": "Geçerli hesapta çalışan OmniTask dahil tüm programlar kapatılacak. Kaydedilmemiş veriler kaybolabilir.",
       "needsAdmin": "Yönetici hakları gerekir",
       "done": "{name} oturumu kapatıldı",
-      "denied": "{name} oturumu kapatılamadı: erişim reddedildi. Argus'u yönetici olarak çalıştırıp tekrar deneyin.",
+      "denied": "{name} oturumu kapatılamadı: erişim reddedildi. OmniTask'u yönetici olarak çalıştırıp tekrar deneyin.",
       "gone": "{name} artık oturum açmış değil.",
       "failed": "{name} oturumu kapatılamadı: {error}"
     }

@@ -380,10 +380,10 @@
       "action": "Sair",
       "title": "Encerrar sessão de {name}?",
       "body": "Todos os programas executados por este usuário serão fechados. Dados não salvos podem ser perdidos.",
-      "bodyCurrent": "Todos os programas em execução na conta atual serão fechados, incluindo o Argus. Dados não salvos podem ser perdidos.",
+      "bodyCurrent": "Todos os programas em execução na conta atual serão fechados, incluindo o OmniTask. Dados não salvos podem ser perdidos.",
       "needsAdmin": "Privilégios de administrador necessários",
       "done": "Sessão de {name} encerrada",
-      "denied": "Não foi possível encerrar a sessão de {name}: acesso negado. Execute o Argus como administrador e tente novamente.",
+      "denied": "Não foi possível encerrar a sessão de {name}: acesso negado. Execute o OmniTask como administrador e tente novamente.",
       "gone": "{name} não tem mais sessão ativa.",
       "failed": "Não foi possível encerrar a sessão de {name}: {error}"
     }

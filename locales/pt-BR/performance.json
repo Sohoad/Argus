@@ -258,7 +258,7 @@
     "limitHistory": "Registrado",
     "limitLogged": "Registrado",
     "limitNever": "Não registrado",
-    "limitHistoryHint": "Os eventos podem ser anteriores a esta sessão do Argus.",
+    "limitHistoryHint": "Os eventos podem ser anteriores a esta sessão do OmniTask.",
     "columnCoreType": "Tipo",
     "pCore": "Núcleo P",
     "eCore": "Núcleo E",
@@ -333,10 +333,21 @@
         "interval": "Otimização agendada",
         "idle": "Otimização em inatividade"
       },
-      "note": "Esvaziar a lista de espera e reduzir o cache exigem executar o Argus como administrador; um conjunto de trabalho reduzido é lido novamente, o que pode deixar o programa mais lento por um instante.",
+      "note": "Esvaziar a lista de espera e reduzir o cache exigem executar o OmniTask como administrador; um conjunto de trabalho reduzido é lido novamente, o que pode deixar o programa mais lento por um instante.",
       "cleanup": "O que cada passagem limpa",
       "deepStandby": "Esvaziamento completo da lista de espera",
-      "skipActive": "Ignorar os programas na tela"
+      "skipActive": "Ignorar os programas na tela",
+      "hint": {
+        "trimWorkingSets": "Devolve as páginas que cada processo não usa; elas são lidas de novo quando necessário, o que pode deixar tudo mais lento por um instante.",
+        "purgeStandby": "A lista de espera guarda páginas em cache que o Windows pode recuperar a qualquer momento. Esvaziar sua parte de menor prioridade libera memória quase sem afetar a leitura. Requer privilégios de administrador.",
+        "deepStandby": "Também esvazia o cache de maior prioridade: libera mais memória, mas arquivos comuns são lidos do disco outra vez. Em geral não vale a pena. Requer privilégios de administrador.",
+        "trimFileCache": "Reduz o cache de arquivos do sistema ao mínimo; depois, ler muitos arquivos fica mais lento. Requer privilégios de administrador.",
+        "skipActive": "Ignora os programas com janela na tela e o que está em primeiro plano: eles leem as páginas de volta na hora, então reduzi-los só causa engasgos. Desligado, todos os processos são reduzidos.",
+        "auto": "Executa uma limpeza sozinho nas condições abaixo; as três podem ficar ativas.",
+        "threshold": "Limpa quando a memória em uso atinge a proporção escolhida, antes das outras duas condições.",
+        "interval": "Limpa quando o tempo escolhido passou desde a última limpeza; serve para máquinas ligadas por muito tempo.",
+        "idle": "Limpa após o tempo escolhido sem entrada e com o processador tranquilo; não atrapalha o uso."
+      }
     }
   },
   "disk": {
@@ -367,7 +378,7 @@
     "unavailable": "Nenhum detalhe do disco disponível.",
     "held": {
       "title": "Leitura automática pausada",
-      "reason": "O Argus foi fechado inesperadamente durante ou logo após a última leitura. Se o Windows travou naquele momento, tentar novamente pode reproduzir o problema. A leitura automática é retomada após o Argus funcionar normalmente por 2 minutos depois da leitura.",
+      "reason": "O OmniTask foi fechado inesperadamente durante ou logo após a última leitura. Se o Windows travou naquele momento, tentar novamente pode reproduzir o problema. A leitura automática é retomada após o OmniTask funcionar normalmente por 2 minutos depois da leitura.",
       "read": "Ler mesmo assim"
     },
     "performanceUnavailable": "Os contadores de desempenho do disco estão temporariamente indisponíveis.",

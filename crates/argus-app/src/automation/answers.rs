@@ -176,9 +176,9 @@ fn with_history<R>(sources: &dyn Sources, read: impl FnOnce(&Path) -> R) -> Resu
 }
 
 fn latest(sources: &dyn Sources) -> Result<Arc<Snapshot>, Refused> {
-    sources
-        .snapshot()
-        .ok_or_else(|| unavailable("Argus has not taken its first sample yet. Try again shortly."))
+    sources.snapshot().ok_or_else(|| {
+        unavailable("OmniTask has not taken its first sample yet. Try again shortly.")
+    })
 }
 
 struct Times<'a>(&'a dyn Sources);

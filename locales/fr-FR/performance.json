@@ -258,7 +258,7 @@
     "limitHistory": "Enregistré",
     "limitLogged": "Enregistré",
     "limitNever": "Non enregistré",
-    "limitHistoryHint": "Les événements peuvent être antérieurs au démarrage d’Argus.",
+    "limitHistoryHint": "Les événements peuvent être antérieurs au démarrage d’OmniTask.",
     "columnCoreType": "Type",
     "pCore": "Cœur P",
     "eCore": "Cœur E",
@@ -333,10 +333,21 @@
         "interval": "Optimisation planifiée",
         "idle": "Optimisation en inactivité"
       },
-      "note": "Vider la liste de veille et réduire le cache exigent d'exécuter Argus en administrateur ; un espace de travail réduit est relu au fil de l'exécution, ce qui peut ralentir un instant.",
+      "note": "Vider la liste de veille et réduire le cache exigent d'exécuter OmniTask en administrateur ; un espace de travail réduit est relu au fil de l'exécution, ce qui peut ralentir un instant.",
       "cleanup": "Ce qu'une passe nettoie",
       "deepStandby": "Vidage complet de la liste de veille",
-      "skipActive": "Laisser les programmes affichés"
+      "skipActive": "Laisser les programmes affichés",
+      "hint": {
+        "trimWorkingSets": "Rend les pages que chaque processus n'utilise pas ; elles sont relues au besoin, ce qui peut ralentir un instant.",
+        "purgeStandby": "La liste de veille garde des pages en cache que Windows peut récupérer à tout moment. Vider sa partie la moins prioritaire libère de la mémoire sans gêner la lecture. Nécessite les droits d'administrateur.",
+        "deepStandby": "Vide aussi le cache le plus prioritaire : plus de mémoire libre, mais les fichiers courants sont relus du disque. Rarement utile. Nécessite les droits d'administrateur.",
+        "trimFileCache": "Réduit le cache de fichiers système au minimum ; lire beaucoup de fichiers ensuite est plus lent. Nécessite les droits d'administrateur.",
+        "skipActive": "Ignore les programmes ayant une fenêtre à l'écran et celui au premier plan : ils relisent aussitôt leurs pages, les réduire ne provoque que des saccades. Désactivé, tous les processus sont réduits.",
+        "auto": "Lance un nettoyage automatique selon les conditions ci-dessous ; les trois peuvent être actives.",
+        "threshold": "Lance un nettoyage quand la mémoire utilisée atteint la part choisie, avant les deux autres conditions.",
+        "interval": "Lance un nettoyage une fois le délai choisi écoulé depuis le dernier ; adapté à une machine allumée longtemps.",
+        "idle": "Lance un nettoyage après le délai choisi sans saisie et avec un processeur au repos ; l'usage n'est pas ralenti."
+      }
     }
   },
   "disk": {
@@ -370,7 +381,7 @@
     "unavailable": "Aucun détail sur le disque.",
     "held": {
       "title": "Lecture automatique suspendue",
-      "reason": "Argus s’est fermé de façon inattendue pendant ou peu après la dernière lecture. Si Windows a planté à ce moment-là, un nouvel essai pourrait provoquer le même problème. La lecture automatique reprend si Argus fonctionne normalement pendant 2 minutes après la lecture.",
+      "reason": "OmniTask s’est fermé de façon inattendue pendant ou peu après la dernière lecture. Si Windows a planté à ce moment-là, un nouvel essai pourrait provoquer le même problème. La lecture automatique reprend si OmniTask fonctionne normalement pendant 2 minutes après la lecture.",
       "read": "Lire quand même"
     },
     "openFailed": "Ce disque n’a pas pu être ouvert.",

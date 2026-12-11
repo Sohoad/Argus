@@ -119,6 +119,9 @@ pub(in crate::frontend) struct MemoryOptimizerState {
     pub last: Option<argus_core::memory_optimizer::OptimizeOutcome>,
     /// When the last pass finished, for the triggers' gaps.
     pub last_at: Option<Instant>,
+    /// Whether the card shows its settings. It starts folded: one line with
+    /// the button, the way the page's other rows read.
+    pub expanded: bool,
     /// The clock that checks the triggers, once started (`ensure_…_tick`).
     pub tick: Option<Task<()>>,
 }

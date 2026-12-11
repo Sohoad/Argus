@@ -342,7 +342,7 @@
         "auto": "Runs a pass by itself under the conditions below; all three may be on at once.",
         "threshold": "Runs a pass when memory in use reaches the chosen share, before the other two conditions.",
         "interval": "Runs a pass once the chosen time has passed since the last one; suits a machine left running.",
-        "idle": "Runs a pass after the chosen time without input while the processor is quiet; nothing the user does is slowed."
+        "idle": "Runs a pass once the processor has stayed at or below 10% for the chosen time; nothing in use is slowed."
       }
     }
   },

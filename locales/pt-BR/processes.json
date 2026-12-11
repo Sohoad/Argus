@@ -439,7 +439,8 @@
     "copyPidWhat": "PID",
     "copyColumn": "Copiar “{column}”",
     "columnWhat": "“{column}”",
-    "details": "Detalhes"
+    "details": "Detalhes",
+    "releaseMemory": "Liberar memória"
   },
   "tree": {
     "expandAll": "Expandir tudo",
@@ -561,5 +562,10 @@
     "restore": "Restaurar",
     "minimize": "Minimizar",
     "maximize": "Maximizar"
+  },
+  "releaseMemory": {
+    "done": "{value} liberados de {name}",
+    "failed": "Não foi possível liberar a memória de {name}",
+    "kernel": "{name} não tem memória de usuário para liberar"
   }
 }

@@ -451,7 +451,8 @@
     "copyPidWhat": "PID",
     "copyColumn": "نسخ “{column}”",
     "columnWhat": "“{column}”",
-    "details": "التفاصيل"
+    "details": "التفاصيل",
+    "releaseMemory": "تحرير الذاكرة"
   },
   "tree": {
     "expandAll": "توسيع الكل",
@@ -585,5 +586,10 @@
     "restore": "استعادة",
     "minimize": "تصغير",
     "maximize": "تكبير"
+  },
+  "releaseMemory": {
+    "done": "تم تحرير {value} من {name}",
+    "failed": "تعذّر تحرير ذاكرة {name}",
+    "kernel": "لا توجد ذاكرة مستخدم لتحريرها في {name}"
   }
 }

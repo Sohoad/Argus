@@ -346,7 +346,7 @@
         "auto": "Executa uma limpeza sozinho nas condições abaixo; as três podem ficar ativas.",
         "threshold": "Limpa quando a memória em uso atinge a proporção escolhida, antes das outras duas condições.",
         "interval": "Limpa quando o tempo escolhido passou desde a última limpeza; serve para máquinas ligadas por muito tempo.",
-        "idle": "Limpa após o tempo escolhido sem entrada e com o processador tranquilo; não atrapalha o uso."
+        "idle": "Limpa quando o processador fica em 10% ou menos pelo tempo escolhido; nada em uso fica mais lento."
       }
     }
   },

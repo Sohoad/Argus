@@ -14,9 +14,9 @@
 //! latest snapshot and asks the policy module, so it costs a comparison per
 //! tick rather than a sample.
 
-use super::super::super::widgets::{ButtonExt as _, Tone};
+use super::super::super::widgets::{ButtonExt as _, ToastKind, Tone};
 use super::super::super::*;
-use argus_core::memory_optimizer::{self as native, OptimizeOptions, OptimizeOutcome};
+use argus_core::memory_optimizer::{self as native, OptimizeOptions, OptimizeOutcome, TrimError};
 use argus_view_logic::memory_optimizer::{
     AUTO, DEEP_STANDBY, IDLE, IDLE_CHOICES, INTERVAL, INTERVAL_CHOICES, PURGE_STANDBY, Reading,
     SKIP_ACTIVE, THRESHOLD, THRESHOLD_CHOICES, TRIM_FILE_CACHE, TRIM_WORKING_SETS, Trigger,
@@ -416,7 +416,10 @@ impl Desktop {
         Some(Reading {
             used_percent: native::memory_percent(sys.mem_total, sys.mem_available),
             cpu_percent: sys.cpu,
-            idle_for: native::input_idle(),
+            cpu_quiet_for: self
+                .memory_opt
+                .cpu_quiet_since
+                .map_or(Duration::ZERO, |at| at.elapsed()),
             since_last: self
                 .memory_opt
                 .last_at
@@ -497,6 +500,79 @@ impl Desktop {
         .detach();
     }
 
+    /// Hands the pages of the process the user picked back, and says what came
+    /// back. Unlike a pass it does not skip a program on screen: the user asked
+    /// for that one. The pages return as the program runs, so it may be slower
+    /// for a moment.
+    pub(in crate::frontend) fn release_process_memory(
+        &mut self,
+        pid: u32,
+        name: &str,
+        window: &mut Window,
+        cx: &mut Context<Self>,
+    ) {
+        let named = name.to_owned();
+        if self.options.fixture.is_some() {
+            self.notify_toast_for(
+                ToastKind::Success,
+                tr!(
+                    "processes.releaseMemory.done",
+                    name = named,
+                    value = theme::memory(96. * 1024. * 1024.)
+                ),
+                2200,
+            );
+            cx.notify();
+            return;
+        }
+        let (sender, receiver) = smol::channel::bounded(1);
+        let spawned = std::thread::Builder::new()
+            .name("memory-trim-one".into())
+            .spawn(move || {
+                let _ = sender.send_blocking(native::trim_process(pid));
+            });
+        if let Err(error) = spawned {
+            argus_core::diagnostics::warn("memory trim thread", error);
+            self.notify_toast_for(
+                ToastKind::Error,
+                tr!("processes.releaseMemory.failed", name = named),
+                2400,
+            );
+            cx.notify();
+            return;
+        }
+        cx.spawn_in(window, async move |this, cx| {
+            let Ok(result) = receiver.recv().await else {
+                return;
+            };
+            let _ = this.update_in(cx, |this, _, cx| {
+                match result {
+                    Ok(bytes) => this.notify_toast_for(
+                        ToastKind::Success,
+                        tr!(
+                            "processes.releaseMemory.done",
+                            name = named,
+                            value = theme::memory(bytes as f64)
+                        ),
+                        2200,
+                    ),
+                    Err(TrimError::Kernel) => this.notify_toast_for(
+                        ToastKind::Error,
+                        tr!("processes.releaseMemory.kernel", name = named),
+                        2400,
+                    ),
+                    Err(_) => this.notify_toast_for(
+                        ToastKind::Error,
+                        tr!("processes.releaseMemory.failed", name = named),
+                        2400,
+                    ),
+                }
+                cx.notify();
+            });
+        })
+        .detach();
+    }
+
     fn finish_memory_pass(&mut self, outcome: OptimizeOutcome, cx: &mut Context<Self>) {
         self.memory_opt.running = false;
         self.memory_opt.last = Some(outcome);
@@ -530,6 +606,18 @@ impl Desktop {
 
     /// Asks the policy whether a pass may run now, and runs one if it may.
     fn memory_optimizer_check(&mut self, window: &mut Window, cx: &mut Context<Self>) {
+        // The idle trigger counts how long the processor has stayed quiet, so
+        // every tick keeps that clock, whether or not a pass may run.
+        if let Some(cpu) = self.snapshot.as_deref().map(|snapshot| snapshot.system.cpu) {
+            let ceiling = f32::from(self.memory_opt.settings.idle_cpu_percent);
+            if cpu <= ceiling {
+                self.memory_opt
+                    .cpu_quiet_since
+                    .get_or_insert_with(Instant::now);
+            } else {
+                self.memory_opt.cpu_quiet_since = None;
+            }
+        }
         if !self.memory_opt.settings.auto_enabled {
             return;
         }

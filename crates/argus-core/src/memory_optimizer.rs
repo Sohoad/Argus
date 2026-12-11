@@ -147,6 +147,67 @@ pub fn input_idle() -> Duration {
     Duration::from_millis(now.saturating_sub(u64::from(info.dwTime)))
 }
 
+/// Why a single process's pages could not be handed back.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TrimError {
+    /// The System process and Idle hold no pages of a program's own.
+    Kernel,
+    /// The process is gone, protected, or another account's without elevation.
+    Open,
+    /// Its working set could not be read.
+    Query,
+    /// Windows refused to empty its working set.
+    Trim,
+}
+
+/// Frees the resident pages of one process and reports how many bytes it held.
+///
+/// The process list's context menu calls this for the process the user picked:
+/// unlike a pass it does not skip programs on screen, because the user asked
+/// for that one. The pages come back from the page file as the program runs,
+/// so it may be slower for a moment; nothing it holds is lost.
+pub fn trim_process(pid: u32) -> Result<u64, TrimError> {
+    if pid <= 4 {
+        return Err(TrimError::Kernel);
+    }
+    let process = unsafe {
+        OpenProcess(
+            PROCESS_QUERY_LIMITED_INFORMATION | PROCESS_SET_QUOTA,
+            false,
+            pid,
+        )
+    }
+    .map_err(|_| TrimError::Open)?;
+    let process = OwnedHandle(process);
+    let mut before = PROCESS_MEMORY_COUNTERS::default();
+    if unsafe {
+        GetProcessMemoryInfo(
+            process.0,
+            (&mut before as *mut PROCESS_MEMORY_COUNTERS).cast(),
+            std::mem::size_of::<PROCESS_MEMORY_COUNTERS>() as u32,
+        )
+    }
+    .is_err()
+    {
+        return Err(TrimError::Query);
+    }
+    unsafe { EmptyWorkingSet(process.0) }.map_err(|_| TrimError::Trim)?;
+    let mut after = PROCESS_MEMORY_COUNTERS::default();
+    let read_after = unsafe {
+        GetProcessMemoryInfo(
+            process.0,
+            (&mut after as *mut PROCESS_MEMORY_COUNTERS).cast(),
+            std::mem::size_of::<PROCESS_MEMORY_COUNTERS>() as u32,
+        )
+    }
+    .is_ok();
+    Ok(if read_after {
+        (before.WorkingSetSize as u64).saturating_sub(after.WorkingSetSize as u64)
+    } else {
+        before.WorkingSetSize as u64
+    })
+}
+
 /// Runs one pass over `pids`. Blocking: the caller runs it off the UI thread.
 ///
 /// The pass never fails as a whole. A process it cannot open (protected, gone,

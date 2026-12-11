@@ -423,7 +423,8 @@
     "copyPidWhat": " PID",
     "copyColumn": "复制“{column}”",
     "columnWhat": "“{column}”",
-    "details": "详细信息"
+    "details": "详细信息",
+    "releaseMemory": "释放内存"
   },
   "tree": {
     "expandAll": "展开所有",
@@ -529,5 +530,10 @@
     "restore": "还原",
     "minimize": "最小化",
     "maximize": "最大化"
+  },
+  "releaseMemory": {
+    "done": "已释放 {name} 的 {value}",
+    "failed": "无法释放 {name} 的内存",
+    "kernel": "{name} 没有可释放的用户内存"
   }
 }

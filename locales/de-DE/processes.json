@@ -435,7 +435,8 @@
     "copyPidWhat": "PID",
     "copyColumn": "„{column}“ kopieren",
     "columnWhat": "„{column}“",
-    "details": "Details"
+    "details": "Details",
+    "releaseMemory": "Speicher freigeben"
   },
   "tree": {
     "expandAll": "Alle erweitern",
@@ -553,5 +554,10 @@
     "restore": "Wiederherstellen",
     "minimize": "Minimieren",
     "maximize": "Maximieren"
+  },
+  "releaseMemory": {
+    "done": "{value} von {name} freigegeben",
+    "failed": "Der Speicher von {name} ließ sich nicht freigeben",
+    "kernel": "{name} hält keinen Benutzerspeicher zum Freigeben"
   }
 }

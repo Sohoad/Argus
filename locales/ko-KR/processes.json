@@ -423,7 +423,8 @@
     "copyPidWhat": "PID",
     "copyColumn": "‘{column}’ 복사",
     "columnWhat": "‘{column}’",
-    "details": "세부 정보"
+    "details": "세부 정보",
+    "releaseMemory": "메모리 해제"
   },
   "tree": {
     "expandAll": "모두 펼치기",
@@ -529,5 +530,10 @@
     "restore": "이전 크기로",
     "minimize": "최소화",
     "maximize": "최대화"
+  },
+  "releaseMemory": {
+    "done": "{name}에서 {value} 해제",
+    "failed": "{name}의 메모리를 해제할 수 없습니다",
+    "kernel": "{name}에는 해제할 사용자 메모리가 없습니다"
   }
 }

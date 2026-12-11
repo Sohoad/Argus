@@ -443,7 +443,8 @@
     "copyPidWhat": "PID",
     "copyColumn": "Копировать «{column}»",
     "columnWhat": "«{column}»",
-    "details": "Сведения"
+    "details": "Сведения",
+    "releaseMemory": "Освободить память"
   },
   "tree": {
     "expandAll": "Развернуть всё",
@@ -569,5 +570,10 @@
     "restore": "Восстановить",
     "minimize": "Свернуть",
     "maximize": "Развернуть"
+  },
+  "releaseMemory": {
+    "done": "Освобождено {value} у {name}",
+    "failed": "Не удалось освободить память {name}",
+    "kernel": "У {name} нет пользовательской памяти для освобождения"
   }
 }

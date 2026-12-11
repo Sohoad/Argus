@@ -439,7 +439,8 @@
     "copyPidWhat": "PID",
     "copyColumn": "העתק את \"{column}\"",
     "columnWhat": "\"{column}\"",
-    "details": "פרטים"
+    "details": "פרטים",
+    "releaseMemory": "שחרור זיכרון"
   },
   "tree": {
     "expandAll": "הרחב הכל",
@@ -561,5 +562,10 @@
     "restore": "שחזר",
     "minimize": "מזער",
     "maximize": "הגדל"
+  },
+  "releaseMemory": {
+    "done": "שוחררו {value} מ-{name}",
+    "failed": "לא ניתן היה לשחרר את הזיכרון של {name}",
+    "kernel": "ל-{name} אין זיכרון משתמש לשחרור"
   }
 }

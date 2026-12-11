@@ -342,7 +342,7 @@
         "auto": "Führt nach den folgenden Bedingungen selbst einen Durchlauf aus; alle drei können zugleich aktiv sein.",
         "threshold": "Führt einen Durchlauf aus, wenn der belegte Speicher den gewählten Anteil erreicht — vor den anderen beiden Bedingungen.",
         "interval": "Führt einen Durchlauf aus, sobald die gewählte Zeit seit dem letzten vergangen ist; für lange laufende Rechner.",
-        "idle": "Führt einen Durchlauf aus, wenn die gewählte Zeit ohne Eingabe vergangen ist und der Prozessor ruht; die Nutzung wird nicht gebremst."
+        "idle": "Führt einen Durchlauf aus, wenn der Prozessor die gewählte Zeit lang bei höchstens 10 % bleibt; nichts Nutzbares wird gebremst."
       }
     }
   },

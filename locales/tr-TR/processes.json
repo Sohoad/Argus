@@ -435,7 +435,8 @@
     "copyPidWhat": "PID",
     "copyColumn": "“{column}” kopyala",
     "columnWhat": "“{column}”",
-    "details": "Ayrıntılar"
+    "details": "Ayrıntılar",
+    "releaseMemory": "Belleği boşalt"
   },
   "tree": {
     "expandAll": "Tümünü genişlet",
@@ -553,5 +554,10 @@
     "restore": "Geri yükle",
     "minimize": "Simge durumuna küçült",
     "maximize": "Ekranı kapla"
+  },
+  "releaseMemory": {
+    "done": "{name} için {value} boşaltıldı",
+    "failed": "{name} belleği boşaltılamadı",
+    "kernel": "{name} için boşaltılacak kullanıcı belleği yok"
   }
 }

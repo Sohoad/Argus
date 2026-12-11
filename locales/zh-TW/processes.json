@@ -406,7 +406,8 @@
     "copyPidWhat": " PID",
     "copyColumn": "複製「{column}」",
     "columnWhat": "「{column}」",
-    "details": "詳細資料"
+    "details": "詳細資料",
+    "releaseMemory": "釋放記憶體"
   },
   "tree": {
     "expandAll": "全部展開",
@@ -529,5 +530,10 @@
     "restore": "還原",
     "minimize": "最小化",
     "maximize": "最大化"
+  },
+  "releaseMemory": {
+    "done": "已釋放 {name} 的 {value}",
+    "failed": "無法釋放 {name} 的記憶體",
+    "kernel": "{name} 沒有可釋放的使用者記憶體"
   }
 }

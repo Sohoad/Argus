@@ -122,6 +122,9 @@ pub(in crate::frontend) struct MemoryOptimizerState {
     /// Whether the card shows its settings. It starts folded: one line with
     /// the button, the way the page's other rows read.
     pub expanded: bool,
+    /// Since when the processor has stayed at or below the idle ceiling, as
+    /// the trigger clock last saw it; `None` while it is busy.
+    pub cpu_quiet_since: Option<Instant>,
     /// The clock that checks the triggers, once started (`ensure_…_tick`).
     pub tick: Option<Task<()>>,
 }

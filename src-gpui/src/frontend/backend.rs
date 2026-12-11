@@ -1274,6 +1274,9 @@ impl Desktop {
                     }
                 }
             }
+            FrontendAction::ReleaseMemory { pid, name } => {
+                self.release_process_memory(pid, &name, window, cx);
+            }
             FrontendAction::Pick(pick) => self.pick(pick, window, cx),
             FrontendAction::Fold(key) => {
                 if self.nav.page == Page::Network {

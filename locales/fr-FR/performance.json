@@ -346,7 +346,7 @@
         "auto": "Lance un nettoyage automatique selon les conditions ci-dessous ; les trois peuvent être actives.",
         "threshold": "Lance un nettoyage quand la mémoire utilisée atteint la part choisie, avant les deux autres conditions.",
         "interval": "Lance un nettoyage une fois le délai choisi écoulé depuis le dernier ; adapté à une machine allumée longtemps.",
-        "idle": "Lance un nettoyage après le délai choisi sans saisie et avec un processeur au repos ; l'usage n'est pas ralenti."
+        "idle": "Lance un nettoyage quand le processeur reste à 10 % ou moins pendant le délai choisi ; rien d'utilisé n'est ralenti."
       }
     }
   },

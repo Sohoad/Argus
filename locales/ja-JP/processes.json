@@ -431,7 +431,8 @@
     "copyPidWhat": "PID",
     "copyColumn": "「{column}」をコピー",
     "columnWhat": "「{column}」",
-    "details": "詳細"
+    "details": "詳細",
+    "releaseMemory": "メモリを解放"
   },
   "tree": {
     "expandAll": "すべて展開",
@@ -537,5 +538,10 @@
     "restore": "元のサイズに戻す",
     "minimize": "最小化",
     "maximize": "最大化"
+  },
+  "releaseMemory": {
+    "done": "{name} から {value} を解放しました",
+    "failed": "{name} のメモリを解放できませんでした",
+    "kernel": "{name} に解放できるユーザーメモリはありません"
   }
 }

@@ -1676,6 +1676,21 @@ impl Desktop {
             .disabled(watch_target.is_none()),
         );
         items.push(MenuItem::separator());
+        // Handing a process's pages back sits above Debug: it is the gentler
+        // action of the two, and the one people reach for on a heavy program.
+        if !group {
+            items.push(
+                MenuItem::new(
+                    label("processes.menu.releaseMemory"),
+                    FrontendAction::ReleaseMemory {
+                        pid: primary.pid,
+                        name: row.title.clone(),
+                    },
+                )
+                .icon("MemoryIcon")
+                .disabled(!identity_ready || primary.pid <= 4),
+            );
+        }
         if row.expandable && self.process.view != ProcessView::Tree {
             items.push(MenuItem::new(
                 label(if row.expanded {

@@ -342,7 +342,7 @@
         "auto": "Aşağıdaki koşullarda kendiliğinden temizlik yapar; üçü birlikte açık olabilir.",
         "threshold": "Kullanılan bellek seçilen orana ulaştığında temizler; diğer iki koşuldan önce gelir.",
         "interval": "Son temizlikten seçilen süre geçince temizler; uzun süre açık kalan makineler için.",
-        "idle": "Seçilen süre boyunca giriş olmadan ve işlemci sakinken temizler; kullanımı yavaşlatmaz."
+        "idle": "İşlemci seçilen süre boyunca %10 veya altında kaldığında temizler; kullanılan hiçbir şey yavaşlamaz."
       }
     }
   },

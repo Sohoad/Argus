@@ -443,7 +443,8 @@
     "copyPidWhat": "PID",
     "copyColumn": "Копіювати «{column}»",
     "columnWhat": "«{column}»",
-    "details": "Докладні відомості"
+    "details": "Докладні відомості",
+    "releaseMemory": "Звільнити пам'ять"
   },
   "tree": {
     "expandAll": "Розгорнути все",
@@ -569,5 +570,10 @@
     "restore": "Відновити",
     "minimize": "Згорнути",
     "maximize": "Розгорнути"
+  },
+  "releaseMemory": {
+    "done": "Звільнено {value} у {name}",
+    "failed": "Не вдалося звільнити пам'ять {name}",
+    "kernel": "У {name} немає користувацької пам'яті для звільнення"
   }
 }

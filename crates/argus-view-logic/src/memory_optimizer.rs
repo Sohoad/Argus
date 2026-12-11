@@ -196,8 +196,12 @@ pub struct Reading {
     pub used_percent: f32,
     /// Processor usage, percent.
     pub cpu_percent: f32,
-    /// How long the user has been away from keyboard and pointer.
-    pub idle_for: Duration,
+    /// How long the processor has stayed at or below the idle ceiling, as
+    /// sampled by the caller. The idle trigger counts this rather than input
+    /// silence: a machine can sit untouched while a download, a build or an
+    /// indexer keeps every core busy, and a pass then is the last thing it
+    /// needs.
+    pub cpu_quiet_for: Duration,
     /// How long since the last pass, by the button or by a trigger.
     pub since_last: Duration,
     /// A pass is already running: nothing may start another.
@@ -227,9 +231,11 @@ impl Trigger {
 
 /// Whether a pass may run now, and which trigger asked for it.
 ///
-/// The threshold wins over the interval, and the interval over idle time: when
-/// memory is nearly gone the other two would run the same pass anyway, and the
-/// reason shown to the user should be the one that mattered.
+/// The threshold wins: when memory is nearly gone the other two would run the
+/// same pass anyway, and the reason shown to the user should be the one that
+/// mattered. Idle time comes before the interval — it only fires while the
+/// processor is quiet, so it is the one pass that costs nothing — and the
+/// interval is the fallback for a machine that never goes quiet.
 pub fn trigger(settings: &MemoryOptimizerSettings, reading: &Reading) -> Option<Trigger> {
     if !settings.auto_enabled || reading.running || reading.since_last < MIN_GAP {
         return None;
@@ -239,17 +245,17 @@ pub fn trigger(settings: &MemoryOptimizerSettings, reading: &Reading) -> Option<
     {
         return Some(Trigger::Threshold);
     }
+    if settings.idle_minutes > 0
+        && reading.since_last >= IDLE_MIN_GAP
+        && reading.cpu_quiet_for >= Duration::from_secs(u64::from(settings.idle_minutes) * 60)
+        && reading.cpu_percent <= f32::from(settings.idle_cpu_percent)
+    {
+        return Some(Trigger::Idle);
+    }
     if settings.interval_minutes > 0
         && reading.since_last >= Duration::from_secs(u64::from(settings.interval_minutes) * 60)
     {
         return Some(Trigger::Interval);
-    }
-    if settings.idle_minutes > 0
-        && reading.since_last >= IDLE_MIN_GAP
-        && reading.idle_for >= Duration::from_secs(u64::from(settings.idle_minutes) * 60)
-        && reading.cpu_percent <= f32::from(settings.idle_cpu_percent)
-    {
-        return Some(Trigger::Idle);
     }
     None
 }
@@ -259,11 +265,11 @@ mod tests {
     use super::{IDLE_MIN_GAP, MemoryOptimizerSettings, Reading, Trigger, trigger};
     use std::time::Duration;
 
-    fn reading(used: f32, cpu: f32, idle: u64, since_last: u64) -> Reading {
+    fn reading(used: f32, cpu: f32, quiet: u64, since_last: u64) -> Reading {
         Reading {
             used_percent: used,
             cpu_percent: cpu,
-            idle_for: Duration::from_secs(idle),
+            cpu_quiet_for: Duration::from_secs(quiet),
             since_last: Duration::from_secs(since_last),
             running: false,
         }
@@ -307,24 +313,23 @@ mod tests {
     }
 
     #[test]
-    fn the_threshold_wins_over_the_interval_and_idle_time() {
+    fn the_threshold_wins_and_idle_time_comes_before_the_interval() {
         let settings = enabled();
         // All three conditions hold at once.
         assert_eq!(
             trigger(&settings, &reading(90., 1., 3_600, 3_600)),
             Some(Trigger::Threshold)
         );
-        // Below the threshold, the interval is next.
+        // Below the threshold, a quiet processor decides before the interval:
+        // the pass costs nothing while nothing is running.
         assert_eq!(
             trigger(&settings, &reading(50., 1., 3_600, 3_600)),
-            Some(Trigger::Interval)
-        );
-        // Below the threshold and short of the interval, idle time decides.
-        let mut settings = enabled();
-        settings.interval_minutes = 0;
-        assert_eq!(
-            trigger(&settings, &reading(50., 1., 900, 900)),
             Some(Trigger::Idle)
+        );
+        // A busy processor leaves the interval to run the pass.
+        assert_eq!(
+            trigger(&settings, &reading(50., 45., 0, 3_600)),
+            Some(Trigger::Interval)
         );
     }
 
@@ -332,7 +337,7 @@ mod tests {
     fn idle_time_needs_a_quiet_processor_and_a_long_enough_gap() {
         let mut settings = enabled();
         settings.interval_minutes = 0;
-        // The processor is busy: the machine is not idle even with no input.
+        // The processor is busy: a long silence in input does not count.
         assert_eq!(trigger(&settings, &reading(50., 45., 3_600, 3_600)), None);
         // Not away long enough.
         assert_eq!(trigger(&settings, &reading(50., 1., 600, 3_600)), None);

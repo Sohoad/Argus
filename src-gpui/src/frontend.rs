@@ -124,6 +124,11 @@ pub(in crate::frontend) enum FrontendAction {
     View(ProcessView),
     ConnectionView(ConnectionView),
     Select(String),
+    /// Hands one process's resident pages back, reporting what came back.
+    ReleaseMemory {
+        pid: u32,
+        name: String,
+    },
     /// Process rows picked with Ctrl or Shift, or all of them (`picks`).
     Pick(picks::Pick),
     Fold(String),
